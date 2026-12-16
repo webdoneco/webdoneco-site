@@ -6,18 +6,30 @@ const root=document.documentElement;
 const mobile=matchMedia('(max-width:1050px)');
 const dropdown=$('.dropdown'), toggle=$('.toggle'), bar=$('.bar'), service=$('#servicesButton');
 const expanded=b=>b.getAttribute('aria-expanded')==='true';
+let leaveTimer;
+function closeServices(){
+  clearTimeout(leaveTimer);
+  service.setAttribute('aria-expanded','false');
+}
 function menu(open){
   bar.classList.toggle('open',open);
   toggle.setAttribute('aria-expanded',open);
-  if(!open)service.setAttribute('aria-expanded','false');
+  if(!open)closeServices();
 }
 toggle.onclick=()=>menu(!expanded(toggle));
-service.onclick=e=>service.setAttribute('aria-expanded',!expanded(service)||(!mobile.matches && e.detail && matchMedia('(hover:hover)').matches));
+service.onclick=e=>{
+  clearTimeout(leaveTimer);
+  const pointerHover=!mobile.matches && e.detail>0 && matchMedia('(hover:hover)').matches;
+  service.setAttribute('aria-expanded',String(!expanded(service)||pointerHover));
+};
 dropdown.addEventListener('pointerenter',e=>{
+  clearTimeout(leaveTimer);
   if(e.pointerType==='mouse'&&!mobile.matches) service.setAttribute('aria-expanded','true');
 });
 dropdown.addEventListener('pointerleave',()=>{
-  if(!mobile.matches&&!dropdown.querySelector('a:focus')) service.setAttribute('aria-expanded','false');
+  if(!mobile.matches)leaveTimer=setTimeout(()=>{
+    if(!dropdown.matches(':hover')&&!dropdown.querySelector('a:focus-visible'))closeServices();
+  },280);
 });
 document.addEventListener('focusin',e=>{
   if(!bar.contains(e.target))menu(false);
