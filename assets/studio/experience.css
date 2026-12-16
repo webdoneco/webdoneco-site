@@ -473,9 +473,9 @@ main{padding-top:var(--bar)}
 .cover{background:radial-gradient(ellipse 88% 48% at 70% 80%,#ffe0c9,transparent 95%),#fefdfb}
 .opening{display:flex;flex-direction:column;gap:35px;text-align:center;padding:46px 0 35px}
 .pitch p{margin:auto;max-width:485px;width:100%;font-size:16px}
-.pitch h1{font-size:clamp(55px,11vw,73px);margin:18px 0 20px}
+.pitch h1{font-size:clamp(55px,10.6vw,73px);margin:18px 0 20px}
 .pitch h1 br:first-of-type{display:none}
-.pitch h1 em{margin-left:.2em}
+.pitch h1 em{margin-left:.025em}
 .pitch .actions,.eyeline,.assurance{justify-content:center}
 .assurance{margin-top:17px;font-size:12px;gap:6px}
 .theatre{width:min(100%,600px);text-align:left}
