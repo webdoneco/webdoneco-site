@@ -220,6 +220,11 @@ input,textarea,select{font:inherit}
 .ct-form-head{margin-bottom:1.75rem}
 .ct-form-head h2{font-family:var(--font-h);font-size:1.4rem;font-weight:800;margin-bottom:.4rem}
 .ct-form-head p{font-size:.88rem;color:var(--muted)}
+#quote{scroll-margin-top:55px}
+#ctMessage{scroll-margin-top:120px}
+#ctBrief{margin-top:14px;padding:11px 14px;border:1px solid #ff894a59;border-radius:10px;background:#ff6b3510;color:#fffbf9;font-size:.88rem;line-height:1.6}
+#ctBrief a{display:inline-block;margin-left:4px;color:#ffa67c;text-decoration:underline;text-underline-offset:3px}
+#ctMessage.wd-filled{min-height:240px}
 .ct-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
 .ct-field{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem}
 .ct-field.full{grid-column:1/-1}
@@ -434,7 +439,8 @@ details[open] .faq-plus{background:rgba(255,107,53,.12);color:var(--accent);tran
       <div class="ct-form-card reveal">
         <div class="ct-form-head">
           <h2 id="ctFormH">Request Your Free Quote</h2>
-          <p>Fill in the details below — the more we know, the more accurate your quote will be.</p>
+          <p id="ctIntro">Tell us what you need so we can estimate the work and cost.</p>
+          <p id="ctBrief" hidden><strong id="ctTopic"></strong> brief added. <a href="#ctMessage">Review or edit ↓</a></p>
         </div>
 
         <!--

@@ -62,6 +62,15 @@
     if (plan[4]) el('ctProjectType').value = plan[4];
     el('ctTimeline').value = times[time];
     el('ctMessage').value = describe(plan,time);
+    el('ctMessage').classList.add('wd-filled');
+    el('ctTopic').textContent = plan[0];
+    el('ctBrief').hidden = false;
+    el('ctIntro').hidden = true;
+    el('quoteForm').addEventListener('reset', () => {
+      el('ctBrief').hidden = true;
+      el('ctIntro').hidden = false;
+      el('ctMessage').classList.remove('wd-filled');
+    });
     return;
   }
   const board = el('planner');

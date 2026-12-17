@@ -13,7 +13,15 @@
 #wd-metrics button.wd-info{display:inline;padding:0 3px;font:inherit;color:#ffc1a5;background:none;border:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
 #wd-metrics :focus-visible,#wd-settings:focus-visible{outline:2px solid #ffc1a5;outline-offset:3px}
 #wd-notice{color:#c6d0e1;border-top:1px solid #344058;padding-top:10px}
-@media(max-width:530px){#wd-metrics{padding:12px 15px;gap:10px;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px)}#wd-metrics .wd-choice{width:100%}}
+@media(min-width:901px) and (max-height:810px){#wd-metrics{right:64px;left:auto;width:min(48vw,520px);gap:10px}#wd-metrics>div:first-child{flex-basis:180px}}
+@media(max-width:535px){
+ #wd-metrics{padding:10px 12px;gap:8px;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px);font-size:12.5px}
+ #wd-metrics>div:first-child{flex-basis:120px}
+ #wd-metrics .wd-purpose{display:none}
+ #wd-metrics .wd-choice{gap:6px}
+ #wd-metrics .wd-choice button{padding:9px 10px;font-size:12px}
+ #wd-notice{flex-basis:100%}
+}
 @media print{#wd-settings,#wd-metrics{display:none!important}}
 </style>
 <script>
@@ -31,7 +39,7 @@
     window[disabled] = !enabled;
     if (!enabled) {
       if (started) window.gtag('consent','update',{analytics_storage:'denied'});
-      if (value === 'decline' || started) {
+      if (started) {
         for (const name of ['_ga','_ga_MXDHD9ZY3D']) {
           for (const scope of ['', '; Domain=webdoneco.com']) {
             document.cookie = name + '=; Max-Age=0; Path=/' + scope;
