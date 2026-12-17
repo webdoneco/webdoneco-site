@@ -574,7 +574,7 @@ main>section:not(.on5) :is(.art5,.adStage,.core6,.agencyScene,.radar5,.trail5,.w
 #whyH .section-head{margin-bottom:clamp(28px,3.6vw,54px)}
 #whyH .section-head h2{max-width:13.5em;text-wrap:balance}
 #whyH .section-head strong{display:block;color:white;font:700 clamp(20px,1.6vw,24px)/1.2 var(--heading);letter-spacing:-.03em;margin-bottom:8px}
-#whyH .choices{position:relative;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-bottom:0;--size:56px;isolation:isolate}
+#whyH .choices{position:relative;display:grid;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-bottom:0;--size:56px;isolation:isolate}
 #whyH .choices button{display:flex;flex-direction:column;justify-content:start;position:relative;align-items:center;background:none;box-shadow:none;color:#b9c5dd;border:0;gap:14px;font-size:clamp(14px,1.16vw,18px);padding:0 4px 24px;text-align:center;transition:color .25s}
 #whyH .choices button span{display:grid;place-items:center;position:relative;width:var(--size);height:var(--size);border-radius:50%;border:1px solid #3b485e;background:linear-gradient(150deg,#263550,#111b30);color:#becde3;box-shadow:0 0 0 7px var(--ink),inset 0 2px 1px #ffffff12;transition:background .3s,border-color .3s,transform .35s}
 #whyH .choices button:before{position:absolute;content:"";top:calc(var(--size)/2);left:50%;width:100%;height:1px;background:linear-gradient(90deg,#7589ac70,#7e9eca40,#7589ac70);z-index:-1}
@@ -683,7 +683,7 @@ main>section:not(.on5) :is(.art5,.adStage,.core6,.agencyScene,.radar5,.trail5,.w
 #automationH .labCopy p+p{margin-top:-9px}
 .core6{width:100%;position:relative;container-type:inline-size;isolation:isolate;max-width:720px;justify-self:center}
 .circuits{position:relative;aspect-ratio:1.6;display:grid;place-items:center}
-.circuits:before{content:"";position:absolute;inset:-8% -2%;z-index:-2;background:radial-gradient(#91a7db49 .7px,transparent 1px) 50% 50%/2.5cqw 2.5cqw,radial-gradient(ellipse at center,#ff75402b,transparent 71%);mask-image:radial-gradient(ellipse closest-side,#000 42%,transparent 100%)}
+.circuits:before{content:"";position:absolute;inset:-8% 0;z-index:-2;background:radial-gradient(#91a7db49 .7px,transparent 1px) 50% 50%/2.5cqw 2.5cqw,radial-gradient(ellipse at center,#ff75402b,transparent 71%);mask-image:radial-gradient(ellipse closest-side,#000 42%,transparent 100%)}
 .circuits>svg{position:absolute;width:100%;inset:0;mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
 .disc6{width:54%;aspect-ratio:1;position:absolute;border:1px solid #ff854842;border-radius:50%;background:repeating-radial-gradient(circle closest-side,transparent 0 5.6cqw,#ff935423 5.6cqw calc(5.6cqw + 1px))}
 .disc6:before,.disc6:after{content:"";position:absolute;inset:7%;border:1px dashed #ffa57870;border-radius:50%;animation:spin6 38s linear infinite}
@@ -742,3 +742,20 @@ main>section:not(.on5) :is(.art5,.adStage,.core6,.agencyScene,.radar5,.trail5,.w
 .careHead button{min-width:98px;justify-content:center}
 @media(max-width:520px){.care5 .careMonitor #careStatus{min-height:4.9em}}
 
+.services5nav .svcShort6{display:none}
+.scene b.miniWork6{background:#172135;color:#fff;border:1px solid #ffffff50;margin-left:1.3cqw}
+@media(max-width:690px){
+ .services5nav button{font-size:clamp(11px,3.05vw,15px);padding-inline:0}
+ .services5nav .svcShort6{display:block;max-width:none;white-space:nowrap}
+ .services5nav .svcFull6{display:none}
+}
+@media(min-width:691px) and (max-width:830px){
+ .services5nav button{font-size:13px;align-content:start}
+}
+@media(max-width:360px){
+ #whyH .choices button{font-size:11.5px;line-height:1.2}
+ .svcInfo h3{font-size:17px}
+ .labCopy .actions .btn{font-size:12px;padding-inline:10px;gap:5px}
+ .careHead small{font-size:9px}
+ .careHead button{min-width:84px}
+}
