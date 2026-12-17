@@ -717,30 +717,74 @@ function build() {
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), generateSitemap(pageFiles, blogPosts), 'utf8');
   log('✔ Generated sitemap.xml');
 
-  // llms.txt — fixes PageSpeed Agentic Browsing warning (requires H1 + links)
+  // Public descriptions only. Both discovery paths serve the same resources.
+  const catalog = {
+    entries: [
+      {
+        identifier: 'urn:air:webdoneco.com:services',
+        displayName: 'WebDone Co. service guide',
+        type: 'text/plain',
+        url: SITE_URL + '/llms.txt',
+        description: 'A directory of web development, search, advertising, automation and agency services.',
+        representativeQueries: [
+          'Which website platforms does WebDone Co. work with?',
+          'Does WebDone Co. provide white-label support for agencies?'
+        ]
+      },
+      {
+        identifier: 'urn:air:webdoneco.com:project-planner',
+        displayName: 'WebDone Co. project planner',
+        type: 'text/html',
+        url: SITE_URL + '/#planner',
+        description: 'Choose a project type and preferred timeline to draft a brief for review. A separate quote form is available.',
+        representativeQueries: [
+          'Help me write a brief for an online store.',
+          'What should I include in a website speed project?'
+        ]
+      },
+      {
+        identifier: 'urn:air:webdoneco.com:enquiry-calculator',
+        displayName: 'WebDone Co. enquiry calculator',
+        type: 'text/html',
+        url: SITE_URL + '/#opportunity',
+        description: 'Compare estimated enquiries at two conversion rates using the same monthly traffic.',
+        representativeQueries: [
+          'How many enquiries could my current traffic generate?',
+          'How would a change in conversion rate affect monthly enquiries?'
+        ]
+      }
+    ]
+  };
+  const wellKnown = path.join(DIST_DIR, '.well-known');
+  fs.mkdirSync(wellKnown, {recursive: true});
+  for (const name of ['ai-catalog.json', 'ard.json']) {
+    fs.writeFileSync(path.join(wellKnown, name), JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+  }
+
   const llmsTxt = [
-    '# WebDone Co. — Premium Web Development Agency',
+    '# WebDone Co.',
     '',
-    '> Premium web development, SEO & SaaS agency. 80+ clients. 20+ countries. Founded 2017.',
+    '> We Build Websites That Work. WebDone Co. provides web development, search, paid advertising and automation for businesses and agency partners.',
     '',
     '## Services',
     '',
-    '- [WordPress Development](/wordpress-development.html)',
-    '- [Shopify Development](/shopify-development.html)',
-    '- [Custom Development](/custom-development.html)',
-    '- [SaaS Development](/saas-development.html)',
-    '- [SEO Services](/seo-services.html)',
-    '- [Website Maintenance](/website-maintenance.html)',
-    '- [Website Fixes](/website-fixes.html)',
-    '- [Portfolio](/portfolio.html)',
-    '- [Contact](/contact.html)',
+    '- [Web development](' + SITE_URL + '/web-development) — websites, stores and custom builds.',
+    '- [WordPress and WooCommerce](' + SITE_URL + '/wordpress-development)',
+    '- [Shopify](' + SITE_URL + '/shopify-development)',
+    '- [SEO and AI search](' + SITE_URL + '/#searchH) — SEO, AEO, GEO and speed optimization.',
+    '- [Paid advertising](' + SITE_URL + '/#campaigns) — Google Ads and Meta Ads.',
+    '- [AI and automation](' + SITE_URL + '/#automationH) — workflows, CRM integrations and follow-up.',
+    '- [Website care](' + SITE_URL + '/website-maintenance)',
+    '- [Website fixes](' + SITE_URL + '/website-fixes)',
+    '- [White-label agency partnerships](' + SITE_URL + '/#partnersH)',
     '',
-    '## Company',
+    '## Work and planning',
     '',
-    '- Email: hello@webdoneco.com',
-    '- WhatsApp: +92 311 4005856',
-    '- Rating: 4.9 stars from 80 clients across 20 countries',
-    '- Fixed-price quotes. 60-day free support. Full code ownership.',
+    '- [Portfolio](' + SITE_URL + '/portfolio)',
+    '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — illustrative estimates.',
+    '- [Project planner](' + SITE_URL + '/#planner) — prepare a brief before requesting a quote.',
+    '- [Contact WebDone Co.](' + SITE_URL + '/contact) — hello@webdoneco.com',
+    '',
   ].join('\n');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
   log('\u2714 Generated llms.txt');
@@ -751,6 +795,12 @@ function build() {
     '  X-Content-Type-Options: nosniff',
     '  X-Frame-Options: DENY',
     '  Referrer-Policy: strict-origin-when-cross-origin',
+    '',
+    '/.well-known/ai-catalog.json',
+    '  Content-Type: application/ai-catalog+json',
+    '',
+    '/.well-known/ard.json',
+    '  Content-Type: application/ai-catalog+json',
     '',
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
