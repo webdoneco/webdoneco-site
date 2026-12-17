@@ -22,3 +22,13 @@ html:has(#showroom[open]){overflow:hidden}
 @media(max-height:540px){.show-head small{display:none}.show-head h2{font-size:20px}#showroom{padding:5px 3vw;gap:4px}#showroom[open]{gap:4px}#showroom button{min-width:36px;min-height:36px}}
 @media(max-width:500px){.show-foot{gap:9px}.show-head h2{font-size:22px}#showroom{padding-inline:14px}.art-button>svg{right:9px;top:9px;width:35px;height:35px;padding:7px}#showroom button.zoom{padding-inline:14px}.show-button{margin-top:14px}}
 
+.work-picker{display:none}
+@media (max-width:650px) and (min-height:570px){
+  #showroom[open]{grid-template-rows:auto minmax(0,1fr) auto auto;gap:14px;padding-block:clamp(16px,4vh,40px)}
+  .work-picker{width:100%;max-width:430px;display:grid;justify-self:center;grid-template-columns:repeat(3,1fr);gap:6px}
+  #showroom .work-picker button{overflow:hidden;width:100%;border-radius:9px;background:#081020;padding:2px;border:2px solid transparent;opacity:.63}
+  #showroom .work-picker img{width:100%;height:auto;border-radius:5px}
+  #showroom .work-picker button[aria-pressed=true]{opacity:1;border-color:#ff763f}
+  #showroom:has(.magnified) .work-picker{display:none}
+  #showroom[open]:has(.magnified){grid-template-rows:auto minmax(0,1fr) auto}
+}

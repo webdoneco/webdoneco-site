@@ -847,6 +847,16 @@ html:not(.motion-ok) .layer{transform:none}
 .legal{padding-bottom:86px}
 @media(min-width:801px){.case .show-button{margin-top:27px}}
 
+/* Keep navigation inside the unused right margin. Phones use the header menu. */
+.jump{right:max(4px,calc((100vw - 1340px) / 4 - 25px));bottom:32px;flex-direction:column;gap:4px}
+.jump button{width:40px;height:40px;padding:0}
+.jump button span{display:none}
+.jump::before{content:'On this page';position:absolute;top:5px;right:calc(100% + 12px);text-align:center;pointer-events:none;background:#111a2d;border-radius:9px;width:max-content;font-size:13px;padding:8px 14px;border:1px solid #ffffff32;opacity:0;transition:opacity .2s}
+.jump:has(button:is(:hover,:focus-visible)[aria-expanded="false"]):before{opacity:1}
+#jumpList{bottom:0;right:calc(100% + 10px)}
+@media(min-width:1161px) and (max-width:1505px){.jump{right:calc(2.75vw - 25px)}}
+@media(min-width:901px) and (max-width:1160px){.jump{right:3px;padding:1px;border:0}.jump button,.jump>a{width:34px;height:34px}.jump>a{font-size:13px}}
+@media(max-width:900px){.jump{display:none}}
 
 .sky:not(.running) .spot:after,.sky:not(.running) .prompt b:after,.closing-sky:not(.running):after{animation-play-state:paused}
 @media(max-width:800px){.sky .copy h1{letter-spacing:-.068em}}

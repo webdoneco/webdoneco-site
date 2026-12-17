@@ -4,6 +4,18 @@
  const list=[...document.querySelectorAll('article[data-work]')];
  const image=box.querySelector('#workArt'), stage=image.parentNode,zoom=box.querySelector('.zoom');
  let current=0,requestID=0;
+ const picker=box.querySelector('.work-picker');
+ function setupPicker(){
+   if(picker.children.length||!matchMedia('(max-width:650px) and (min-height:570px)').matches)return;
+   list.forEach((item,i)=>{
+     const button=document.createElement('button'),mini=new Image();
+     button.type='button';button.setAttribute('aria-label','Preview '+item.querySelector('h3').textContent);
+     button.onclick=()=>render(i);
+     mini.src='/assets/studio/v3/'+item.dataset.work+'-sm.webp';
+     mini.width=208;mini.height=117;mini.alt='';
+     button.append(mini);picker.append(button);
+   });
+ }
  function scale(val){
    stage.classList.toggle('magnified',val);
    zoom.querySelector('span').textContent=val?'Fit image':'Zoom in';
@@ -12,6 +24,8 @@
  }
  function render(n){
    current=(n+list.length)%list.length;
+   setupPicker();
+   [...picker.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===current)));
    const item=list[current], name=item.querySelector('h3').textContent;
    const category=item.querySelector('small,.project-tag').textContent.split('·').pop().trim();
    box.querySelector('#workName').textContent=name;
@@ -20,7 +34,10 @@
    image.alt=name+' website design';
    image.src=item.querySelector('img').src;
    const id=++requestID,full=new Image();
-   full.onload=()=>{if(requestID===id&&box.open)image.src=full.src};
+   full.onload=async()=>{
+     try{await full.decode()}catch{return}
+     if(requestID===id&&box.open)image.src=full.src;
+   };
    full.src='/assets/images/portfolio-'+item.dataset.work+'.jpg';
    scale(false);
  }
@@ -35,6 +52,7 @@
  box.querySelector('.later').onclick=()=>render(current+1);
  zoom.onclick=()=>scale(!stage.classList.contains('magnified'));
  image.onclick=zoom.onclick;
+ addEventListener('resize',()=>{if(box.open&&!picker.children.length)render(current)});
  box.addEventListener('close',()=>{
    requestID++;image.removeAttribute('src');
    document.dispatchEvent(new Event('viewerchange'));
