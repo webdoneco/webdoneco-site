@@ -247,7 +247,7 @@ chooseGroup('.adChannels button',index=>{
 });
 $('#adNext').onclick=()=>{
  if(!landing){showCampaign(true);return}
- $('#automationH').scrollIntoView();
+ (mobile.matches?$('.book5'):$('#automationH')).scrollIntoView();
  $('#job5').focus({preventScroll:true});
 };
 $('#adRestart').onclick=()=>{showCampaign(false);$('#adNext').focus({preventScroll:true})};
@@ -302,7 +302,7 @@ const num=id=>Number($('#'+id).value);
 const numeric=new Intl.NumberFormat('en-GB');
 const formatAmount=(v,money=false)=>{
  const compact=Math.abs(v)>=1000000;
- const opt={maximumFractionDigits:compact?2:0,notation:compact?'compact':'standard'};
+ const opt={maximumFractionDigits:compact||money?2:0,notation:compact?'compact':'standard'};
  if(money)Object.assign(opt,{style:'currency',currency:$('#money5').value,currencyDisplay:'narrowSymbol',minimumFractionDigits:0});
  return new Intl.NumberFormat('en-GB',opt).format(v);
 };
@@ -330,7 +330,7 @@ function calculate(){
     cell.title=valid?numeric.format(vals[i])+(i===3?' '+$('#money5').value:''):'';
    });
  });
- $('#calcExplain').textContent=valid?'Illustration before costs, not a forecast. Visits × enquiry rate, then enquiries × sales rate. Each count is rounded to a whole number.':'Enter 1–10,000,000 visits and a sale value between 0 and 100,000,000.';
+ $('#calcExplain').textContent=valid?'Estimates exclude costs. We round visits × enquiry rate to get enquiries, then round enquiries × sales rate to get sales.':'Enter 1–10,000,000 visits and a sale value between 0 and 100,000,000.';
 }
 const setScenario=chooseGroup('.scenario5 button',i=>{
  $('#lift5').value=i===0?500:0;
@@ -361,7 +361,7 @@ function matchSectors(){
  const term=searchBox.value.trim().toLowerCase();
  const showAll=expanded(moreIndustries);
  industries.forEach((b,i)=>b.hidden=i!==industries.length-1&&(term?!b.textContent.toLowerCase().includes(term):!showAll&&i>8));
- if(!term && !industries.some(b=>!b.hidden&&b.getAttribute('aria-pressed')==='true')||term)setIndustry(industries.findIndex(b=>!b.hidden));
+ if(term || !industries.some(b=>!b.hidden&&b.getAttribute('aria-pressed')==='true'))setIndustry(industries.findIndex(b=>!b.hidden));
  moreIndustries.firstChild.nodeValue=showAll?'Show fewer ':'All industries ';
  moreIndustries.hidden=!!term;
 }

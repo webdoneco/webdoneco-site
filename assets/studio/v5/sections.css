@@ -574,3 +574,49 @@ main>section:not(.on5) :is(.art5,.adStage,.agencyScene,.radar5,.trail5,.wd-stack
 #delta{font-size:30px}
 }
 
+
+/* Keep decorative orbits outside the focusable scroll area. */
+.campaign5,.agency5,#industryView,.cover5,.svcCard,.model5,.book5,.careMonitor{overflow:clip}
+.adStage{overflow:clip}
+.value5 select{min-width:75px;flex:none}
+.value5 input{flex:1;width:0;min-width:0}
+#industryView h3{overflow-wrap:anywhere}
+.care5 .careMonitor p{min-height:3.3em}
+#techH .tech-intro{display:block}
+@media(min-width:621px) and (max-width:900px){
+#techH.wide5 .tech-intro,.still #techH .tech-intro{display:none}
+}
+@media(max-width:620px){
+.value5 select{min-width:66px;font-size:13px}
+.pair5 input{padding-inline:7px}
+.modelOut table{table-layout:fixed}
+.modelOut th,.modelOut td{overflow-wrap:anywhere}
+.modelOut th:first-child{width:29%}
+.modelOut p{font-size:12px}
+#opportunity .section-head p{font-size:15px}
+.modelOut th,.modelOut td{padding-block:9px}
+#delta{font-size:clamp(31px,10vw,48px);margin:9px 0 18px}
+.range5{margin-top:12px}
+.modelOut table{margin-block:15px}
+#industryView .sectorStamp{margin-bottom:21px}
+.engage5 a>span:nth-child(2){min-width:0}
+.engage5 a{grid-template-columns:auto minmax(0,1fr) auto;gap:13px}
+.engage5 a p{grid-column:2/4}
+}
+@media(max-width:380px){
+.engage5 a{padding-inline:0;gap:10px}
+.engage5 h3{font-size:19px}
+.stamp5,.engage5 a>b{width:34px;height:34px}
+.wd-heading small{font-size:10px}
+#techH .tech-intro{letter-spacing:1.1px;font-size:9px}
+#brandPause{padding:3px 9px}
+#sectorGrid button{overflow-wrap:anywhere}
+}
+
+
+.pair5 .average5{min-width:0;line-height:1}
+.average5 label{display:block}
+.modelOut #calcExplain{line-height:1.54}
+#answers5 [open] > summary{color:#fff}
+@media(max-width:620px){.book5{scroll-margin-top:10px}}
+
