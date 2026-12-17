@@ -106,6 +106,10 @@
   document.addEventListener('wd:lead', () => measure('generate_lead'));
   document.addEventListener('wd:plan', () => once('brief_start'));
   document.addEventListener('wd:estimate', () => once('calculator_use'));
+  const services = new Set([
+    'wordpress','shopify','custom','speed','seo','local-seo','aeo','geo','ads','saas',
+    'tools','seotools','devtools','automation','telegram','crm','agents','agency','maintenance','fixes'
+  ]);
   document.addEventListener('click', e => {
     if (!enabled) return;
     const item = e.target.closest('a,button,summary');
@@ -117,7 +121,7 @@
     else if (item.protocol === 'mailto:') measure('email_click');
     else if (item.protocol === 'tel:') measure('phone_click');
     else if (item.matches('#partnersH a[data-go="agency"]')) measure('partnership_start');
-    else if (item.matches('.svcCard')) measure('service_click');
+    else if (item.matches('.svcCard') && services.has(item.id)) measure('service_'+item.id.replace('-','_'));
     else if (item.matches('#whyH .choices button, #whyH .station')) once('journey_interaction');
     else if (item.matches('#answers5 summary')) once('faq_open');
   }, true);

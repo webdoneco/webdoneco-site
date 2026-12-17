@@ -808,3 +808,30 @@ main>section:not(.on5) :is(.art5,.adStage,.core6,.agencyScene,.radar5,.trail5,.w
  .process5 b{font-size:10.5px}
 }
 
+
+/* Pause holds the selected step. A manual choice must render at full contrast. */
+#whyH.paused6 .option,#processH.paused6 :is(.mile5,.process5 svg),
+#processH:not(.on5) .process5 svg{animation:none!important}
+#whyH .option[aria-hidden=true] a{visibility:hidden}
+.partnerLink{white-space:nowrap}
+#servicesH .section-head p{max-width:390px;text-wrap:pretty}
+@media(max-width:900px){
+ #servicesH .section-head p{max-width:540px}
+ #partnersH .agencyScene{overflow:clip;overflow-clip-margin:12px}
+ #partnersH h2{font-size:clamp(30px,8.5vw,52px)}
+ #partnersH .duet5>div:first-child>p{margin-top:17px}
+}
+@media(max-width:540px){
+ #topics5{display:grid;grid-template-columns:repeat(5,max-content);gap:5px;justify-content:space-between}
+ #topics5 button{justify-content:center;padding:10px 6px;font-size:clamp(11px,3.1vw,14px);gap:0}
+ #topics5 button span{display:none}
+ #servicesH h2{font-size:clamp(30px,8.5vw,40px);text-wrap:balance}
+ #whyH .section-head p{line-height:1.5}
+}
+@media(max-width:365px){
+ #topics5{gap:2px}
+ #topics5 button{padding:10px 4px;letter-spacing:-.02em}
+ #partnersH h2{font-size:clamp(27px,8.45vw,31px)}
+ .goalFigure strong{font-size:44px}
+}
+

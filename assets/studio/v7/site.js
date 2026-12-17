@@ -70,7 +70,7 @@ reduce.addEventListener('change',()=>{still=reduce.matches;sync()});
 sync();
 // Soften large, discrete mouse wheel ticks over the page, never zoom, gestures or nested scrolling.
 function installWheel(){
- const fine=matchMedia('(hover:hover) and (pointer:fine)');
+ const fine=matchMedia('(any-hover:hover) and (any-pointer:fine)');
  const surface=$('main');
  let previous=0,continuous=0;
  function wheel(e){
@@ -78,8 +78,11 @@ function installWheel(){
    const raw=Math.abs(e.deltaY),lines=e.deltaMode===1;
    const now=e.timeStamp, rapid=previous>0&&now-previous<24;
    previous=now;
-   if(!lines&&(raw<88||raw%1!==0||rapid))continuous=now+180;
-   if(!raw||now<continuous||(!lines&&raw%100!==0&&raw%120!==0)||(lines&&raw<3))return;
+   // A small delta or a stream of differing deltas indicates a precision gesture.
+   const notch=raw>=64 && [100,120,100/devicePixelRatio,120/devicePixelRatio].some(size=>
+     Math.abs(raw-Math.round(raw/size)*size)<1);
+   if(!lines&&(raw<64||(rapid&&!notch)||(!notch&&!Number.isInteger(raw))))continuous=now+180;
+   if(!raw||now<continuous||(lines&&raw<3))return;
    if(e.target.closest('input,textarea,select,dialog,[contenteditable], [role="listbox"]'))return;
    for(let el=e.target;el&&el!==surface;el=el.parentElement){
      if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return;
@@ -356,7 +359,7 @@ near('#opportunity',()=>{
    const monthly=Math.ceil(count*10/won),weekly=Math.round(monthly*12/52);
    $('#goalResult').textContent=bad?'—':monthly.toLocaleString('en-GB');
    $('#goalPeriod').textContent=monthly===1&&!bad?'enquiry per month':'enquiries per month';
-   $('#goalWeek').textContent=bad?help.textContent:weekly===0?'Less than one enquiry a week':'About '+weekly.toLocaleString('en-GB')+(weekly===1?' enquiry':' enquiries')+' a week';
+   $('#goalWeek').textContent=bad?'Please check the highlighted number.':weekly===0?'Less than one enquiry a week':'About '+weekly.toLocaleString('en-GB')+(weekly===1?' enquiry':' enquiries')+' a week';
    const needed=monthly===1?'one enquiry':monthly.toLocaleString('en-GB')+' enquiries';
    $('#goalCaption').textContent=bad?'Adjust the two numbers to see your estimate.':'If '+won+' in 10 enquiries become clients, '+needed+' could bring you '+count+(count===1?' new client.':' new clients.');
  }
