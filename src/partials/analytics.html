@@ -1,0 +1,113 @@
+<!-- Google tag (G-MXDHD9ZY3D). Basic consent mode. No Google request before opt-in. -->
+<style>
+#wd-settings{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8591ab}
+.copyright #wd-settings{margin-inline-start:18px}
+#wd-metrics[hidden],#wd-settings[hidden]{display:none!important}
+#wd-metrics{box-sizing:border-box;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:1100;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;width:min(522px,calc(100vw - 32px));max-height:85vh;overflow:auto;border:1px solid #344058;border-radius:17px;padding:15px 17px;background:#111b2e;color:#f9fbff;box-shadow:0 10px 36px #03071166;font:400 13px/1.5 Inter,Arial,sans-serif;text-align:left}
+#wd-metrics>div:first-child{flex:1 1 236px}
+#wd-metrics button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;height:auto;min-height:40px;font:700 13px/1.2 Inter,Arial,sans-serif;color:#fff;border:1px solid #59647b;border-radius:9px;padding:10px 16px;background:#1d2a41;box-shadow:none}
+#wd-metrics button:hover,#wd-metrics button:focus-visible{border-color:#ffa07b}
+#wd-metrics .wd-choice{display:flex;gap:8px}
+#wd-metrics .wd-choice button{flex:1}
+#wd-metrics .wd-choice button:last-child{color:#101524;background:#ff8859;border-color:#ff8859}
+#wd-metrics button.wd-info{display:inline;padding:0 3px;font:inherit;color:#ffc1a5;background:none;border:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
+#wd-metrics :focus-visible,#wd-settings:focus-visible{outline:2px solid #ffc1a5;outline-offset:3px}
+#wd-notice{color:#c6d0e1;border-top:1px solid #344058;padding-top:10px}
+@media(max-width:530px){#wd-metrics{padding:12px 15px;gap:10px;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100vw - 20px)}#wd-metrics .wd-choice{width:100%}}
+@media print{#wd-settings,#wd-metrics{display:none!important}}
+</style>
+<script>
+(() => {
+  const production = ['webdoneco.com','www.webdoneco.com'].includes(location.hostname);
+  const key = 'wd.analytics.v1';
+  const disabled = 'ga-disable-G-MXDHD9ZY3D';
+  let started = false, enabled = false, preference = null;
+  try { preference = localStorage.getItem(key); } catch {}
+
+  function apply(value) {
+    preference = value;
+    if (!production) return;
+    enabled = value === 'allow';
+    window[disabled] = !enabled;
+    if (!enabled) {
+      if (started) window.gtag('consent','update',{analytics_storage:'denied'});
+      if (value === 'decline' || started) {
+        for (const name of ['_ga','_ga_MXDHD9ZY3D']) {
+          for (const scope of ['', '; Domain=webdoneco.com']) {
+            document.cookie = name + '=; Max-Age=0; Path=/' + scope;
+          }
+        }
+      }
+      return;
+    }
+    if (started) {
+      window.gtag('consent','update',{analytics_storage:'granted'});
+      return;
+    }
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('consent','update',{analytics_storage:'granted'});
+    gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false});
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=G-MXDHD9ZY3D';
+    document.head.appendChild(tag);
+  }
+
+  // Only fixed event names. Form fields, contact details and drafts stay out of these events.
+  function measure(name) { if (enabled && started) window.gtag('event',name); }
+  document.addEventListener('wd:lead', () => measure('generate_lead'));
+  document.addEventListener('wd:plan', () => measure('brief_start'), {once:true});
+  document.addEventListener('click', e => {
+    if (!enabled) return;
+    const item = e.target.closest('a,button');
+    if (!item) return;
+    if (item.id === 'wd-review') measure('brief_continue');
+    else if (item.matches('[data-show]')) measure('portfolio_preview');
+    else if (item.hostname === 'wa.me') measure('whatsapp_click');
+    else if (item.pathname === '/contact' && item.hash === '#quote') measure('quote_click');
+  }, true);
+
+  apply(preference);
+  document.addEventListener('DOMContentLoaded', () => {
+    const settings = document.getElementById('wd-settings');
+    const panel = document.getElementById('wd-metrics');
+    const info = document.getElementById('wd-notice');
+    const toggle = panel.querySelector('.wd-info');
+    const choices = panel.querySelectorAll('[data-choice]');
+    const decided = () => preference === 'allow' || preference === 'decline';
+    panel.hidden = decided();
+    settings.hidden = false;
+    const showDetails = open => {
+      info.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    settings.onclick = () => {
+      panel.hidden = false;
+      showDetails(true);
+      choices[preference === 'allow' ? 1 : 0].focus({preventScroll:true});
+    };
+    toggle.onclick = () => showDetails(info.hidden);
+    const close = () => {
+      panel.hidden = true;
+      if (settings.getBoundingClientRect().top < innerHeight) settings.focus({preventScroll:true});
+    };
+    panel.onkeydown = event => { if (event.key === 'Escape' && decided()) close(); };
+    for (const button of choices) button.onclick = () => {
+      const value = button.dataset.choice;
+      try { localStorage.setItem(key, value); } catch {}
+      apply(value);
+      close();
+    };
+    window.addEventListener('storage', event => {
+      if (event.key !== key && event.key !== null) return;
+      apply(event.newValue);
+      panel.hidden = decided();
+    });
+  });
+})();
+</script>

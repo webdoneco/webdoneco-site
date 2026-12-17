@@ -105,6 +105,10 @@ function getPageSeoMeta(fileName) {
 // (utility pages Google shouldn't be pointed to).
 const SITEMAP_EXCLUDE = ['404.html', 'thank-you.html'];
 
+function publicPath(file) {
+  return file === '/index.html' ? '/' : file.replace(/\.html$/, '');
+}
+
 function generateSitemap(pageFiles, blogPosts) {
   const urls = [];
   for (const fileName of pageFiles) {
@@ -124,7 +128,7 @@ function generateSitemap(pageFiles, blogPosts) {
   const body = urls
     .map((u) => {
       const lastmod = u.lastmod ? `\n    <lastmod>${xmlEscape(u.lastmod)}</lastmod>` : '';
-      return `  <url>\n    <loc>${xmlEscape(SITE_URL + u.loc)}</loc>${lastmod}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`;
+      return `  <url>\n    <loc>${xmlEscape(SITE_URL + publicPath(u.loc))}</loc>${lastmod}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`;
     })
     .join('\n');
 
@@ -553,6 +557,28 @@ function build() {
     .readdirSync(SRC_PAGES_DIR)
     .filter((f) => f.toLowerCase().endsWith('.html'));
 
+  // Cloudflare Pages redirects .html requests. Use the final URLs for links,
+  // canonical/OG metadata and structured data, limited to files built here.
+  const siteRoutes = new Map([...pageFiles, ...blogPosts.map(p => 'blog/' + p.slug + '.html')]
+    .map(file => ['/' + file, publicPath('/' + file)]));
+  const analytics = readPartial('analytics.html');
+  const consent = readPartial('consent.html');
+  const settings = '<button type="button" id="wd-settings" aria-controls="wd-metrics" hidden>Analytics settings</button>';
+  function finishPage(html) {
+    html = html.replace(/(https:\/\/webdoneco\.com|\bhref=["'])(\/(?:blog\/)?[\w-]+\.html)(?=["'?#&])/gi,
+      (_, prefix, file) => prefix + (siteRoutes.get(file) || file));
+    // Support the shared footer, the custom homepage and the compact portfolio footer.
+    if (html.includes('<a href="/sitemap.xml">')) {
+      html = html.replace('<a href="/sitemap.xml">', settings + '<a href="/sitemap.xml">');
+    } else if (html.includes('<div class="copyright">')) {
+      html = html.replace(/(<div class="copyright">[^<]*)(<\/div>)/, '$1' + settings + '$2');
+    } else {
+      html = html.replace(/<\/footer>/i, settings + '</footer>');
+    }
+    return html.replace(/<\/head>/i, () => analytics + '\n</head>')
+               .replace(/<\/body>/i, () => consent + '\n</body>');
+  }
+
   if (pageFiles.length === 0) {
     log('⚠ No .html files found in src/pages/ — nothing to build.');
   }
@@ -587,7 +613,7 @@ function build() {
     if (!beforeFavicon) log(`  ⚠ ${fileName}: no <!--#include favicon--> marker found`);
 
     const outPath = path.join(DIST_DIR, fileName);
-    fs.writeFileSync(outPath, html, 'utf8');
+    fs.writeFileSync(outPath, finishPage(html), 'utf8');
     log(`✔ Built ${fileName}`);
     builtCount++;
   }
@@ -655,7 +681,7 @@ function build() {
         html = html.replace('<!--#include favicon-->', faviconTemplate.replace(/\s+$/, ''));
 
         const outPath = path.join(DIST_BLOG_DIR, `${post.slug}.html`);
-        fs.writeFileSync(outPath, html, 'utf8');
+        fs.writeFileSync(outPath, finishPage(html), 'utf8');
         log(`✔ Built blog/${post.slug}.html`);
         blogBuiltCount++;
       }
