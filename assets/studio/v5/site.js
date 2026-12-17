@@ -205,23 +205,35 @@ document.addEventListener('click',event=>{
  if(href?.startsWith('#'))openService(href,false);
 });
 addEventListener('hashchange',()=>openService(location.hash,false));
-// A deep link can arrive before the deferred section stylesheet and web fonts.
-// Align it once when those dimensions settle, without overriding user scrolling.
+// Fragment entries need accurate positions even before other sections are visited.
 const firstHash=location.hash;
 if(firstHash){
- const section=document.getElementById(firstHash.slice(1));
- if(section?.closest('main') && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+ const target=document.getElementById(firstHash.slice(1));
+ if(target?.closest('main')&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  root.classList.add('direct5');
   const stop=new AbortController();
   for(const key of ['wheel','pointerdown','touchstart','keydown']){
-    addEventListener(key,()=>stop.abort(),{passive:true,once:true,signal:stop.signal});
+   addEventListener(key,()=>stop.abort(),{passive:true,once:true,signal:stop.signal});
   }
-  addEventListener('load',async()=>{
+  async function align(){
    if(document.fonts)await document.fonts.ready;
-   requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(stop.signal.aborted||location.hash!==firstHash)return;
-    stop.abort();
-    section.scrollIntoView({behavior:'instant',block:section.matches('.svcCard')?'center':'start'});
-   });
+    const gap=parseFloat(getComputedStyle(root).scrollPaddingTop)||96;
+    const bounds=target.getBoundingClientRect();
+    const offset=target.matches('.svcCard')?Math.max(gap,(innerHeight-bounds.height)/2):gap;
+    const distance=bounds.top-offset;
+    if(Math.abs(distance)>1)window.scrollTo({top:scrollY+distance,behavior:'instant'});
+   }));
+  }
+  addEventListener('load',()=>{
+   align();
+   // The media-switched CSS can finish after window.load.
+   const sheet=$('link[href*="v5/sections.css"]');
+   if(sheet&&sheet.media!=='all')sheet.addEventListener('load',align,{once:true});
+   setTimeout(()=>{align();requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    stop.abort();root.classList.add('aligned5');
+   }))},450);
   },{once:true});
  }
 }
