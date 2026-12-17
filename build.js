@@ -727,7 +727,7 @@ function build() {
         displayName: 'WebDone Co. service guide',
         type: 'text/plain',
         url: SITE_URL + '/llms.txt',
-        description: 'A directory of web development, search, advertising, automation and agency services.',
+        description: 'A directory of web development, SEO, advertising, SaaS development, automation and white-label services.',
         representativeQueries: [
           'Which website platforms does WebDone Co. work with?',
           'Does WebDone Co. provide white-label support for agencies?'
@@ -749,10 +749,10 @@ function build() {
         displayName: 'WebDone Co. enquiry calculator',
         type: 'text/html',
         url: SITE_URL + '/#opportunity',
-        description: 'Compare estimated enquiries at two conversion rates using the same monthly traffic.',
+        description: 'Estimate monthly and weekly enquiries from a new client goal and the number of clients won per ten enquiries.',
         representativeQueries: [
-          'How many enquiries could my current traffic generate?',
-          'How would a change in conversion rate affect monthly enquiries?'
+          'How many enquiries do I need to win four new clients a month?',
+          'How many enquiries should I aim for each week?'
         ]
       }
     ]
@@ -773,6 +773,8 @@ function build() {
     '- [Web development](' + SITE_URL + '/web-development) — websites, stores and custom builds.',
     '- [WordPress and WooCommerce](' + SITE_URL + '/wordpress-development)',
     '- [Shopify](' + SITE_URL + '/shopify-development)',
+    '- [SaaS development](' + SITE_URL + '/saas-development)',
+    '- [Telegram bots](' + SITE_URL + '/#telegram)',
     '- [SEO and AI search](' + SITE_URL + '/#searchH) — SEO, AEO, GEO and speed optimization.',
     '- [Paid advertising](' + SITE_URL + '/#campaigns) — Google Ads and Meta Ads.',
     '- [AI and automation](' + SITE_URL + '/#automationH) — workflows, CRM integrations and follow-up.',
@@ -783,7 +785,7 @@ function build() {
     '## Work and planning',
     '',
     '- [Portfolio](' + SITE_URL + '/portfolio)',
-    '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — illustrative estimates.',
+    '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — estimate the enquiries needed for a monthly client goal.',
     '- [Project planner](' + SITE_URL + '/#planner) — prepare a brief before requesting a quote.',
     '- [Contact WebDone Co.](' + SITE_URL + '/contact) — hello@webdoneco.com',
     '',

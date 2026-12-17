@@ -92,17 +92,34 @@
   }
 
   // Only fixed event names. Form fields, contact details and drafts stay out of these events.
-  function measure(name) { if (enabled && started) window.gtag('event',name); }
+  function measure(name) {
+    if (!enabled || !started) return;
+    window.gtag('event',name);
+    if (recording) window.clarity('event',name);
+  }
+  const seen = new Set();
+  function once(name) {
+    if (!enabled || seen.has(name)) return;
+    seen.add(name);
+    measure(name);
+  }
   document.addEventListener('wd:lead', () => measure('generate_lead'));
-  document.addEventListener('wd:plan', () => measure('brief_start'), {once:true});
+  document.addEventListener('wd:plan', () => once('brief_start'));
+  document.addEventListener('wd:estimate', () => once('calculator_use'));
   document.addEventListener('click', e => {
     if (!enabled) return;
-    const item = e.target.closest('a,button');
+    const item = e.target.closest('a,button,summary');
     if (!item) return;
     if (item.id === 'wd-review') measure('brief_continue');
     else if (item.matches('[data-show]')) measure('portfolio_preview');
     else if (item.hostname === 'wa.me') measure('whatsapp_click');
     else if (item.pathname === '/contact' && item.hash === '#quote') measure('quote_click');
+    else if (item.protocol === 'mailto:') measure('email_click');
+    else if (item.protocol === 'tel:') measure('phone_click');
+    else if (item.matches('#partnersH a[data-go="agency"]')) measure('partnership_start');
+    else if (item.matches('.svcCard')) measure('service_click');
+    else if (item.matches('#whyH .choices button, #whyH .station')) once('journey_interaction');
+    else if (item.matches('#answers5 summary')) once('faq_open');
   }, true);
 
   apply(preference);
