@@ -148,7 +148,7 @@ main>section:not(.on5) :is(.art5,.adStage,.agencyScene,.radar5,.trail5,.wd-stack
 .adTop,.meetHead,.call5,.meetLabel,.careHead,.plannerMeta,.modelOut>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .adTop{font:700 12px var(--heading);padding:13px 10px;color:#cbd5e7}
 .adTop span:first-child{letter-spacing:.23em;color:white}
-.adScreen{background:#f5f7fc;color:#151c2b;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:330px}
+.adScreen{background:#f5f7fc;color:#111827;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:330px}
 .adScreen p{font-size:14px;color:#46526a;line-height:1.45}
 .adScreen small{color:#4e5971;font:500 12px Inter,Arial;text-transform:none;letter-spacing:0;display:block}
 .adScreen h4{font:600 22px/1.24 var(--heading);color:#153eac;letter-spacing:-.025em;margin:10px 0}
@@ -162,7 +162,7 @@ main>section:not(.on5) :is(.art5,.adStage,.agencyScene,.radar5,.trail5,.wd-stack
 .adStage.paint{--villa:url(/assets/studio/v3/studio.webp)}
 .adPic b{font:32px/1 Georgia;letter-spacing:-.035em}
 [data-ad=landing] p{margin-top:12px}
-[data-ad],.mile5,.journey .option,.svc5:not([hidden]),#answers5 [open] p,#confirmed5{animation:enter5 .45s ease-out}
+.on5 .mile5,.on5 .journey .option,.on5 .svc5:not([hidden]),#answers5 [open] p,#confirmed5{animation:enter5 .45s ease-out}
 #adNext{border-radius:10px;min-height:46px;justify-content:center;color:white;background:#18243c;font-size:15px;width:100%}
 #adNext:hover{background:#2d4167}
 .adReset{position:absolute;bottom:12px;z-index:2;display:flex;align-items:center;gap:7px;font-size:14px;padding:4px 12px}
@@ -620,3 +620,9 @@ main>section:not(.on5) :is(.art5,.adStage,.agencyScene,.radar5,.trail5,.wd-stack
 #answers5 [open] > summary{color:#fff}
 @media(max-width:620px){.book5{scroll-margin-top:10px}}
 
+
+.week5:empty{min-height:79px}
+.slots5:empty{min-height:94px}
+.adScreen .searchAd b,.adScreen .query5{color:#111827}
+.searchAd p,.searchAd small{color:#33415c}
+@media(max-width:620px){.week5:empty{min-height:66px}}

@@ -178,7 +178,7 @@ function revealOnly(selector,index){
  all(selector).forEach((el,i)=>el.hidden=i!==index);
 }
 function enter(el){
- if(!still && el.animate) el.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out',id:'entry'});
+ if(!still && el.animate && el.closest('.on5')) el.animate([{opacity:.45,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:330,easing:'ease-out',id:'entry'});
 }
 $('#brandPause').onclick=e=>{
  const show=$('#techH').classList.toggle('wide5'),btn=e.currentTarget;
@@ -233,6 +233,7 @@ function showCampaign(open){
  $('.adDevice').dataset.state=state;
  all('[data-ad]').forEach(v=>v.hidden=v.dataset.ad!==state);
  $('#adRestart').hidden=!open;
+ if($('.adStage').classList.contains('running'))enter($('[data-ad="'+state+'"]'));
  $('#adNext span').textContent=open?'Try the booking demo':'Follow the ad';
  $('[data-ad="landing"] b').textContent=data[4];
  $('[data-ad="landing"] p').textContent=data[5];
@@ -252,10 +253,36 @@ $('#adNext').onclick=()=>{
 };
 $('#adRestart').onclick=()=>{showCampaign(false);$('#adNext').focus({preventScroll:true})};
 
+// Install heavier calendar and calculation logic as visitors approach the tools.
+// Focus events also initialise the controls immediately for keyboard navigation.
+function near(selector,init){
+ const host=$(selector);
+ if(!('IntersectionObserver' in window)){init();return}
+ let ready=false;
+ function prepare(){
+  if(ready)return;
+  ready=true;gate.disconnect();
+  host.removeEventListener('focusin',prepare,true);
+  host.removeEventListener('pointerdown',prepare,true);
+  init();
+ }
+ const gate=new IntersectionObserver(entries=>{
+  if(entries.some(e=>e.isIntersecting))prepare();
+ },{rootMargin:'950px 0px'});
+ gate.observe(host);
+ host.addEventListener('focusin',prepare,true);
+ host.addEventListener('pointerdown',prepare,true);
+}
+near('#automationH',()=>{
 // Generate example business days in the same zone as the available times.
 const london=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'numeric',year:'numeric'}).format(new Date()).split('/').map(Number);
 const calendar=new Date(Date.UTC(london[2],london[1]-1,london[0],12));
-const datePart=(date,options)=>date.toLocaleDateString('en-GB',{...options,timeZone:'Europe/London'});
+const formats=new Map();
+const datePart=(date,options)=>{
+ const key=JSON.stringify(options);
+ if(!formats.has(key))formats.set(key,new Intl.DateTimeFormat('en-GB',{...options,timeZone:'Europe/London'}));
+ return formats.get(key).format(date);
+};
 const days=[],hours=['09:00','10:30','11:30','13:00','14:30','16:00'];
 let day=0,hour=1;
 while(days.length<5){
@@ -297,14 +324,19 @@ function simulateBooking(done){
 $('#book5').onclick=()=>simulateBooking(true);
 $('#rebook5').onclick=()=>simulateBooking(false);
 
+});
+near('#opportunity',()=>{
 // Round at each funnel stage. All figures stay on this device.
 const num=id=>Number($('#'+id).value);
 const numeric=new Intl.NumberFormat('en-GB');
+const amountFormats=new Map();
 const formatAmount=(v,money=false)=>{
  const compact=Math.abs(v)>=1000000;
  const opt={maximumFractionDigits:compact||money?2:0,notation:compact?'compact':'standard'};
  if(money)Object.assign(opt,{style:'currency',currency:$('#money5').value,currencyDisplay:'narrowSymbol',minimumFractionDigits:0});
- return new Intl.NumberFormat('en-GB',opt).format(v);
+ const key=(money?opt.currency:'number')+opt.notation;
+ if(!amountFormats.has(key))amountFormats.set(key,new Intl.NumberFormat('en-GB',opt));
+ return amountFormats.get(key).format(v);
 };
 const funnel=(visits,rate,close)=>{
  const enquiries=Math.round(visits*rate/100),sales=Math.round(enquiries*close/100);
@@ -346,6 +378,7 @@ $('#resetCalc').onclick=()=>{
 };
 
 
+});
 // Sector examples, process and partnership layers
 const industries=all('#sectorGrid button'),moreIndustries=$('#sectorMore'),searchBox=$('#sectorSearch');
 const setIndustry=chooseGroup('#sectorGrid button',(index,button)=>{
@@ -440,7 +473,14 @@ moreQA.onclick=()=>{
 const observeTargets=all('main>section,.tech,.features,.engine,.studio,.adStage,.careMonitor,.work5');
 function visible(el,on){
  el.classList.toggle('running',on);
- if(el.matches('section'))el.classList.toggle('on5',on);
+ if(el.matches('section')){
+   el.classList.toggle('on5',on);
+   if(on&&!el.classList.contains('seen5')){
+     el.classList.add('seen5');
+     const title=el.querySelector('.section-head,.center,.duet5 .kicker');
+     if(title)enter(title);
+   }
+ }
  if(!on)return;
  if(el.matches('.adStage'))el.classList.add('paint');
  if(el.matches('.careMonitor')&&!ranCare&&!still)careDemo();
