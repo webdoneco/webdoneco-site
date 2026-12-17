@@ -205,7 +205,26 @@ document.addEventListener('click',event=>{
  if(href?.startsWith('#'))openService(href,false);
 });
 addEventListener('hashchange',()=>openService(location.hash,false));
-addEventListener('load',()=>openService(location.hash,true));
+// A deep link can arrive before the deferred section stylesheet and web fonts.
+// Align it once when those dimensions settle, without overriding user scrolling.
+const firstHash=location.hash;
+if(firstHash){
+ const section=document.getElementById(firstHash.slice(1));
+ if(section?.closest('main') && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  const stop=new AbortController();
+  for(const key of ['wheel','pointerdown','touchstart','keydown']){
+    addEventListener(key,()=>stop.abort(),{passive:true,once:true,signal:stop.signal});
+  }
+  addEventListener('load',async()=>{
+   if(document.fonts)await document.fonts.ready;
+   requestAnimationFrame(()=>{
+    if(stop.signal.aborted||location.hash!==firstHash)return;
+    stop.abort();
+    section.scrollIntoView({behavior:'instant',block:section.matches('.svcCard')?'center':'start'});
+   });
+  },{once:true});
+ }
+}
 openService(location.hash,false);
 
 const designModes=[
