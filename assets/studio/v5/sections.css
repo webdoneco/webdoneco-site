@@ -626,3 +626,13 @@ main>section:not(.on5) :is(.art5,.adStage,.agencyScene,.radar5,.trail5,.wd-stack
 .adScreen .searchAd b,.adScreen .query5{color:#111827}
 .searchAd p,.searchAd small{color:#33415c}
 @media(max-width:620px){.week5:empty{min-height:66px}}
+
+@media(max-width:900px){
+#partnersH .duet5{gap:0}
+#partnersH .duet5>div:first-child{display:contents}
+#partnersH h2 br{display:block}
+#partnersH .agencyScene{grid-row:4;max-width:460px}
+#partnersH .agencySteps{margin:10px 0 0}
+#partnersH .actions{margin-top:25px}
+}
+
