@@ -3,24 +3,22 @@
 #wd-settings{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8591ab}
 .copyright #wd-settings{margin-inline-start:18px}
 #wd-metrics[hidden],#wd-settings[hidden]{display:none!important}
-#wd-metrics{box-sizing:border-box;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:1100;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;width:min(522px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid #344058;border-radius:17px;padding:15px 17px;background:#111b2e;color:#f9fbff;box-shadow:0 10px 36px #03071166;font:400 13px/1.5 Inter,Arial,sans-serif;text-align:left}
-#wd-metrics>div:first-child{flex:1 1 240px}
-#wd-metrics button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;height:auto;min-height:40px;font:700 13px/1.2 Inter,Arial,sans-serif;color:#fff;border:1px solid #59647b;border-radius:9px;padding:10px 16px;background:#1d2a41;box-shadow:none}
+#wd-metrics{box-sizing:border-box;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:1100;contain:layout;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 20px;width:min(522px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid #344058;border-radius:17px;padding:15px 17px;background:#111b2e;color:#f9fbff;box-shadow:0 10px 36px #03071166;font:400 13px/1.5 Arial,sans-serif;text-align:left}
+#wd-metrics>div:first-child{min-width:0}
+#wd-metrics button{cursor:pointer;display:inline-flex;justify-content:center;align-items:center;height:auto;min-height:40px;font:700 13px/1.2 Arial,sans-serif;color:#fff;border:1px solid #59647b;border-radius:9px;padding:10px 16px;background:#1d2a41;box-shadow:none}
 #wd-metrics button:hover,#wd-metrics button:focus-visible{border-color:#ffa07b}
 #wd-metrics .wd-choice{display:flex;gap:8px}
 #wd-metrics .wd-choice button{flex:1}
 #wd-metrics .wd-choice button:last-child{color:#101524;background:#ff8859;border-color:#ff8859}
 #wd-metrics button.wd-info{display:inline;padding:0 3px;font:inherit;color:#ffc1a5;background:none;border:0;min-height:0;text-decoration:underline;text-underline-offset:3px}
 #wd-metrics :focus-visible,#wd-settings:focus-visible{outline:2px solid #ffc1a5;outline-offset:3px}
-#wd-notice{color:#c6d0e1;border-top:1px solid #344058;padding-top:10px}
-@media(min-width:901px) and (max-height:810px){#wd-metrics{right:64px;left:auto;width:min(48vw,520px);gap:10px}#wd-metrics>div:first-child{flex-basis:180px}}
+#wd-notice{grid-column:1/-1;color:#c6d0e1;border-top:1px solid #344058;padding-top:10px}
+@media(min-width:901px) and (max-height:810px){#wd-metrics{right:64px;left:auto;width:min(48vw,520px);gap:10px}}
 @media(max-width:575px){
  #wd-metrics{padding:10px 12px;gap:8px;left:10px;bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 20px);font-size:12.5px}
- #wd-metrics>div:first-child{flex-basis:100%}#wd-metrics .wd-choice{width:100%}
- #wd-metrics .wd-purpose{display:none}
- #wd-metrics .wd-choice{gap:6px}
+ #wd-metrics{grid-template-columns:minmax(0,1fr)}
+ #wd-metrics .wd-choice{gap:6px;display:grid;grid-template-columns:1fr 1fr}
  #wd-metrics .wd-choice button{padding:9px 10px;font-size:12px}
- #wd-notice{flex-basis:100%}
 }
 @media print{#wd-settings,#wd-metrics{display:none!important}}
 </style>
