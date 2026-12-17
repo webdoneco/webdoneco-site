@@ -1,0 +1,14 @@
+<style>
+/* Native rails keep keyboard, wheel and touch behaviour throughout the site. */
+@media (forced-colors:none) {
+  @supports not selector(::-webkit-scrollbar) {
+    html,body * {scrollbar-color:#f97b48 #0a1020}
+  }
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:#0a1020}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#ff965b,#ff6b35 55%,#e65624) padding-box;border:3px solid transparent;border-radius:16px;min-height:38px;min-width:38px}
+  ::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(90deg,#ff965b,#ff6b35) padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:#ffac80 padding-box}
+  ::-webkit-scrollbar-thumb:active{background:#ff5d21 padding-box}
+}
+</style>

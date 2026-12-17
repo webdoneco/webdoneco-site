@@ -561,6 +561,7 @@ function build() {
   // canonical/OG metadata and structured data, limited to files built here.
   const siteRoutes = new Map([...pageFiles, ...blogPosts.map(p => 'blog/' + p.slug + '.html')]
     .map(file => ['/' + file, publicPath('/' + file)]));
+  const scrollbars = readPartial('scrollbars.html');
   const analytics = readPartial('analytics.html');
   const consent = readPartial('consent.html');
   const settings = '<button type="button" id="wd-settings" aria-controls="wd-metrics" hidden>Analytics settings</button>';
@@ -575,7 +576,7 @@ function build() {
     } else {
       html = html.replace(/<\/footer>/i, settings + '</footer>');
     }
-    return html.replace(/<\/head>/i, () => analytics + '\n</head>')
+    return html.replace(/<\/head>/i, () => scrollbars + analytics + '\n</head>')
                .replace(/<\/body>/i, () => consent + '\n</body>');
   }
 
@@ -699,7 +700,8 @@ function build() {
     fs.mkdirSync(TOOLS_DIST_DIR, { recursive: true });
     const toolFiles = fs.readdirSync(TOOLS_SRC_DIR).filter(f => f.toLowerCase().endsWith('.html'));
     for (const fileName of toolFiles) {
-      fs.copyFileSync(path.join(TOOLS_SRC_DIR, fileName), path.join(TOOLS_DIST_DIR, fileName));
+      const tool = fs.readFileSync(path.join(TOOLS_SRC_DIR, fileName), 'utf8');
+      fs.writeFileSync(path.join(TOOLS_DIST_DIR, fileName), tool.replace(/<\/head>/i, () => scrollbars + '</head>'));
       log(`✔ Copied tools/${fileName}`);
     }
   }
