@@ -389,7 +389,9 @@ const handovers=[
 const progress=handovers.map(()=>[false,false,false,false]);
 function setBrand(){
  const title=kitName.value.trim()||'Your agency';
- const mark=title.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();
+ const words=title.split(/\s+/);
+ const capitals=words[0].match(/[A-Z]/g);
+ const mark=(capitals?.length>1&&/[a-z]/.test(words[0])?capitals:words.map(w=>Array.from(w)[0])).slice(0,2).join('').toUpperCase();
  $('#kitBrand').textContent=title;
  $('#kitMark').textContent=Array.from(mark).slice(0,2).join('');
 }
@@ -430,12 +432,18 @@ $('#kitUse').onclick=()=>{
  const item=support.find(s=>s.value===kitService.value);
  if(item){item.checked=true;updateDraft(true)}
 };
+const siteTitle=document.title;
+function restoreView(){
+ root.classList.remove('printKit');
+ document.title=siteTitle;
+}
 $('#kitPrint').onclick=()=>{
  root.classList.add('printKit');
- window.print();
+ document.title=$('#kitProject').textContent+' - Handover checklist';
+ try{window.print()}catch{restoreView()}
 };
-window.addEventListener('afterprint',()=>root.classList.remove('printKit'));
-window.addEventListener('pageshow',()=>{root.classList.remove('printKit');setBrand();renderChecks()});
+window.addEventListener('afterprint',restoreView);
+window.addEventListener('pageshow',()=>{restoreView();setBrand();renderChecks()});
 setBrand();renderChecks();
 kit.hidden=false;
 

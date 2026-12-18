@@ -752,7 +752,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
 .kitMast{position:relative;isolation:isolate;gap:.78em;min-height:5.8em;padding:1.35em 8%;border-bottom:1px solid #15214521;background:linear-gradient(110deg,#fff,color-mix(in srgb,var(--ink) 10%,white));overflow:hidden}
 #kitMark{display:grid;place-items:center;background:var(--ink);font:700 1.04em var(--heading);height:2.35em;min-width:2.35em;padding-inline:.25em;border-radius:.64em .64em .64em .16em;color:#fff}
 #kitBrand{font:700 1.18em/1.12 var(--heading);letter-spacing:-.045em;max-width:58%;overflow-wrap:anywhere}
-.kitMast svg{position:absolute;right:-6%;top:-8%;height:120%;z-index:-1;color:var(--ink);mask-image:linear-gradient(90deg,transparent 8%,#000 84%)}
+.kitMast svg{position:absolute;right:-6%;top:-8%;height:120%;width:44%;z-index:-1;color:var(--ink);mask-image:linear-gradient(90deg,transparent 8%,#000 84%)}
 .kitBody{padding:6.5% 8% 5.7%}
 .kitBody small{display:block;color:var(--ink);font:700 .665em/1.3 Inter;letter-spacing:.13em}
 .kitBody h3{color:#0e1930;font:700 1.84em/1.09 var(--heading);letter-spacing:-.055em;margin:.22em 0 .5em}
@@ -793,7 +793,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  #kitNote{margin-top:12px}
  .kitBody{padding:6% 6.5%}
  .kitMast{padding:1.2em 6.5%}
- .kitMast svg{right:-12%}
+ .kitMast svg{right:-9%}
  .kitActions .btn{width:100%}
  .kitActions a{min-height:42px;justify-content:center;width:100%}
  .kitActions{gap:7px}
@@ -805,7 +805,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
 }
 @media(max-width:370px){
  .kitPalette>span{width:100%;margin-bottom:4px}
- .kitMast svg{right:-21%}
+ .kitMast svg{right:-12%}
  .kitMast b{max-width:62%}
 }
 @media(forced-colors:active){
@@ -824,4 +824,17 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  .printKit #kitList span{font-size:10.5pt}
  .printKit .kitPrintNotes{display:block;margin-top:9mm;font-size:11pt}
  .printKit .kitPrintNotes div{height:9mm;border-bottom:1px solid #9aabc3}
+}
+
+html:not(.ready) main a[href="#handover"]{display:none}
+@media screen{
+ .running .kitStack:before{animation:spreadLeft .79s var(--ease-p)}
+ .running .kitStack:after{animation:spreadRight .8s var(--ease-p)}
+ @keyframes spreadLeft{from{transform:translateY(6px) rotate(0)}}
+ @keyframes spreadRight{from{transform:translateY(4px) rotate(0)}}
+ #kitList label:hover strong,#kitList label:has(input:checked) strong{color:var(--ink)}
+ #kitList label:has(input:checked) input{animation:checkOn .24s var(--ease-p)}
+ @keyframes checkOn{from{transform:scale(.68)}60%{transform:scale(1.11)}}
+ #partnerForm :is(input,textarea,button){scroll-margin-top:105px}
+ #kitService,#kitName{scroll-margin-top:105px}
 }
