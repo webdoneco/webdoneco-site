@@ -199,7 +199,7 @@ function updateDraft(changed=false){
  add.forEach((button,i)=>{
    const active=support[i].checked;
    button.setAttribute('aria-pressed',String(active));
-   button.setAttribute('aria-label',(active?'Remove ':'Add ')+support[i].value+(active?' from brief':' to brief'));
+   button.setAttribute('aria-label',(active?'Added to brief, remove ':'Add to brief, ')+support[i].value);
    button.innerHTML=symbol(active?'ok':'add')+' <span>'+(active?'Added to brief':'Add to brief')+'</span>';
  });
  $('#pickNote').textContent=chosen.length?chosen.length+(chosen.length===1?' service':' services')+' in your brief.':'Start with the work you already have in mind.';
