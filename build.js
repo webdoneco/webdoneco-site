@@ -594,7 +594,7 @@ function build() {
     if (!links) throw new Error('Missing section links in ' + fileName);
     const mobile = links[1].trim().split('\n').filter(link => link.startsWith('<a href="#')).join('\n');
     const home = fileName === 'index.html';
-    return html.replace(/<!--#include studio-(header|footer|viewer|platforms)-->/g, (_, key) => {
+    return html.replace(/<!--#include studio-(header|footer|viewer|platforms|work)-->/g, (_, key) => {
       let part = readPartial('studio-' + key + '.html').trim();
       if (!home && (key === 'header' || key === 'footer')) {
         part = part.replace(' aria-current="page"', '')

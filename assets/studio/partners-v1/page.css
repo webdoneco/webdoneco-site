@@ -24,8 +24,8 @@ p{color:#c0cbde}
 .wash{border-block:1px solid var(--line);background:radial-gradient(ellipse at 90% 0,#2543722e,transparent 60%),linear-gradient(110deg,#10192b,#0c1323)}
 /* Two-piece studio sculpture. Only the small lights and the object move. */
 .partnerHero,#enquire,.sealArt{position:relative;isolation:isolate}
-.partnerHero{background:radial-gradient(ellipse 41% 75% at 77% 49%,#2739617a,transparent),radial-gradient(ellipse 38% 73% at 64% 68%,#da441324,transparent),linear-gradient(109deg,#0a0f1e 25%,#0e1529 85%,#0b1120)}
-.partnerHero:before,#enquire:before,.sealArt:before,.scene:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#a9c8ff0f 1px,transparent 1px),linear-gradient(90deg,#a9c8ff0f 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent,#000 65%,#000 90%,transparent)}
+.partnerHero{overflow:clip;background:radial-gradient(ellipse 41% 75% at 77% 49%,#2739617a,transparent),radial-gradient(ellipse 38% 73% at 64% 68%,#da441324,transparent),linear-gradient(109deg,#0a0f1e 25%,#0e1529 85%,#0b1120)}
+.partnerHero:before,#enquire:before,.sealArt:before,.briefScene:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#a9c8ff0f 1px,transparent 1px),linear-gradient(90deg,#a9c8ff0f 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent,#000 65%,#000 90%,transparent)}
 .partnerHero:after{content:"";position:absolute;bottom:0;height:1px;left:42%;width:50%;background:linear-gradient(90deg,transparent,#ff956f8c,transparent)}
 .partnerHero .duo{gap:1%;grid-template-columns:1.03fr 1fr;min-height:clamp(570px,46vw,747px);padding-block:clamp(60px,5vw,88px)}
 .leadStory{position:relative;z-index:1}
@@ -163,8 +163,8 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
 .cover5 img{transition:transform .6s var(--ease-p);width:100%}
 .cover5:hover img{transform:scale(1.055)}
 .cover5:hover span{color:var(--orange)}
-.pWork small{font-size:11px;letter-spacing:1.5px;display:block;margin:21px 0 7px}
-.pWork p{font-size:15px;margin-top:9px;line-height:1.58;max-width:96%}
+.work5 small{font-size:11px;letter-spacing:1.5px;display:block;margin:21px 0 7px}
+.work5 p{font-size:15px;margin-top:9px;line-height:1.58;max-width:96%}
 /* Handoff walkthrough */
 .pFlow{grid-template-columns:.87fr 1.13fr}
 .stagePick{display:flex;width:100%;border-bottom:1px solid var(--line);color:var(--soft);font:700 clamp(19px,1.8vw,27px)/1.16 var(--heading);letter-spacing:-.04em;text-align:left;gap:5%;padding:clamp(20px,1.8vw,28px) 0}
@@ -184,13 +184,13 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
 #stagePanel{display:grid}
 .stageSlide{grid-area:1/1;display:flex;flex-direction:column;min-width:0}
 .ready .stageSlide[hidden]{display:flex!important;visibility:hidden}
-.scene{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 74%,#f855153a,transparent 60%),linear-gradient(120deg,#202c44,#131b2d);min-height:295px;border-bottom:1px solid var(--border);font-size:clamp(14px,1.14vw,18px)}
-.scene:before,.sealArt:before{background-size:37px 37px;mask-image:radial-gradient(ellipse,black,transparent 75%)}
+.briefScene{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 74%,#f855153a,transparent 60%),linear-gradient(120deg,#202c44,#131b2d);min-height:clamp(290px,22.8vw,358px);border-bottom:1px solid var(--border);font-size:clamp(14px,1.14vw,18px)}
+.briefScene:before,.sealArt:before{background-size:37px 37px;mask-image:radial-gradient(ellipse,black,transparent 75%)}
 .folio{transform:rotate(-6deg);width:17em;background:linear-gradient(130deg,#293652,#0f1829);border:1px solid #b6cffc5c;box-shadow:0 20px 25px #05091c52,0 5px #263047,0 6px #687187,0 12px #19223a,0 13px #687187;border-radius:1.1em;padding:1.4em}
 .stageSlide:not([hidden]) .folio{animation:slideBrief .57s var(--ease-p)}
 @keyframes slideBrief{from{opacity:.35;transform:translateY(12px) rotate(1deg)}}
 .folio small{font-size:.65em;letter-spacing:.13em;display:block}
-.folio b{display:block;font:700 1.33em var(--heading);letter-spacing:-.05em;margin:.36em 0}
+.folio b{display:block;font:700 1.3em var(--heading);letter-spacing:-.045em;margin:.45em 0 .62em;padding-bottom:.36em;border-bottom:1px solid #ffffff38}
 .folio ul,.pModel ul{list-style:none;padding:0;margin:0}
 .folio li{line-height:1.9;font-size:.79em;color:#e9f2ff}
 .folio li .icon{margin-right:.6em;color:#8be6ce;width:1.15em}
@@ -204,6 +204,7 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
 .sceneText strong{margin-top:auto;line-height:1.35;font-size:15px}
 .sceneText strong .icon{color:var(--lit)}
 /* Access policy and scope */
+#privacy{overflow:clip}
 #privacy .duo{padding-block:clamp(75px,7vw,116px);gap:7%}
 .sealArt{width:97%;aspect-ratio:1.05}
 .sealArt .orbits{transform:rotate(21deg)}
@@ -379,7 +380,7 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
  .stagePick[aria-pressed=true]{background:#ff6b3521;border-color:#ff773f}
  .stagePick[aria-pressed=true] span{background:none;box-shadow:none;color:var(--lit)}
  .pFlowFoot{grid-column:1/-1;padding-top:6px}
- .scene{min-height:264px}
+ .briefScene{min-height:264px}
  #privacy .duo{padding-block:70px 55px}
  .sealArt{grid-row:2;width:min(82%,370px)}
  .pRule{gap:16px}
@@ -416,6 +417,7 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
  .pGrid,.modelGrid{grid-template-columns:1fr}
  .pIntro p{font-size:15px}
  .pService{padding:24px}
+ .pService .glyph:after{display:none}
  .pService .glyph{height:85px;position:absolute;top:16px;right:3%;pointer-events:none;width:32%;font-size:9px}
  .pService h3{margin:8px 0 12px;min-height:45px;display:flex;align-items:center;max-width:61%;font-size:22px}
  .pService:before{background:radial-gradient(ellipse 44% 40% at 83% 11%,var(--haze),transparent)}
@@ -423,10 +425,10 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
  .pReceipt{padding-block:13px 17px}
  .tray{gap:5px;margin-top:2px;font-size:14px}
  #work .pGrid{row-gap:29px}
- .pWork small{margin-top:16px}
- .pWork p{max-width:none}
+ .work5 small{margin-top:16px}
+ .work5 p{max-width:none}
  .stagePick{font-size:14px}
- .scene{font-size:13px;min-height:224px}
+ .briefScene{font-size:13px;min-height:224px}
  .sceneText{padding:21px}
  .sceneText p{font-size:15px}
  .sceneText small{font-size:10px;letter-spacing:1.4px}
@@ -466,7 +468,7 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
  .pService h3{font-size:20px}
  .pService p{font-size:14px}
  .stagePick{gap:6px;padding-inline:8px}
- .scene{font-size:12px}
+ .briefScene{font-size:12px}
  .tileGroup label>span{font-size:12px}
  .agencyDraft h3{font-size:26px}
  .questions,.agencyDraft,#partnerForm{padding:21px 16px}
@@ -474,6 +476,10 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
  .questions legend{font-size:17px}
 }
 @media(max-width:344px){
+ .site-header .nav-cta{padding-inline:.43rem}
+ .site-header .nav-cta span{gap:4px}
+ .pService .glyph:before{width:9.8em}
+ .briefScene{font-size:11.5px}
  .leadStory .btn .icon{display:none}
  .leadStory .btn{padding-inline:12px}
  .stagePick{font-size:13px}
@@ -482,3 +488,16 @@ main>section:not(.running) :is(.sculpture,.orbits b,.sealBeam,.glyph span),main>
 }
 
 main>section:not(.running) .folioIcon{animation-play-state:paused}
+
+@media(min-width:621px) and (max-width:900px){
+ #techH .tech-intro{display:block}
+ #techH.wide5 .tech-intro,.still #techH .tech-intro{display:none}
+}
+@media(max-width:380px){
+ #techH .tech-intro{letter-spacing:1.1px;font-size:9px}
+ #brandPause{padding:3px 9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:not(.motion-ok){scroll-behavior:auto}
+ html:not(.motion-ok) main *,html:not(.motion-ok) main *:before,html:not(.motion-ok) main *:after{animation:none!important;transition:none!important}
+}
