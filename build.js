@@ -75,6 +75,7 @@ function getPageSeoMeta(fileName) {
   if (fileName === 'index.html') return { loc: '/', priority: '1.0', changefreq: 'weekly' };
   if (fileName === 'services.html') return { loc: '/services.html', priority: '0.9', changefreq: 'monthly' };
   if ([
+    'white-label-partnerships.html',
     'web-development.html',
     'wordpress-development.html',
     'shopify-development.html',
@@ -142,6 +143,7 @@ function generateRobotsTxt() {
 // Pages where the "Services" nav item should show as active/highlighted.
 // Add filenames here as you build more service pages.
 const ACTIVE_SERVICES_PAGES = [
+  'white-label-partnerships.html',
   'services.html',
   'web-development.html',
   'wordpress-development.html',
@@ -584,6 +586,35 @@ function build() {
     log('⚠ No .html files found in src/pages/ — nothing to build.');
   }
 
+  // The current studio pages share the homepage navigation, gallery and platform strip.
+  // Each page supplies its jump links once. The mobile menu uses the same destinations.
+  function studioLayout(html, fileName) {
+    if (!html.includes('<!--#include studio-header-->')) return html;
+    const links = html.match(/<div id="jumpList" hidden>([\s\S]*?)<\/div>/);
+    if (!links) throw new Error('Missing section links in ' + fileName);
+    const mobile = links[1].trim().split('\n').filter(link => link.startsWith('<a href="#')).join('\n');
+    const home = fileName === 'index.html';
+    return html.replace(/<!--#include studio-(header|footer|viewer|platforms)-->/g, (_, key) => {
+      let part = readPartial('studio-' + key + '.html').trim();
+      if (!home && (key === 'header' || key === 'footer')) {
+        part = part.replace(' aria-current="page"', '')
+          .replace(/href="#(?!main")/g, 'href="/#')
+          .replaceAll('href="/contact.html#quote"', 'href="#enquire"')
+          .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
+      }
+      return part.replace('{{SECTION_LINKS}}', mobile);
+    });
+  }
+
+  // Both enquiry forms use the existing public form destination.
+  function partnerRouting(html) {
+    const contact = fs.readFileSync(path.join(SRC_PAGES_DIR, 'contact.html'), 'utf8');
+    const key = contact.match(/<input type="hidden" name="access_key" value="[^"]+"\s*\/?>/);
+    if (!key || !contact.includes('action="https://api.web3forms.com/submit"'))
+      throw new Error('Check the shared contact form destination before releasing the partnership page.');
+    return html.replace('<!--#include form-routing-->', () => key[0]);
+  }
+
   let builtCount = 0;
   for (const fileName of pageFiles) {
     const srcPath = path.join(SRC_PAGES_DIR, fileName);
@@ -595,8 +626,11 @@ function build() {
     // back to a single newline so the build output matches hand-written spacing.
     const footer = footerTemplate.replace(/\s+$/, '\n');
 
-    const beforeHeader = html.includes('<!--#include header-->');
-    const beforeFooter = html.includes('<!--#include footer-->');
+    const studio = html.includes('<!--#include studio-header-->');
+    html = studioLayout(html, fileName);
+    if (fileName === 'white-label-partnerships.html') html = partnerRouting(html);
+    const beforeHeader = studio || html.includes('<!--#include header-->');
+    const beforeFooter = studio || html.includes('<!--#include footer-->');
     const beforeFavicon = html.includes('<!--#include favicon-->');
 
     html = html.replace('<!--#include header-->', header);
@@ -780,7 +814,7 @@ function build() {
     '- [AI and automation](' + SITE_URL + '/#automationH) — workflows, CRM integrations and follow-up.',
     '- [Website care](' + SITE_URL + '/website-maintenance)',
     '- [Website fixes](' + SITE_URL + '/website-fixes)',
-    '- [White-label agency partnerships](' + SITE_URL + '/#partnersH)',
+    '- [White-label agency partnerships](' + SITE_URL + '/white-label-partnerships) — web development, SEO, advertising and automation under your agency brand.',
     '',
     '## Work and planning',
     '',
