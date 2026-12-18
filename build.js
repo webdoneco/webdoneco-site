@@ -598,7 +598,7 @@ function build() {
       let part = readPartial('studio-' + key + '.html').trim();
       if (!home && (key === 'header' || key === 'footer')) {
         part = part.replace(' aria-current="page"', '')
-          .replace(/href="#(?!main")/g, 'href="/#')
+          .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
           .replaceAll('href="/contact.html#quote"', 'href="#enquire"')
           .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
       }
