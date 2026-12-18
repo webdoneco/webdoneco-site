@@ -120,10 +120,11 @@ if('IntersectionObserver' in window){
  gate.observe($('.partnerHero'));
 }
 
+$('#brandPause').setAttribute('aria-label','View all platforms');
 $('#brandPause').onclick=e=>{
  const show=$('#techH').classList.toggle('wide5'),btn=e.currentTarget;
  btn.setAttribute('aria-pressed',String(show));
- btn.setAttribute('aria-label',show?'Resume platform carousel':'Show all platforms');
+ btn.setAttribute('aria-label',show?'Resume platform carousel':'View all platforms');
  btn.querySelector('span').textContent=show?'Resume':'View all';
 };
 

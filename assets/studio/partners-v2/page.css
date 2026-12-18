@@ -219,7 +219,7 @@ main :is(button,summary){touch-action:manipulation}
 .pService:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--hue),transparent 40%)}
 @media(hover:hover){.pService:hover{transform:translateY(-5px)}}
 .pService:has([aria-pressed=true]){border-color:var(--hue)}
-.cardStudio{height:clamp(150px,12.4vw,195px);isolation:isolate;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse 69% 90% at 50% 60%,var(--aura),transparent)}
+.cardStudio{height:clamp(150px,12.4vw,195px);isolation:isolate;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse 58% 58% at 50% 55%,var(--aura),transparent)}
 .cardStudio:before,.briefScene:before,.agencyDraft:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#d3e0ff36 .85px,transparent 1px) 0 0/17px 17px;mask-image:radial-gradient(ellipse,#000 0%,transparent 76%)}
 .cardStudio b{position:absolute;top:14%;left:7.5%;font:700 11px Inter;letter-spacing:.14em;color:var(--hue)}
 .cardStudio img,.modelArt img{position:absolute;top:10%;height:86%;width:auto;transition:transform .53s var(--ease-p)}
@@ -459,7 +459,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  .partnerHero{background:radial-gradient(ellipse 70% 46% at 50% 73%,#293b624d,transparent),radial-gradient(ellipse 67% 46% at 28% 85%,#f55b1422,transparent)}
  .sculpt .sculpture{width:82%}
  .pIntro{gap:16px}.pIntro br{display:none}.pIntro br:after{content:" "}.pIntro p{justify-self:start;max-width:560px;padding:0}
- .pIntro h2{max-width:560px;text-wrap:pretty}
+ .pIntro h2{max-width:560px;text-wrap:balance}
  #privacy .duo{padding-block:70px 55px}
  .sealArt{grid-row:2;width:min(82%,370px)}
  .pRule{gap:16px}
@@ -495,6 +495,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  .tileGroup{gap:7px}
  .tileGroup label>span{font-size:13px;padding:10px 8px}
  .tileGroup .icon:first-child{font-size:15px}
+ .saveRow button{min-height:46px}
  .partnerOptions label>span{font-size:12px;line-height:1.2}
  .pPrefs select{max-width:100%;flex-basis:100%}
  .pPrefs{gap:19px}
@@ -565,6 +566,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  .directLinks #howChat{max-width:100%}
 }
 @media(max-width:590px){
+ .pIntro h2,.privacyCopy h2,#faq h2,#enquire h2{text-wrap:balance}
  .pIntro p{font-size:15px}
  .assure{gap:21px}
  .assure a{gap:6px}
@@ -576,11 +578,11 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
  .pService{min-height:220px}
  .cardContent{padding:19px 21px 14px}
  .cardStudio{position:absolute;top:0;right:0;width:35%;height:94px}
- .cardStudio .disc{width:86%;height:44%}
- .cardStudio img{height:79%;top:10%}
+ .cardStudio .disc{width:81%;height:42%}
+ .cardStudio img{height:75%;top:9%}
  .cardStudio b{display:none}
  .cardContent h3{display:flex;align-items:center;min-height:54px;max-width:65%}
- .cardContent p{font-size:14px;margin:11px 0 15px}
+ .cardContent p{font-size:14px;margin:14px 0 15px}
  .includes{gap:6px 12px}
  .includes span{font-size:12px}
  .pAdd{padding-top:12px}
