@@ -156,7 +156,9 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
 .devHero:after{content:"";position:absolute;bottom:0;height:1px;left:45%;width:45%;background:linear-gradient(90deg,transparent,#ff784ca3,transparent)}
 .devHero .duo{min-height:clamp(600px,48vw,765px);padding-block:clamp(56px,4.6vw,86px);gap:0;grid-template-columns:45fr 55fr}
 .devCopy{position:relative;z-index:1}
-#wdHeroH{font:700 clamp(75px,7.15vw,111px)/.945 var(--heading);letter-spacing:-.073em;margin:22px 0 26px}
+#wdHeroH{font:700 clamp(75px,7.15vw,111px)/.945 var(--heading);letter-spacing:-.073em;margin:0 0 26px}
+#wdHeroH .kicker{font-family:Inter,Arial,sans-serif}
+#wdHeroH .promise{display:block;margin-top:22px}
 #wdHeroH em{color:#ff713b}
 .devCopy p,.duo h2+p,.tryGrid h2+p{max-width:490px;line-height:1.63;font-size:clamp(16px,1.24vw,19px)}
 .devCopy .actions{margin-top:29px}
@@ -676,7 +678,8 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .devCopy{text-align:center}
  .devCopy .kicker,.devCopy .actions,.benefits{justify-content:center}
  .devCopy .kicker:after{content:"";height:2px;background:var(--orange);width:24px}
- #wdHeroH{font-size:clamp(43px,10.49vw,75px);margin:18px auto 17px;line-height:.99;letter-spacing:-.067em}
+ #wdHeroH{font-size:clamp(43px,10.49vw,75px);margin:0 auto 17px;line-height:.99;letter-spacing:-.067em}
+ #wdHeroH .promise{margin-top:18px}
  #wdHeroH br:first-child{display:none}
  .devCopy p{font-size:16px;margin-inline:auto;max-width:470px}
  .devCopy .actions{margin-top:23px}
@@ -997,12 +1000,12 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 .azGroup.azFocus,.azGroup:hover{border-color:rgb(var(--az)/.55)}
 .azGroup:before{content:"";position:absolute;inset:0 0 auto;height:160px;z-index:-1;background:radial-gradient(ellipse 64% 85% at 50% 25%,rgb(var(--az)/.23),transparent),linear-gradient(180deg,rgb(var(--az)/.065),transparent);pointer-events:none}
 .azGroup:after{content:"";position:absolute;top:0;left:19%;height:1px;width:62%;background:linear-gradient(90deg,transparent,rgb(var(--az)/.85),transparent)}
-.azGroup h3{position:relative;display:grid;place-items:center;height:clamp(105px,8.2vw,129px);border-bottom:1px solid #c7d4f824;margin-bottom:7px;line-height:1;isolation:isolate}
-.azGroup h3:before,.azGroup h3:after{content:"";position:absolute;border:1px solid rgb(var(--az)/.34);width:clamp(118px,10vw,156px);height:33%;border-radius:100%;transform:rotate(-13deg);z-index:-1}
-.azGroup h3:after{border-style:dashed;transform:rotate(-13deg) scale(1.3);opacity:.45}
-.azGroup h3 span{font:700 62px/.94 var(--heading);color:rgb(var(--az));filter:drop-shadow(0 7px 6px #03071d85);display:grid;place-items:center;position:absolute;width:clamp(123px,10vw,151px);aspect-ratio:1;transform:translateY(-2px);transition:transform .45s var(--ease-p)}
-.azReady .azGroup h3 span{background:url(type-az.webp) var(--atlas)/700% 400% no-repeat;color:transparent}
-.azGroup:hover h3 span,.azGroup:focus-within h3 span{transform:translateY(-5px) rotate(6deg) scale(1.055)}
+.azGroup .azLetter{position:relative;display:grid;place-items:center;height:clamp(105px,8.2vw,129px);border-bottom:1px solid #c7d4f824;margin-bottom:7px;line-height:1;isolation:isolate}
+.azGroup .azLetter:before,.azGroup .azLetter:after{content:"";position:absolute;border:1px solid rgb(var(--az)/.34);width:clamp(118px,10vw,156px);height:33%;border-radius:100%;transform:rotate(-13deg);z-index:-1}
+.azGroup .azLetter:after{border-style:dashed;transform:rotate(-13deg) scale(1.3);opacity:.45}
+.azGroup .azLetter span{font:700 62px/.94 var(--heading);color:rgb(var(--az));filter:drop-shadow(0 7px 6px #03071d85);display:grid;place-items:center;position:absolute;width:clamp(123px,10vw,151px);aspect-ratio:1;transform:translateY(-2px);transition:transform .45s var(--ease-p)}
+.azReady .azGroup .azLetter span{background:url(type-az.webp) var(--atlas)/700% 400% no-repeat;color:transparent}
+.azGroup:hover .azLetter span,.azGroup:focus-within .azLetter span{transform:translateY(-5px) rotate(6deg) scale(1.055)}
 .azGroup a{position:relative;gap:12px;font:700 clamp(14px,1.04vw,16px)/1.34 Inter,Arial,sans-serif;letter-spacing:-.024em;min-height:48px;border-radius:10px;padding:9px 5px;color:#eaf1ff;transition:background .2s,color .2s}
 .azGroup a .icon{color:rgb(var(--az));width:22px;height:22px;stroke-width:1.68;transition:transform .25s}
 .azGroup a:after{content:"↗";font-size:15px;font-weight:400;margin-left:auto;opacity:0;color:rgb(var(--az));display:inline-block;transform:translate(-3px,3px);transition:transform .23s,opacity .23s}
@@ -1081,8 +1084,8 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .azIndex button:first-child{grid-column:auto}
  .azIndex button{height:35px;border-radius:8px}
  .azGroup{padding:0 18px 10px}
- .azGroup h3{height:82px;margin-bottom:5px}
- .azGroup h3 span{width:101px}
+ .azGroup .azLetter{height:82px;margin-bottom:5px}
+ .azGroup .azLetter span{width:101px}
  .azGroup a{font-size:15px;min-height:43px;gap:13px;padding:9px 6px}
  .azGroup a:after{display:inline-block;position:static;opacity:.74;transform:none}
  .azCustom{margin-top:14px;padding:18px 16px;gap:12px}
@@ -1094,8 +1097,8 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 }
 @media(max-width:420px){.azCustom input::placeholder,.azSearch input::placeholder{font-size:14px}.azSearch .icon{width:17px}.azCustom input::placeholder{text-overflow:ellipsis}}
 @media(max-width:370px){.azSearch input::placeholder{font-size:12px}.azPager button{width:36px;height:36px}.azSearch{padding-inline:8px}.azIndex{gap:1px}.azCustom label{font-size:19px}.azCustom input::placeholder{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.azGroup{animation:none}.azGroup:hover h3 span,.azGroup:focus-within h3 span{transform:none}}
-@media(forced-colors:active){.azIndex button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}.azReady .azGroup h3 span{background:none;color:CanvasText}}
+@media(prefers-reduced-motion:reduce){.azGroup{animation:none}.azGroup:hover .azLetter span,.azGroup:focus-within .azLetter span{transform:none}}
+@media(forced-colors:active){.azIndex button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}.azReady .azGroup .azLetter span{background:none;color:CanvasText}}
 
 
 /* Keep the search field in place and give each match a visible link. */
@@ -1105,9 +1108,9 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 @media(max-width:370px){#azCount{min-width:78px;font-size:12px}}
 .azGrid.azSearching{display:flex;flex-wrap:wrap}
 .azSearching .azGroup{display:grid;flex:1 1 calc(50% - 10px);min-width:0;align-items:center;grid-template-columns:125px minmax(0,1fr);grid-template-rows:repeat(var(--matches),minmax(0,auto));padding:10px 20px 10px 7px;column-gap:20px}
-.azSearching .azGroup h3{grid-column:1;grid-row:1/-1;height:100%;min-height:81px;border:0;border-right:1px solid #ffffff23;margin:0}
-.azSearching .azGroup h3:before,.azSearching .azGroup h3:after{width:81px;height:25px}
-.azSearching .azGroup h3 span{width:104px}
+.azSearching .azGroup .azLetter{grid-column:1;grid-row:1/-1;height:100%;min-height:81px;border:0;border-right:1px solid #ffffff23;margin:0}
+.azSearching .azGroup .azLetter:before,.azSearching .azGroup .azLetter:after{width:81px;height:25px}
+.azSearching .azGroup .azLetter span{width:104px}
 .azSearching .azGroup:before{height:100%;background:radial-gradient(ellipse 190px 140px at 60px 30%,rgb(var(--az)/.18),transparent)}
 .azSearching .azGroup a{grid-column:2;gap:13px;font-size:clamp(16px,1.25vw,20px);padding:10px;min-height:54px}
 .azSearching .azGroup a:after{display:block;position:static;transform:none;opacity:1;font-size:20px;font-weight:500}
@@ -1116,9 +1119,9 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 }
 @media(max-width:579px){
  .azSearching .azGroup{grid-template-columns:72px minmax(0,1fr);column-gap:8px;padding:8px 8px 8px 0}
- .azSearching .azGroup h3{min-height:63px}
- .azSearching .azGroup h3 span{width:77px}
- .azSearching .azGroup h3:before,.azSearching .azGroup h3:after{width:47px;height:18px}
+ .azSearching .azGroup .azLetter{min-height:63px}
+ .azSearching .azGroup .azLetter span{width:77px}
+ .azSearching .azGroup .azLetter:before,.azSearching .azGroup .azLetter:after{width:47px;height:18px}
  .azSearching .azGroup a{gap:9px;font-size:14px;min-height:48px;padding:9px 3px}
  .azSearching .azGroup a:after{font-size:16px}
  .azSearching .azGroup a .icon{width:18px;height:18px}
