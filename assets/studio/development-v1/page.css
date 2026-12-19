@@ -824,3 +824,125 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 @media (prefers-reduced-motion:reduce){html:not(.motion-ok){scroll-behavior:auto}}
 @media (forced-colors:active){.picks input:checked+span,button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
 
+
+/* Page-level links. Keep the active destination unambiguous. */
+@media(min-width:1121px){
+ .site-header .nav-links>.has-dd:not(:hover)>.nav-link[aria-expanded=false]{background:none;color:#c4ccdd}
+ .site-header .devNav a[aria-current=page]{background:#ff6b351a;color:#ffa37a}
+}
+.heroDemo,.heroDemo i,.editOptions span,.costHelp summary,.faqTopics,.nextOutline li,.featureList span,.switchArt span{display:flex;align-items:center}
+.heroDemo{position:absolute;z-index:3;pointer-events:auto;bottom:-3%;padding:7px 16px 7px 8px;gap:10px;border-radius:40px;border:1px solid #f7d2c444;background:linear-gradient(125deg,#243047fa,#121b30fa);font-size:14px;color:white;box-shadow:0 12px 25px #060c1840;font-weight:700;transition:transform .25s,border-color .25s}
+.heroDemo i{justify-content:center;border-radius:50%;background:linear-gradient(125deg,#ff8d50,#e14205);width:32px;height:32px}
+.heroDemo i .icon{fill:white;stroke:white;font-size:14px}
+.heroDemo>.icon{opacity:.7;width:16px;height:16px}
+.heroDemo:hover{transform:translateY(-3px);border-color:#ff9668}
+#labGuide{max-width:46ch}
+#arcCart{background:radial-gradient(ellipse 80% 90% at 100% 20%,var(--halo),transparent 95%),#f4f4ef}
+.arcRow img{height:auto}
+.arcRow{box-shadow:0 1px 4px #2922160c}
+.arcQty button:focus-visible,.editOptions button:focus-visible{outline:2px solid #2a278f;outline-offset:1px}
+.arcShop .arcArt img{transition:opacity .25s}
+.arcFinishes button:hover:before{transform:scale(1.12)}
+.editOptions{flex:1;display:flex;flex-direction:column;gap:3%;animation:appear .25s both;min-height:0}
+.editOptions>div{margin-block:auto}
+.editOptions>div>span{color:#5745b5;font-size:clamp(11px,2.4cqw,15px);gap:8px}
+.editOptions strong{display:block;margin:1.5% 0;font:700 clamp(19px,4.7cqw,32px)/1.1 var(--heading);letter-spacing:-.04em}
+.editOptions p{font-size:clamp(12px,2.3cqw,15px);line-height:1.4;color:#485374}
+#editBack{min-height:32px;font-size:clamp(12px,2.4cqw,16px);align-self:flex-start;color:#485374}
+#editBack .icon{transform:rotate(180deg)}
+.editOptions .editChoice{background:white;border:1px solid #d5d7eb;min-height:clamp(44px,12cqh,60px);color:#30248e;font-size:clamp(12px,2.4cqw,17px);text-align:left;justify-content:space-between;padding:8px 4%;border-radius:12px;transition:background .2s}
+.editOptions .editChoice:hover{color:white;background:#5041c1}
+@container(max-width:255px){
+ .editOptions{gap:7px}
+ .editChoice .icon{width:16px}
+}
+.costHelp{margin:23px 0 0;border-radius:16px;border:1px solid var(--line);background:linear-gradient(103deg,#20325072,#151e31a6)}
+.costHelp summary{font-size:16px;font-weight:700;cursor:pointer;gap:13px;list-style:none;line-height:1.35;min-height:64px;padding:14px 23px}
+.costHelp summary::-webkit-details-marker{display:none}
+.costHelp summary .icon{width:22px;height:22px;color:var(--lit)}
+.costHelp summary .icon:last-child{margin-left:auto;transition:transform .3s}
+.costHelp[open] summary .icon:last-child{transform:rotate(45deg)}
+.costHelp>div{border-top:1px solid var(--line);padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.costHelp p{font-size:15px}
+.costHelp strong{display:block;color:#fff;margin-bottom:6px}
+.costHelp summary:hover{color:#ff976a}
+.devProject>div{padding-left:18px;position:relative}
+.devProject>div:before{content:"";position:absolute;inset:4px auto auto 0;height:55px;width:2px;background:linear-gradient(var(--lit),#ff875c05);transition:height .3s}
+.devProject:focus-within>div:before,.devProject:hover>div:before{height:95%}
+.devCover span{top:12px;bottom:auto;background:#080e1ded;font-size:12px;min-height:34px;padding:7px 12px}
+.devCover span .icon{width:15px;height:15px}
+.devCover:hover,.devCover:focus-visible{border-color:#ff855caa}
+.buildRail .past{color:#99e9de}
+.buildRail .past .icon{color:#68ddca}
+.buildRail{counter-reset:phases}
+.buildRail button{counter-increment:phases}
+@media(min-width:1060px){
+ .buildRail button:after{content:counter(phases,decimal-leading-zero);font-size:11px;font-weight:700;opacity:.65;letter-spacing:.06em}
+}
+.qualityActions{display:grid;gap:18px;justify-items:start;margin-top:28px}
+#quality .qualityActions .pLink{margin:0}
+.testList>div{padding-block-start:18px;position:relative}
+.testList>div:before{content:"";position:absolute;inset:-1px auto auto 0;width:47px;height:1px;background:currentColor;transition:width .4s}
+.testList>div:nth-child(3n+1){color:#ff905d}
+.testList>div:nth-child(3n+2){color:#71e7ce}
+.testList>div:nth-child(3n){color:#89baff}
+.testList h3{color:white}
+.testList>div .icon{color:inherit;width:42px;height:42px;padding:7px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff16}
+.testList>div:hover:before{width:100%}
+.switchArt span{position:absolute;right:5%;top:8%;gap:8px;border:1px solid #fff3;background:linear-gradient(135deg,#202d42,#101729);box-shadow:0 15px 25px #060c1838;border-radius:13px;color:#fff;min-height:42px;padding:9px 14px;font-size:14px;font-weight:700}
+.switchArt span+span{top:auto;right:auto;left:5%;bottom:9%}
+.switchArt span .icon{color:#7be6ca}
+.switchArt span+span .icon{color:var(--lit)}
+.faqTopics{gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:20px}
+.faqTopics button{color:#d5e1f1;border:1px solid var(--border);padding:9px 16px;min-height:40px;border-radius:30px;font-size:14px;font-weight:700;background:#141d30}
+.faqTopics button[aria-pressed=true]{color:white;border-color:#ff885bba;background:linear-gradient(124deg,#f8723038,#ee682114)}
+.faqTopics button:hover{border-color:#ff915f}
+.faqBody .questionsList details:first-child{border-top:none}
+.partnerLine p{max-width:62ch}
+.briefInputs .features legend small{font:400 14px Inter,Arial,sans-serif;color:#b0c0d9;letter-spacing:0;text-transform:none}
+.features .featureList span{gap:9px;min-height:43px;color:#c6d0e4;font-size:14px;font-weight:500;line-height:1.3;padding:10px 12px;background:#0b14246b}
+.featureList span .icon{border:1px solid #a0aecc6e;background:#0b1424;border-radius:5px;width:18px;height:18px;stroke-width:2.6;padding:1px;color:transparent;flex:none}
+.features .featureList input:checked+span .icon{color:#fff;background:#ba3b08;border-color:#fe8954}
+#featureSummary{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+#featureSummary span{border:1px solid #83dfce40;background:#64dbc511;color:#8eeddd;font-size:13px;border-radius:9px;padding:7px 11px}
+.nextOutline{list-style:none;padding:0;margin:25px 0 30px;display:grid;gap:14px}
+.nextOutline li{font-size:15px;color:#edf1ff;gap:13px}
+.nextOutline li .icon{width:23px;height:23px;color:var(--lit)}
+@media(max-width:1080px){
+ .features .featureList span{font-size:13px;padding:8px 10px}
+ .heroDemo{bottom:-8%}
+}
+@media(max-width:960px){
+ .costHelp>div{grid-template-columns:repeat(2,1fr);gap:25px}
+ .faqTopics button{font-size:13px;padding:8px 12px}
+ .switchArt span{font-size:12px;padding:7px 11px;min-height:36px;border-radius:11px}
+}
+@media(max-width:760px){
+ .devArt{margin-bottom:45px}
+ .heroDemo{bottom:-7%;font-size:13px}
+ .devCover span{top:10px;right:10px}
+ .tryGrid>div:first-child{display:contents}
+ .tryGrid>div:first-child .kicker{margin-bottom:0}
+ #labGuide{margin:0;max-width:none}
+ .tryGrid>div:first-child .useLayout{order:4;margin:0;justify-self:start;min-height:40px}
+ .tryGrid .layoutChoices{margin:0}
+ .tryGrid .tryLab{grid-column:1/-1}
+ .qualityActions{gap:14px}
+}
+@media(max-width:520px){
+ .costHelp>div{grid-template-columns:1fr;padding:18px;gap:18px}
+ .costHelp summary{font-size:14px;gap:10px;padding:14px 16px}
+ .faqTopics{gap:6px}
+ .faqTopics button{font-size:12px;padding:8px 10px}
+ .nextOutline li{font-size:14px}
+ .features .featureList span{font-size:13px;gap:7px;padding-inline:8px}
+ .briefInputs .features legend small{font-size:12px}
+}
+@media(max-width:385px){
+ .faqTopics button{font-size:11px;padding:7px;min-height:37px}
+ .features .featureList span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .heroDemo:hover{transform:none}
+}
+

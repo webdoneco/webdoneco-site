@@ -232,7 +232,13 @@ const demoFiles={
  shop:['Product page','Check the finish selector and the add-to-bag button.'],
  brand:['Brand mark','Check the mark against a dark background.']
 };
-let activeFile,decisions;
+let activeFile,decisions,comments;
+const editsPane=$('.editOptions');
+const commentsByFile={
+ home:['Make the headline larger','Move the button above the fold'],
+ shop:['Show the colour names','Make the bag button stand out'],
+ brand:['Add more space around the logo','Try a light background']
+};
 function updatePortal(){
  let approved=0,edits=0;
  files.forEach(btn=>{
@@ -240,6 +246,9 @@ function updatePortal(){
    if(value==='approved')approved++;
    if(value==='edits')edits++;
    btn.dataset.state=value||'pending';
+   const label=btn.querySelector('small');
+   label.dataset.category ||= label.textContent;
+   label.textContent=value==='edits'?'1 comment':label.dataset.category;
    btn.querySelector('b').textContent=value==='approved'?'Approved':value==='edits'?'Edits':'Review';
  });
  const percent=Math.round(100*approved/files.length);
@@ -250,11 +259,11 @@ function updatePortal(){
  $('#spaceCount').textContent=left?left+' to review':edits?'Edits requested':'All approved';
 }
 function closeReview(){
- overview.hidden=false;review.hidden=true;
+ overview.hidden=false;review.hidden=editsPane.hidden=true;
  if(activeFile)noScroll(activeFile);
 }
 function resetPortal(){
- decisions={brand:'approved'};
+ decisions={brand:'approved'};comments={};
  activeFile=null;
  closeReview();updatePortal();
  $('#portalNotice').textContent='';
@@ -268,19 +277,34 @@ files.forEach(btn=>btn.onclick=()=>{
  $('.proofVisual').dataset.preview=key;
  $('.spaceSub span').textContent=state==='edits'?'Changes requested':state==='approved'?'Approved':'Awaiting review';
  $('#proofName').textContent=demoFiles[key][0];
- $('.proofText p').textContent=demoFiles[key][1];
+ $('.proofText p').textContent=comments[key]?'Your note — '+comments[key]:demoFiles[key][1];
  $('#approveFile').setAttribute('aria-pressed',String(state==='approved'));
  $('#reviseFile').setAttribute('aria-pressed',String(state==='edits'));
  noScroll($('#spaceBack'));
 });
 function decide(state){
  const key=activeFile.dataset.file;
+ if(state==='approved')delete comments[key];
  decisions[key]=state;
  updatePortal();closeReview();
  $('#portalNotice').textContent=demoFiles[key][0]+(state==='approved'?' approved. ':' changes requested. ')+$('#spaceProgress').textContent+'.';
 }
 $('#approveFile').onclick=()=>decide('approved');
-$('#reviseFile').onclick=()=>decide('edits');
+$('#reviseFile').onclick=()=>{
+ const key=activeFile.dataset.file;
+ $('#editTitle').textContent=demoFiles[key][0];
+ all('.editChoice').forEach((button,i)=>{
+   const comment=commentsByFile[key][i];
+   button.querySelector('span').textContent=comment;
+   button.onclick=()=>{comments[key]=comment;decide('edits')};
+ });
+ review.hidden=true;editsPane.hidden=false;
+ noScroll($('#editBack'));
+};
+$('#editBack').onclick=()=>{
+ editsPane.hidden=true;review.hidden=false;noScroll($('#reviseFile'));
+};
+editsPane.addEventListener('keydown',e=>{if(e.key==='Escape')$('#editBack').click()});
 $('#spaceBack').onclick=closeReview;
 review.addEventListener('keydown',e=>{if(e.key==='Escape')closeReview()});
 
@@ -304,6 +328,7 @@ function schedule(){
 }
 function stage(i){
  cursor=i;press(steps,steps[i]);
+ steps.forEach((step,index)=>step.classList.toggle('past',index<i));
  examples.forEach((item,index)=>item.hidden=index!==i);
  schedule();
 }
@@ -349,6 +374,14 @@ function refreshBrief(){
  const name=tile.dataset.label,amount=tile.querySelector('strong').textContent;
  const weeks=tile.querySelector('.pfCost span:last-child').textContent.trim();
  const scope=work[build.value]+tasks[task.value]+'.';
+ all('.featureList').forEach(group=>group.hidden=group.dataset.for!==task.value);
+ const options=all('.featureList:not([hidden]) input:checked').map(input=>input.value);
+ const tags=$('#featureSummary');
+ tags.replaceChildren();
+ tags.hidden=!options.length;
+ options.forEach(option=>{
+   const tag=document.createElement('span');tag.textContent=option;tags.append(tag);
+ });
  $('#recLabel').textContent=proposed?'Suggested platform':'Your platform choice';
  $('#recHeading').textContent=name;
  const check=fit[task.value]!==key&&!proposed;
@@ -358,7 +391,7 @@ function refreshBrief(){
  $('#scopeHint').textContent=scope;
  draft=[build.nextElementSibling.textContent.trim()+' · '+task.nextElementSibling.textContent.trim(),
    name+(proposed?' (open to advice)':' (preferred)')+' · Target launch — '+deadline.value,
-   scope].join('\n');
+   scope,options.length?'Features — '+options.join(', '):''].filter(Boolean).join('\n');
  $('#manualCopy').hidden=true;
  $('#copyNote').textContent='';
  if(!brief.hidden)include(true);
@@ -383,6 +416,9 @@ all('[data-move]').forEach(a=>a.onclick=()=>{
 $('.useLayout').onclick=()=>{
  const goal=$('[data-layout][aria-pressed=true]').dataset.layout;
  $('[name=goal][value='+goal+']').checked=true;
+ const defaults=goal==='enquiry'?[1,2]:goal==='shop'?[0,1,2]:[0,1];
+ const boxes=all('.featureList[data-for="'+goal+'"] input');
+ defaults.forEach(i=>boxes[i].checked=true);
  choice.value='auto';refreshBrief();
 };
 $('#clearPlan').onclick=resetBrief;
@@ -398,6 +434,18 @@ $('#copyBrief').onclick=async()=>{
 };
 refreshBrief();
 
+
+// Native FAQ disclosures remain available with or without this filter.
+const topics=all('.faqTopics button');
+topics.forEach(button=>button.onclick=()=>{
+ press(topics,button);
+ let first=true;
+ all('.questionsList details').forEach(answer=>{
+   answer.hidden=button.dataset.topic!=='all'&&button.dataset.topic!==answer.dataset.category;
+   answer.open=!answer.hidden&&first;
+   if(!answer.hidden)first=false;
+ });
+});
 
 // Either contact works on its own. When both are supplied, keep both in the same enquiry.
 const form=$('#partnerForm'),send=form.querySelector('[type="submit"]'),response=$('#formStatus');
