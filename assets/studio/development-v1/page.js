@@ -362,6 +362,149 @@ if('IntersectionObserver' in window){
 }else areas.forEach(area=>area.classList.add('running'));
 schedule();
 
+// A–Z directory. Its links and letters remain readable without JavaScript.
+let keepGoal=false;
+const nicheInput=$('#azChosen'), nichePanel=$('#azSelection');
+function cleanName(value){
+ return value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().replace(/\s+/g,' ');
+}
+function nicheLine(){
+ const value=cleanName(nicheInput.value);
+ return nichePanel.hidden||!value?'':'Website type or niche — '+value;
+}
+function resetNiche(){
+ nichePanel.hidden=true;
+ nicheInput.value='';
+ $('#azName').value='';
+ $('#azName').setCustomValidity('');
+}
+function chatDraft(){
+ return baseChat+'?text='+encodeURIComponent('Hi WebDone Co. Please review my website brief.\n\n'+draft);
+}
+function initDirectory(){
+ const section=$('#website-types'),grid=$('#azList'),find=$('#azFind'),custom=$('#azName');
+ const letters=all('.azIndex button'),pager=$('.azPager'),empty=$('.azEmpty'),fold=$('.azFold');
+ const normal=value=>value.toLowerCase().normalize('NFKD').replace(/[\s\u0300-\u036f’'&.-]+/g,'');
+ const groups=all('.azGroup').map(el=>({
+   el,initial:el.dataset.initial,
+   items:Array.from(el.querySelectorAll('a'),a=>({
+     a,title:normal(a.textContent),terms:(a.dataset.terms||'').split(' ').map(normal)
+   }))
+ }));
+ let current=0,showAll=false;
+ const sizes=['(min-width:580px)','(min-width:870px)','(min-width:1120px)'].map(q=>matchMedia(q));
+ const columns=()=>sizes.filter(m=>m.matches).length+1;
+ const start=()=>Math.min(current,groups.length-columns());
+ function render(){
+   const query=normal(find.value),first=start(),last=first+columns()-1;
+   const active=groups[current].initial;
+   let count=0;
+   groups.forEach(({el,items},i)=>{
+     const inRange=i>=first&&i<=last;
+     let matched=0;
+     items.forEach(({a,title,terms})=>{
+       const hit=!query||title.includes(query)||(query.length>=3&&terms.some(t=>t.includes(query)));
+       a.hidden=!hit;
+       if(hit)matched++;
+     });
+     el.hidden=query?!matched:!showAll&&!inRange;
+     el.classList.toggle('azFocus',!query&&!showAll&&i===current);
+     if(!el.hidden)count+=matched;
+   });
+   letters.forEach((button,n)=>{
+     const selected=!query&&(showAll?n===0:button.dataset.letter===active);
+     button.setAttribute('aria-pressed',String(selected));
+     button.classList.toggle('azRange',!query&&!showAll&&n>first&&n<=last+1);
+   });
+   grid.classList.toggle('azSearching',!!query);
+   empty.hidden=count>0;
+   grid.hidden=!count;
+   pager.hidden=!!query||showAll;
+   fold.hidden=!showAll||!!query;
+   const span=columns()===1?active:(groups[first].initial+' to '+groups[last].initial);
+   $('#azStatus').textContent=count+(count===1?' website type':' website types')+(query||showAll?'':' from '+span);
+ }
+ function browse(index,allTypes=false){
+   find.value='';showAll=allTypes;current=index;
+   render();
+ }
+ letters.forEach((button,n)=>button.onclick=()=>browse(Math.max(0,n-1),!n));
+ $('#azBack').onclick=()=>browse(start()===0?groups.length-columns():Math.max(0,start()-columns()));
+ $('#azNext').onclick=()=>browse(start()+columns()>=groups.length?0:start()+columns());
+ fold.querySelector('button').onclick=()=>{
+   browse(0);noScroll(letters[1]);section.scrollIntoView({block:'start'});
+ };
+ find.addEventListener('input',render);
+ find.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&!e.isComposing){
+     e.preventDefault();
+     if(!empty.hidden)$('#azUseSearch').click();
+     else{
+       const shown=grid.querySelectorAll('.azGroup:not([hidden]) a:not([hidden])');
+       if(shown.length)shown[0].focus();
+     }
+   }
+ });
+ sizes.forEach(m=>m.addEventListener('change',render));
+ // Keep the visitor's explicit platform and feature choices when a new type is selected.
+ $('.briefInputs').addEventListener('change',()=>{keepGoal=true});
+ all('[data-pf],.useLayout').forEach(a=>a.addEventListener('click',()=>{keepGoal=true}));
+ function choose(value,goal){
+   nicheInput.value=cleanName(value);
+   nichePanel.hidden=false;
+   if(!keepGoal){
+     const radio=$('[name=goal][value="'+(goal||'enquiry')+'"]');
+     radio.checked=true;
+   }
+   refreshBrief();
+   const heading=$('#planH');
+   heading.tabIndex=-1;
+   noScroll(heading);
+   if(location.hash!=='#planner')location.hash='planner';
+   else $('#planner').scrollIntoView({block:'start'});
+ }
+ grid.addEventListener('click',e=>{
+   const a=e.target.closest('a');
+   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();choose(a.textContent,a.dataset.goal);
+ });
+ $('#azUseSearch').onclick=()=>choose(find.value);
+ custom.oninput=()=>custom.setCustomValidity('');
+ $('#azCustom').onsubmit=e=>{
+   e.preventDefault();
+   const value=cleanName(custom.value);
+   if(!value){
+     custom.setCustomValidity('Enter your niche to continue.');
+     custom.reportValidity();
+     return;
+   }
+   choose(value);
+ };
+ nicheInput.addEventListener('input',refreshBrief);
+ $('#azRemove').onclick=()=>{
+   resetNiche();refreshBrief();noScroll($('[name=goal]:checked'));
+ };
+ chat.addEventListener('click',e=>{
+   if(brief.hidden||!nicheLine()||e.defaultPrevented)return;
+   e.preventDefault();
+   window.open(chatDraft(),'_blank','noopener,noreferrer');
+ });
+ // Load one small type atlas as the section approaches. Text is the fallback.
+ function loadLetters(){
+   const sheet=new Image();
+   sheet.onload=()=>section.classList.add('azReady');
+   sheet.src='/assets/studio/development-v1/type-az.webp';
+ }
+ if('IntersectionObserver' in window){
+   const near=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.isIntersecting)){near.disconnect();loadLetters()}
+   },{rootMargin:'550px'});
+   near.observe(section);
+ }else loadLetters();
+ render();
+ $('.azTools').hidden=$('.azIndex').hidden=$('#azCustom').hidden=false;
+}
+
 // Read the price and time from the comparison so the planner stays in sync.
 const choice=$('#platformSelect'),deadline=$('#launchSelect'),brief=$('.includeBrief'),note=$('#agencyMessage');
 const chat=$('#openWhatsApp'),baseChat=chat.href,attach=$('#applyBrief');
@@ -375,7 +518,7 @@ function include(on){
  note.setCustomValidity('');
  $('#messageTitle').textContent=on?'Anything else? (optional)':'What do you need?';
  $('#included').textContent=on?draft:'';
- chat.href=on?baseChat+'?text='+encodeURIComponent('Hi WebDone Co. Please review my website brief.\n\n'+draft):baseChat;
+ chat.href=on&&!nicheLine()?chatDraft():baseChat;
  $('#howChat').hidden=!on;
  chat.querySelector('span').textContent=on?'Review brief in WhatsApp':'Chat on WhatsApp';
  attach.firstChild.textContent=on?'Review my enquiry ':'Add brief to enquiry ';
@@ -405,7 +548,7 @@ function refreshBrief(){
  $('#scopeHint').textContent=scope;
  $('#projectType').textContent=build.nextElementSibling.textContent.trim();
  $('#projectDate').textContent=deadline.value==='Flexible'?'Flexible launch':'Launch goal — '+deadline.value;
- draft=[build.nextElementSibling.textContent.trim()+' · '+task.nextElementSibling.textContent.trim(),
+ draft=[nicheLine(),build.nextElementSibling.textContent.trim()+' · '+task.nextElementSibling.textContent.trim(),
    name+(proposed?' (open to advice)':' (preferred)')+' · Target launch — '+deadline.value,
    scope,options.length?'Features — '+options.join(', '):''].filter(Boolean).join('\n');
  $('#manualCopy').hidden=true;
@@ -413,6 +556,7 @@ function refreshBrief(){
  if(!brief.hidden)include(true);
 }
 function resetBrief(){
+ resetNiche();keepGoal=false;
  include(false);
  all('.picks input').forEach(input=>input.checked=input.defaultChecked);
  choice.selectedIndex=deadline.selectedIndex=0;
@@ -437,6 +581,7 @@ $('.useLayout').onclick=()=>{
  defaults.forEach(i=>boxes[i].checked=true);
  choice.value='auto';refreshBrief();
 };
+initDirectory();
 $('#clearPlan').onclick=resetBrief;
 $('#removeBrief').onclick=()=>{include(false);note.focus({preventScroll:true})};
 attach.onclick=()=>include(true);
