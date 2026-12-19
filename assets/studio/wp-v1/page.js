@@ -168,6 +168,9 @@ function showOrder(open){
  receipt.hidden=!open;
  orderBtn.setAttribute('aria-expanded',String(open));
  orderBtn.firstChild.textContent=open?'Hide sample order ':'See the order in WooCommerce ';
+ if(open&&receipt.getBoundingClientRect().bottom>innerHeight-22){
+  receipt.scrollIntoView({block:'nearest',behavior:still?'instant':'smooth'});
+ }
 }
 function orderSummary(){
  const qty=stock[finish.dataset.swatch],name=finish.getAttribute('aria-label');
@@ -178,6 +181,7 @@ function orderSummary(){
  $('#more').disabled=units>=qty;
  const total=units*120+Number(carrier.value);
  $('#cartAmount').textContent='$'+total.toLocaleString('en-US');
+ $('#lineTotal').textContent=$('#cartAmount').textContent;
  $('#lineItem').textContent=units+' × '+name+' lamp';
  $('#lineShip').textContent=carrier.selectedOptions[0].textContent;
  $('#lineStock').textContent=(qty-units)+' of '+qty+' remaining';
@@ -198,7 +202,11 @@ $('#less').onclick=()=>{units--;orderSummary()};
 $('#more').onclick=()=>{units++;orderSummary()};
 carrier.onchange=orderSummary;
 orderBtn.onclick=()=>showOrder(receipt.hidden);
-$('#editCart').onclick=()=>{showOrder(false);orderBtn.focus({preventScroll:true})};
+$('#editCart').onclick=()=>{
+ showOrder(false);
+ orderBtn.focus({preventScroll:true});
+ $('.wooLab').scrollIntoView({block:'nearest',behavior:still?'instant':'smooth'});
+};
 orderSummary();
 
 // Load the full portfolio image only if the visitor opens it.
@@ -259,7 +267,8 @@ syncRoad();
 const wizard=$('#wizard'),project=$('#projectPick'),pages=$('#pagePick'),products=$('#stockPick'),deadline=$('#deadline');
 const extras=all('[name="features"]'),brief=$('.includeBrief'),note=$('#agencyMessage');
 const chat=$('#openWhatsApp'),baseChat=chat.href,attach=$('#applyBrief');
-let draft='';
+let draft='',preferred='',pickedProject=false,pickedPages=false;
+const packages=['launch','growth','scale'];
 function include(on){
  brief.hidden=!on;note.required=!on;note.setCustomValidity('');
  $('#messageTitle').textContent=on?'Anything else? (optional)':'What do you need?';
@@ -278,17 +287,24 @@ function recalc(){
  const large=pages.selectedIndex===2||(shop&&products.selectedIndex===1);
  const complex=key==='course'||key==='plugin'||has('members')||has('custom');
  const growth=shop||pages.selectedIndex===1||key==='booking'||has('store')||has('book');
- const plan=large||complex?'scale':growth?'growth':'launch';
+ const match=large||complex?'scale':growth?'growth':'launch';
+ const plan=packages[Math.max(packages.indexOf(preferred),packages.indexOf(match))];
+ const requested=preferred?$('#wp-'+preferred+' h3').textContent:'';
+ $('#planPref').hidden=!preferred;
+ $('#prefName').textContent=preferred?requested+' selected':'';
+ $('#suggestionKind').textContent=plan===preferred?'Your package':'Suggested package';
  const card=$('#wp-'+plan);
  const name=card.querySelector('h3').textContent,price=card.querySelector('.dollars strong').textContent;
- const scope=pages.value.toLowerCase()+(pages.selectedIndex===3?' on page count':' pages')+
+ const scope=(pages.selectedIndex===3?'Pages to confirm':pages.value.toLowerCase()+' pages')+
    (shop?' · '+(products.selectedIndex===2?'Products to confirm':products.value+' products'):'');
  const type=project.selectedOptions[0].textContent+' · '+$('[name=starting]:checked').value;
  const list=features.map(el=>el.nextElementSibling.textContent.trim()).join(', ');
- const unsure=pages.selectedIndex===3||shop&&products.selectedIndex===2;
+ const unsure=key==='undecided'||pages.selectedIndex===3||shop&&products.selectedIndex===2;
  $('#summaryPlan').textContent=name;
  $('#summaryPrice').textContent=price;
- $('#briefReason').textContent=unsure?'We’ll confirm the scope and package once the content count is clear.':
+ $('#briefReason').textContent=preferred&&preferred!==plan?'Your choices go beyond '+requested+'. We’ll review the extra work with you.':
+  unsure?'We’ll confirm the best fit once we know what you need.':
+  preferred&&preferred!==match?'You chose '+name+'. We’ll check whether a smaller package would also work.':
   large?'The larger page count or catalogue needs a tailored build.':
   complex?'We’ll scope the custom features and how people will access them.':
   shop?'Includes a WooCommerce store with up to 50 products.':
@@ -299,12 +315,13 @@ function recalc(){
  $('#summaryDate').textContent=deadline.value;
  $('#summaryExtras').hidden=!list;
  $('#summaryExtras').textContent=list;
- draft=['WordPress project — '+type,'Scope — '+$('#summarySize').textContent,'Preferred launch — '+deadline.value,
-   list?'Extras — '+list:'','Suggested package — '+name+' from '+price+' USD (subject to review)'].filter(Boolean).join('\n');
+ draft=['WordPress project — '+type,preferred&&preferred!==plan?'Preferred package — '+requested:'','Scope — '+$('#summarySize').textContent,'Preferred launch — '+deadline.value,
+   list?'Extras — '+list:'',$('#suggestionKind').textContent+' — '+name+' from '+price+' USD (subject to review)'].filter(Boolean).join('\n');
  $('#manualCopy').hidden=true;$('#copyStatus').textContent='';
  if(!brief.hidden)include(true);
 }
 function defaults(){
+ preferred='';pickedProject=false;pickedPages=false;
  [project,pages,products,deadline].forEach(el=>el.selectedIndex=0);
  $('[name="starting"]').checked=true;
  extras.forEach(el=>el.checked=false);
@@ -312,14 +329,29 @@ function defaults(){
 function resetBrief(){
  defaults();include(false);recalc();
 }
-all('a[data-build]').forEach(a=>a.addEventListener('click',e=>{
+all('a[data-build],a[data-pack]').forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
- if(a.dataset.pack)defaults();
- project.value=a.dataset.build;
+ if(a.dataset.pack){
+  // A package sets a preference without overwriting an existing project brief.
+  preferred=a.dataset.pack;
+  if(!pickedProject)project.value='undecided';
+  if(!pickedPages)pages.selectedIndex=3;
+ }else{
+  pickedProject=true;
+  project.value=a.dataset.build;
+ }
  recalc();
  document.dispatchEvent(new Event('wd:plan'));
 }));
-wizard.addEventListener('change',()=>{recalc();document.dispatchEvent(new Event('wd:plan'))});
+$('#clearPref').onclick=()=>{
+ preferred='';recalc();document.dispatchEvent(new Event('wd:plan'));
+ project.focus({preventScroll:true});
+};
+wizard.addEventListener('change',e=>{
+ if(e.target===project)pickedProject=true;
+ if(e.target===pages)pickedPages=true;
+ recalc();document.dispatchEvent(new Event('wd:plan'));
+});
 $('#resetPlan').onclick=resetBrief;
 $('#removeBrief').onclick=()=>{include(false);note.focus({preventScroll:true})};
 attach.onclick=()=>include(true);
