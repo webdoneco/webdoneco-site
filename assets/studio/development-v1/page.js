@@ -218,7 +218,7 @@ function refreshBrief(){
  const task=$('[name=goal]:checked'),build=$('[name=build]:checked');
  const proposed=choice.value==='auto', key=proposed?fit[task.value]:choice.value;
  const tile=$('.platform[data-key="'+key+'"]');
- const name=tile.querySelector('h3').textContent.trim(),amount=tile.querySelector('strong').textContent;
+ const name=tile.dataset.label,amount=tile.querySelector('strong').textContent;
  const weeks=tile.querySelector('.pfCost span:last-child').textContent.trim();
  const scope=work[build.value]+tasks[task.value]+'.';
  $('#recLabel').textContent=proposed?'Suggested platform':'Your platform choice';

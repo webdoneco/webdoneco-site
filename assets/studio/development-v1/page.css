@@ -165,6 +165,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
 .benefits span{gap:8px}
 .benefits .icon{color:var(--lit);width:17px;height:17px}
 .devArt{position:relative;aspect-ratio:1.19;display:grid;place-items:center;pointer-events:none}
+.devArt picture{display:contents}
 .devArt img{position:absolute;max-width:none;width:115%;top:-4%;left:-6%;z-index:1;animation:devHover 7s ease-in-out infinite}
 .devSpace{position:absolute;inset:-22% -46%;background:url(/assets/studio/v3/dust.svg) repeat center;background-size:850px;opacity:.78;mask-image:radial-gradient(ellipse at 56% 55%,#000 35%,transparent 72%);animation:devStars 12s alternate ease-in-out infinite}
 .devOrbit{position:absolute;width:110%;aspect-ratio:1;transform:rotate(-23deg) scaleY(.64)}
@@ -180,7 +181,7 @@ input:is([type=tel],[type=text],[type=email]):focus-visible,textarea:focus-visib
 @keyframes devStars{to{opacity:.4;transform:translateY(-17px)}}
 @keyframes devHover{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-2.6%) rotate(.7deg)}}
 @keyframes devShine{to{opacity:.35;transform:scale(.55)}}
-main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switchArt i,.switchArt img,.orbital i,.partnerLine img),.tech:not(.running) .ticker>div{animation-play-state:paused}
+main>section:not(.running) :is(.objects img,.devSpace,.devArt img,.devDot,.devOrbit b,.switchArt i,.switchArt img,.orbital i,.partnerLine img),.tech:not(.running) .ticker>div{animation-play-state:paused}
 .duo h2+p,.tryGrid h2+p{margin-top:22px}
 .pIntro>.pLink{justify-self:end}
 /* The sample changes composition at each device width. */
@@ -245,7 +246,7 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 .tryLab[data-size=phone] .objects .tryContent{margin:auto 0 0}
 .tryLab[data-size=phone] .objects .tryContent strong{font-size:25px;line-height:1}
 .tryLab[data-size=phone] .objects .tryContent br{display:none}
-.tryLab[data-size=phone] .objects .tryContent br:after{content:" "}
+
 .tryLab[data-size=phone] .objects img{width:87%;right:5%;top:16%;bottom:auto}
 .tryLab[data-size=phone] .buildings .tryContent{margin:auto 0 12%}
 @container (max-width:415px){
@@ -268,7 +269,7 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 .platform:nth-child(3){--tint:#ffac6f}
 .platform:nth-child(4){--tint:#bcabff}
 .pfArt{display:grid;justify-items:center;position:relative;isolation:isolate;padding:21px 0 6px}
-.pfArt:before{content:"";position:absolute;inset:0 -15%;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 67%);z-index:-1}
+.pfArt:before{content:"";position:absolute;inset:0 -8%;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 67%);z-index:-1}
 .pfArt:after{content:"";position:absolute;width:82%;height:56%;bottom:13%;border:1px solid color-mix(in srgb,var(--tint) 36%,transparent);transform:skewY(-12deg) scaleY(.48);border-radius:50%;z-index:-1}
 .pfArt span{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--tint)}
 .pfArt img{width:min(80%,183px);transition:transform .53s var(--ease-p);filter:drop-shadow(0 13px 9px #070c17a1)}
@@ -397,7 +398,10 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 #manualCopy{margin-top:12px;width:100%;padding:12px;min-height:130px;color:white;background:var(--ink)}
 #partnerForm label #messageTitle{color:white;font:700 14px Inter,sans-serif}
 #removeBrief{display:block;min-height:34px;font-size:13px;color:#ffb291;text-decoration:underline;text-underline-offset:4px;margin-top:5px}
-#partnerForm{min-width:0}
+#partnerForm{min-width:0;scroll-margin-top:10px}
+#partnerForm .includeBrief{margin:0 0 20px}
+#partnerForm .includeBrief p{font-size:14px}
+#partnerForm .includeBrief strong{margin-right:auto}
 .directLinks a{max-width:100%}
 .directLinks a:hover{border-color:var(--lit)}
 #jumpList{max-height:calc(100dvh - 160px);overflow:auto}
@@ -410,8 +414,8 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .platform{padding:0 25px 24px}
  .pfArt{justify-items:start;padding:34px 0 0}
  .pfArt img{position:absolute;width:121px;right:-12px;top:7px}
- .pfArt:after{width:140px;height:110px;right:-23px;bottom:auto}
- .pfArt:before{inset:0 -50% -70px 15%}
+ .pfArt:after{width:137px;height:97px;right:-17px;bottom:auto}
+ .pfArt:before{inset:0 -7% -41px 15%}
  .platform h3 a{display:inline-flex;gap:10px}
  .platform h3{margin:6px 76px 13px 0}
  .tryGrid{grid-template-columns:.81fr 1.19fr;gap:4%}
@@ -485,7 +489,7 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .benefits{margin-top:17px;font-size:12px;gap:16px}
  .devHero{background:radial-gradient(ellipse 56% 27% at 55% 77%,#ff571c3a,transparent),radial-gradient(ellipse at center bottom,#152442,transparent 70%),#0a0f1e}
  .devHero:before{mask-image:linear-gradient(transparent 15%,black);background-size:52px 52px}
- .devArt{width:min(100vw,550px);margin:15px auto 0;flex:none;aspect-ratio:1.22}
+ .devArt{width:min(100vw,550px);margin:15px 0 0;align-self:center;flex:none;aspect-ratio:1.22}
  .devArt img{width:101%;left:-.5%;top:1%}
  .devArt .devOrbit{width:88%}
  .devDot.d3{left:5%}
@@ -502,13 +506,13 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .tryLab[data-size=tablet] .tryView{width:75%}
  .tryTop>div{padding:3px;gap:2px}
  .tryTop button{height:36px}
- .pfArt img{width:95px;right:-17px;top:4px}
+ .pfArt img{width:93px;right:-13px;top:10px}
  .platformsGrid{gap:14px}
  .pfArt{padding-top:24px}
  .pfArt span{font-size:10px;letter-spacing:.05em}
  .pfArt:after{width:95px;height:75px;right:-18px}
- .platform h3{margin:15px 0 0}
- .platform h3 a{display:flex}
+ .platform h3{margin:15px 0 0;font-size:20px}
+ .platform h3 a{display:inline-flex;gap:7px}
  .platform p{font-size:14px;margin:10px 0 16px}
  .pfCost{font-size:12px;padding:15px 0}
  .pfCost strong{font-size:20px}
@@ -551,9 +555,9 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .platformsGrid{grid-template-columns:1fr}
  .pfArt{padding-top:28px}
  .platform{padding-inline:22px}
- .pfArt img{right:-7px;top:3px;width:122px}
+ .pfArt img{right:-7px;top:3px;width:112px}
  .pfArt:after{width:131px;height:92px;right:-13px}
- .platform h3{margin:8px 84px 15px 0;font-size:24px}
+ .platform h3{margin:8px 69px 15px 0;font-size:24px}
  .platform h3 a{display:inline-flex;gap:8px}
  .platform p{font-size:15px}
  .pfCost{font-size:13px;padding:18px 0}
@@ -613,7 +617,9 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 }
 @media(max-width:370px){
  .wrap{width:91%}
- .devCopy .btn{font-size:12px;gap:5px;padding-inline:8px}
+ .devCopy .btn{font-size:12px;gap:5px;padding-inline:9px}
+ .devCopy .outline .icon{display:none}
+ .devCopy .actions{gap:6px}
  .benefits{gap:9px;font-size:10px}
  .devCopy .kicker{font-size:10px;letter-spacing:1.25px}
  #wdHeroH{font-size:10.6vw}
@@ -625,7 +631,9 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .tryBottom{font-size:10px}
  .buildRail button{font-size:10px}
  .platform h3{font-size:22px}
- .pfArt img{width:94px}
+ .pfArt img{width:90px;right:-10px}
+ .platform h3{margin-right:54px}
+ .pfArt span{font-size:9px}
  .directLinks a{gap:10px;padding-inline:12px}
  .planCost strong{font-size:20px}
 }
