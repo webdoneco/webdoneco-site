@@ -145,13 +145,27 @@ function tellLayout(){
  $('#labCaption').textContent=selected.textContent.trim()+' · '+device;
  $('#labGuide').textContent=guides[selected.dataset.layout];
 }
-layouts.forEach(b=>b.onclick=()=>{
+const demoIds={enquiry:'#business-website',shop:'#online-store',portal:'#client-portal'};
+function activeDemo(){
+ return layouts.find(b=>demoIds[b.dataset.layout]===location.hash);
+}
+function showConcept(b){
  press(layouts,b);
  all('[data-example]').forEach(example=>{
    example.hidden=example.dataset.example!==b.dataset.layout;
  });
  tellLayout();
+}
+layouts.forEach(b=>b.onclick=()=>{
+ showConcept(b);
+ if(activeDemo())history.replaceState(history.state,'',demoIds[b.dataset.layout]);
 });
+function useSharedDemo(){
+ const target=activeDemo();
+ if(target)showConcept(target);
+}
+useSharedDemo();
+addEventListener('hashchange',useSharedDemo);
 views.forEach(b=>b.onclick=()=>{press(views,b);lab.dataset.size=b.dataset.size;tellLayout()});
 all('[data-demo],[data-back]').forEach(b=>b.onclick=()=>{
  const show=b.hasAttribute('data-demo');
@@ -389,6 +403,8 @@ function refreshBrief(){
  $('#startPrice').textContent=amount;
  $('#estimated').textContent=weeks;
  $('#scopeHint').textContent=scope;
+ $('#projectType').textContent=build.nextElementSibling.textContent.trim();
+ $('#projectDate').textContent=deadline.value==='Flexible'?'Flexible launch':'Launch goal — '+deadline.value;
  draft=[build.nextElementSibling.textContent.trim()+' · '+task.nextElementSibling.textContent.trim(),
    name+(proposed?' (open to advice)':' (preferred)')+' · Target launch — '+deadline.value,
    scope,options.length?'Features — '+options.join(', '):''].filter(Boolean).join('\n');

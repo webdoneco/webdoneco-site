@@ -22,9 +22,9 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/studio/v3/DMSans_700Bold.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/studio/v3/Inter_400Regular.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/studio/v3/site.css">
-<link rel="stylesheet" href="/assets/studio/development-v1/page.css?v=dec19b">
+<link rel="stylesheet" href="/assets/studio/development-v1/page.css?v=dec19c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webdoneco.com/#organization","name":"WebDone Co.","url":"https://webdoneco.com/","logo":"https://webdoneco.com/assets/images/webdone-logo.webp"},{"@type":"WebSite","@id":"https://webdoneco.com/#website","url":"https://webdoneco.com/","name":"WebDone Co.","publisher":{"@id":"https://webdoneco.com/#organization"}},{"@type":"WebPage","@id":"https://webdoneco.com/web-development#webpage","url":"https://webdoneco.com/web-development","name":"Web Development Services | WordPress, Shopify & Custom Sites","description":"Compare WordPress, Shopify, Wix and custom web development. Preview responsive layouts, see starting prices and request a website quote from WebDone Co.","inLanguage":"en","isPartOf":{"@id":"https://webdoneco.com/#website"},"breadcrumb":{"@id":"https://webdoneco.com/web-development#breadcrumbs"},"mainEntity":{"@id":"https://webdoneco.com/web-development#service"}},{"@type":"BreadcrumbList","@id":"https://webdoneco.com/web-development#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://webdoneco.com/"},{"@type":"ListItem","position":2,"name":"Web development","item":"https://webdoneco.com/web-development"}]},{"@type":"Service","@id":"https://webdoneco.com/web-development#service","name":"Web development services","serviceType":"Website design and development","url":"https://webdoneco.com/web-development","provider":{"@id":"https://webdoneco.com/#organization"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website platforms","itemListElement":[{"@type":"Offer","url":"https://webdoneco.com/wordpress-development","itemOffered":{"@type":"Service","name":"WordPress development","description":"Give each service its own page. Publish articles, edit your own content or add a WooCommerce store."}},{"@type":"Offer","url":"https://webdoneco.com/shopify-development","itemOffered":{"@type":"Service","name":"Shopify development","description":"Help customers find a product, pick a size and pay. Manage stock, delivery and returns in one place."}},{"@type":"Offer","url":"https://webdoneco.com/wix-development","itemOffered":{"@type":"Service","name":"Wix development","description":"Show your work, opening times and services. Let customers request an appointment from their phone."}},{"@type":"Offer","url":"https://webdoneco.com/custom-development","itemOffered":{"@type":"Service","name":"Custom development","description":"Give each customer their own account. Connect orders, approvals and documents to the tools you use."}}]}}]}</script>
-<script defer src="/assets/studio/development-v1/page.js?v=dec19b"></script>
+<script defer src="/assets/studio/development-v1/page.js?v=dec19c"></script>
 <link rel="stylesheet" href="/assets/studio/v3/viewer.css" media="print" onload="this.media='all'">
 <script defer src="/assets/studio/v3/viewer.js"></script>
 <noscript><style>.tryGrid .layoutChoices,.tryGrid .useLayout,.tryLab,.buildRail,.buildProgress,.planGrid,.partnerLine img,.jump,#brandPause{display:none!important}.buildStep[hidden]{grid-area:auto!important;visibility:visible!important}.buildStep{grid-template-columns:1fr!important}.stageArt{display:none!important}#studio,.heroDemo,.faqTopics{display:none!important}</style></noscript>
@@ -59,6 +59,9 @@
 <h2 id="labH">Try it on<br> <em>any screen.</em></h2>
 <p id="labGuide" aria-live="polite">Explore a home, then switch between desktop, tablet and phone to see how the design adapts.</p>
 <div class="layoutChoices" role="group" aria-label="Website concept">
+<span class="demoAnchor" id="business-website" aria-hidden="true"></span>
+<span class="demoAnchor" id="online-store" aria-hidden="true"></span>
+<span class="demoAnchor" id="client-portal" aria-hidden="true"></span>
 <button type="button" data-layout="enquiry" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-desktop"/></svg> Business website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
 <button type="button" data-layout="shop" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg> Online store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
 <button type="button" data-layout="portal" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-layers"/></svg> Client portal <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
@@ -340,7 +343,7 @@
 <fieldset><legend><span>02</span> Where are you starting?</legend>
 <div class="picks thirds"><label><input type="radio" name="build" value="new" checked><span>New website</span></label><label><input type="radio" name="build" value="redesign"><span>Redesign</span></label><label><input type="radio" name="build" value="migration"><span>Migration</span></label></div>
 </fieldset>
-<fieldset class="features"><legend><span>03</span> Key features <small>(optional)</small></legend>
+<fieldset class="briefFeatures"><legend><span>03</span> Key features <small>(optional)</small></legend>
 <div class="picks featureList" data-for="enquiry">
 <label><input type="checkbox" value="Service pages"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-ok"/></svg> Service pages</span></label>
 <label><input type="checkbox" value="Image gallery"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-ok"/></svg> Image gallery</span></label>
@@ -376,7 +379,9 @@
 <h3 id="recHeading">WordPress</h3>
 <p id="reason">A good fit for service pages, articles and a site you can keep expanding.</p>
 <div class="planCost"><div>Starts at<strong id="startPrice">$399</strong></div><div>Typical build<strong id="estimated">2–4 weeks</strong></div></div>
-<p id="scopeHint">A new site with a clear route from your services to an enquiry form.</p><div id="featureSummary" hidden></div></div>
+<div class="briefSpecs">
+<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-layers"/></svg><span id="projectType"></span></span>
+<span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-calendar"/></svg><span id="projectDate"></span></span></div><p id="scopeHint">A new site with a clear route from your services to an enquiry form.</p><div id="featureSummary" hidden></div></div>
 <div class="actions"><a class="btn primary" id="applyBrief" href="#partnerForm">Add brief to enquiry <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a>
 <button type="button" class="pLink" id="copyBrief"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-copy"/></svg> Copy brief</button></div>
 <div id="copyNote" role="status"></div><textarea id="manualCopy" hidden readonly aria-label="Copy your brief"></textarea>

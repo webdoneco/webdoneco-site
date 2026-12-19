@@ -899,17 +899,17 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 .faqTopics button:hover{border-color:#ff915f}
 .faqBody .questionsList details:first-child{border-top:none}
 .partnerLine p{max-width:62ch}
-.briefInputs .features legend small{font:400 14px Inter,Arial,sans-serif;color:#b0c0d9;letter-spacing:0;text-transform:none}
-.features .featureList span{gap:9px;min-height:43px;color:#c6d0e4;font-size:14px;font-weight:500;line-height:1.3;padding:10px 12px;background:#0b14246b}
+.briefInputs .briefFeatures legend small{font:400 14px Inter,Arial,sans-serif;color:#b0c0d9;letter-spacing:0;text-transform:none}
+.briefFeatures .featureList span{gap:9px;min-height:43px;color:#c6d0e4;font-size:14px;font-weight:500;line-height:1.3;padding:10px 12px;background:#0b14246b}
 .featureList span .icon{border:1px solid #a0aecc6e;background:#0b1424;border-radius:5px;width:18px;height:18px;stroke-width:2.6;padding:1px;color:transparent;flex:none}
-.features .featureList input:checked+span .icon{color:#fff;background:#ba3b08;border-color:#fe8954}
+.briefFeatures .featureList input:checked+span .icon{color:#fff;background:#ba3b08;border-color:#fe8954}
 #featureSummary{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 #featureSummary span{border:1px solid #83dfce40;background:#64dbc511;color:#8eeddd;font-size:13px;border-radius:9px;padding:7px 11px}
 .nextOutline{list-style:none;padding:0;margin:25px 0 30px;display:grid;gap:14px}
 .nextOutline li{font-size:15px;color:#edf1ff;gap:13px}
 .nextOutline li .icon{width:23px;height:23px;color:var(--lit)}
 @media(max-width:1080px){
- .features .featureList span{font-size:13px;padding:8px 10px}
+ .briefFeatures .featureList span{font-size:13px;padding:8px 10px}
  .heroDemo{bottom:-8%}
 }
 @media(max-width:960px){
@@ -935,14 +935,34 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
  .faqTopics{gap:6px}
  .faqTopics button{font-size:12px;padding:8px 10px}
  .nextOutline li{font-size:14px}
- .features .featureList span{font-size:13px;gap:7px;padding-inline:8px}
- .briefInputs .features legend small{font-size:12px}
+ .briefFeatures .featureList span{font-size:13px;gap:7px;padding-inline:8px}
+ .briefInputs .briefFeatures legend small{font-size:12px}
 }
 @media(max-width:385px){
  .faqTopics button{font-size:11px;padding:7px;min-height:37px}
- .features .featureList span{font-size:12px}
+ .briefFeatures .featureList span{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
  .heroDemo:hover{transform:none}
 }
 
+
+.briefFeatures legend small{display:inline;margin-inline:3px 0}
+.briefSpecs{display:flex;align-items:center;flex-wrap:wrap;gap:10px 21px;color:#edf3ff;font-size:14px;font-weight:700;margin-block:26px 15px}
+.briefSpecs>span{display:flex;align-items:center;gap:8px}
+.briefSpecs .icon{color:#ffa47f;height:19px;width:19px}
+.briefFeatures label{min-width:0}
+.briefFeatures .featureList span{overflow-wrap:anywhere}
+.switchArt span{right:2%;top:1%}
+.switchArt span+span{left:2%;bottom:1%}
+@media(max-width:425px){
+ .briefSpecs{margin-block:18px 12px;font-size:13px}
+ .briefFeatures .featureList{grid-template-columns:1fr;gap:6px}
+ .briefFeatures .featureList span{font-size:14px;padding-inline:12px}
+}
+
+.tryGrid{position:relative}
+.demoAnchor{position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:6px;pointer-events:none}
+@media(max-width:760px){
+ .tryGrid .layoutChoices{position:relative}
+}
