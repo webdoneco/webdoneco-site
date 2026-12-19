@@ -55,7 +55,7 @@
 <div>
 <span class="kicker">Responsive design studio</span>
 <h2 id="labH">Try it on<br> <em>any screen.</em></h2>
-<p>Pick a website and switch screen sizes. See how the layout changes to keep the next step within reach.</p>
+<p id="labGuide" aria-live="polite">Explore a home, then switch between desktop, tablet and phone to see how the design adapts.</p>
 <div class="layoutChoices" role="group" aria-label="Website concept">
 <button type="button" data-layout="enquiry" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-desktop"/></svg> Business website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
 <button type="button" data-layout="shop" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg> Online store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
@@ -74,22 +74,89 @@
 <div class="tryScreen">
 <div class="tryPane buildings" data-example="enquiry">
 <img loading="lazy" width="750" height="640" src="/assets/studio/v3/studio.webp" alt="A courtyard home at dusk">
-<div class="tryBrand"><b>WebDone Co.</b><span>Homes &nbsp; &nbsp; Studio &nbsp; &nbsp; Contact</span><i></i></div>
-<div class="tryContent"><span>Residential design</span><strong>A space<br>of your own.</strong><button type="button" data-demo>Explore homes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></button></div>
-<div class="tryMore" hidden><strong>Courtyard house</strong><p>Three bedrooms, a shaded terrace and a pool. Ask the studio for the floor plan.</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Back to design</button></div></div>
-<div class="tryPane objects" data-example="shop" hidden>
-<div class="tryBrand"><b>WebDone Co.</b><span>Objects &nbsp; &nbsp; About &nbsp; &nbsp; Bag (0)</span><i></i></div>
-<img loading="lazy" width="430" height="369" src="/assets/studio/development-v1/loop.webp" alt="Glossy orange loop sculpture">
-<div class="tryContent"><span>Studio collection</span><strong>Loop<br> No. 01</strong><button type="button" data-demo>Add to bag <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg></button></div>
-<div class="tryMore" hidden><strong>Added to your bag</strong><p>Loop No. 01 · Tangerine · Qty 1</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Reset bag</button></div></div>
-<div class="tryPane portal" data-example="portal" hidden>
-<div class="tryBrand"><b>WebDone Co.</b><span>Projects &nbsp; &nbsp; Files &nbsp; &nbsp; Account</span><i></i></div>
-<div class="tryContent"><span>Client workspace</span><strong>Design review</strong>
-<div class="demoFile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Homepage mockups <b>Ready</b></div><div class="demoFile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-wire"/></svg> Page layouts <b>Ready</b></div>
-<button type="button" data-demo>Review files <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button></div>
-<div class="tryMore" hidden><strong>Review pack</strong><p>Check the desktop and mobile layouts. Collect any changes before your team signs off.</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Back to files</button></div></div>
+<div class="tryBrand"><b>WebDone Co.</b><span>Residential architecture</span></div>
+<div class="tryContent"><span>Residential design</span><strong>A space<br>of your own.</strong><button type="button" data-demo>Explore homes <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></button></div>
+<div class="tryMore" hidden><div class="homeSpecs"><span>Featured residence</span><strong>Courtyard House</strong>
+<p>Full-height glass opens the living room onto a shaded terrace and a private pool.</p>
+<div><b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-home"/></svg> 3 bedrooms</b><b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-layers"/></svg> 2 floors</b></div>
+<button type="button" data-back><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-reset"/></svg> Back to design</button></div></div>
+</div>
+
+<section class="arcShop" data-example="shop" data-finish="onyx" aria-label="Headphone store concept" hidden>
+<div class="arcShow">
+<div class="arcTop"><strong>WebDone Co.<span> Audio</span></strong><div>
+<button type="button" id="arcSave" aria-label="Save headphones" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-heart"/></svg></button>
+<button type="button" id="arcBag" aria-controls="arcCart" aria-label="View bag, empty"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-bag"/></svg> <b>0</b></button></div></div>
+<div class="arcItem">
+<div class="arcArt" aria-hidden="true"><div class="arcCircle"></div><div class="arcShade"></div>
+<img id="arcPhoto" decoding="async" loading="lazy" alt="" width="608" height="608" src="/assets/studio/development-v1/arc-onyx.webp"></div>
+<div class="arcTitle"><span>Studio headphones</span><strong>Arc One</strong>
+<p>Wireless over-ear headphones</p><b>$189</b></div>
+<div class="arcBuy"><div class="arcFinishes" role="group" aria-label="Headphone colour">
+<div class="arcTone" aria-live="polite">Finish <strong>Onyx</strong></div>
+<button type="button" data-colour="onyx" aria-label="Onyx" title="Onyx" aria-pressed="true"></button>
+<button type="button" data-colour="clay" aria-label="Copper" title="Copper" aria-pressed="false"></button>
+<button type="button" data-colour="sand" aria-label="Sand" title="Sand" aria-pressed="false"></button>
+</div>
+<button type="button" class="arcPrimary" id="arcAdd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-bag"/></svg> Add to bag</button></div>
+</div>
+<div class="arcFoot"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-bolt"/></svg> Fast charging</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-wire"/></svg> Noise control</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-truck"/></svg> Free shipping</span></div>
+</div>
+<div id="arcCart" hidden>
+<div class="arcTop"><strong>Your bag</strong><button type="button" id="arcBack" aria-label="Close bag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-add"/></svg></button></div>
+<div class="arcRows"></div>
+<div class="arcEmpty" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-bag"/></svg> <strong>Your bag is empty</strong><span>Choose a finish to try it out.</span></div>
+<div class="arcCheckout"><div aria-live="polite"><span>Subtotal</span><strong id="arcPrice">$0</strong></div>
+<button type="button" class="arcPrimary" id="arcContinue">Keep shopping <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-arrow"/></svg></button></div>
+</div>
+</section>
+
+<section class="clientSpace" data-example="portal" aria-label="Client workspace concept" hidden>
+<div class="spaceHead"><strong><img src="/assets/images/favicon-32x32.png" alt="" width="24" height="24">WebDone Co.</strong>
+<button type="button" id="spaceReset" aria-label="Reset client portal" title="Reset demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-reset"/></svg> <span>Reset</span></button></div>
+<div class="spaceHome">
+<div class="spaceHero">
+<svg class="spaceWaves" viewBox="0 0 500 120" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="waveInk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#b0a1ff" stop-opacity=".7"/><stop offset="1" stop-color="#96f6ff"/></linearGradient></defs>
+<g stroke="url(#waveInk)" fill="none" stroke-width="1"><path d="M0 124 C165 84 177 232 318 70 S444 125 534 -15"/>
+<path d="M0 127 C165 80 177 233 318 74 S444 120 534 -10"/>
+<path d="M0 130 C165 76 177 234 318 78 S444 115 534 -5"/>
+<path d="M0 133 C165 72 177 235 318 82 S444 110 534 0"/>
+<path d="M0 136 C165 68 177 236 318 86 S444 105 534 5"/>
+<path d="M0 139 C165 64 177 237 318 90 S444 100 534 10"/>
+<path d="M0 142 C165 60 177 238 318 94 S444 95 534 15"/>
+<path d="M0 145 C165 56 177 239 318 98 S444 90 534 20"/>
+<path d="M0 148 C165 52 177 240 318 102 S444 85 534 25"/>
+<path d="M0 151 C165 48 177 241 318 106 S444 80 534 30"/>
+<path d="M0 154 C165 44 177 242 318 110 S444 75 534 35"/>
+<path d="M0 157 C165 40 177 243 318 114 S444 70 534 40"/>
+<path d="M0 160 C165 36 177 244 318 118 S444 65 534 45"/>
+<path d="M0 163 C165 32 177 245 318 122 S444 60 534 50"/>
+<path d="M0 166 C165 28 177 246 318 126 S444 55 534 55"/>
+<path d="M0 169 C165 24 177 247 318 130 S444 50 534 60"/>
+<path d="M0 172 C165 20 177 248 318 134 S444 45 534 65"/>
+<path d="M0 175 C165 16 177 249 318 138 S444 40 534 70"/></g></svg>
+<div><span>Client workspace</span><strong>Website redesign</strong><p id="spaceProgress" aria-live="polite">1 of 3 designs approved</p></div>
+<div class="spaceGauge" aria-hidden="true"><svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="37"/><circle cx="44" cy="44" r="37" pathLength="100" stroke-dasharray="100" stroke-dashoffset="67"/></svg><strong>33%</strong></div>
+</div>
+<div class="spaceLabel"><strong>Design reviews</strong><span id="spaceCount">2 to review</span></div>
+<div class="fileStack">
+<button type="button" data-file="home"><span class="thumbHome"></span><span>Homepage<small>Web design</small></span><b>Review</b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-arrow"/></svg></button>
+<button type="button" data-file="shop"><span class="thumbShop"></span><span>Product page<small>Online store</small></span><b>Review</b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-arrow"/></svg></button>
+<button type="button" data-file="brand"><span class="thumbBrand"></span><span>Brand mark<small>Identity</small></span><b>Approved</b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-arrow"/></svg></button>
+</div></div>
+<div class="spaceReview" hidden>
+<div class="spaceSub"><button type="button" id="spaceBack"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-arrow"/></svg> All designs</button><span></span></div>
+<div class="proof"><div class="proofVisual" aria-hidden="true"><span></span></div>
+<div class="proofText"><span>Design review</span><strong id="proofName"></strong><p></p>
+<div class="proofOptions"><button type="button" id="approveFile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-ok"/></svg> Approve</button>
+<button type="button" id="reviseFile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-pen"/></svg> Request edits</button></div>
+</div></div>
+</div>
+<div id="portalNotice" role="status"></div>
+</section>
 </div></div></div>
-<div class="tryBottom" role="status"><span id="labCaption">Business website · Desktop</span><span>Concept only</span></div>
+<div class="tryBottom" role="status"><span id="labCaption">Business website · Desktop</span><span>Demo only</span></div>
 </div></div></section>
 
 <section class="space wash" id="platforms" aria-labelledby="platformH">

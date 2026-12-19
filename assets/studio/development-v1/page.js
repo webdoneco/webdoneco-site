@@ -128,34 +128,162 @@ $('#brandPause').onclick=e=>{
  btn.querySelector('span').textContent=show?'Resume':'View all';
 };
 
-// Each concept is a self-contained preview. Never submit, collect or navigate from it.
+// Demo state stays in the browser. No order, account or approval is submitted.
 const lab=$('.tryLab'),layouts=all('[data-layout]'),views=all('button[data-size]');
+const noScroll = el=>el.focus({preventScroll:true});
 function press(options,active){
  options.forEach(el=>el.setAttribute('aria-pressed',String(el===active)));
 }
+const guides={
+ enquiry:'Explore a home, then switch between desktop, tablet and phone to see how the design adapts.',
+ shop:'Choose a finish, add headphones to your bag and change quantities. This sample store takes no payments.',
+ portal:'Open a design, approve it or ask for changes. The project updates here without sending a message.'
+};
 function tellLayout(){
- const layout=$('[data-layout][aria-pressed=true]').textContent.trim();
+ const selected=$('[data-layout][aria-pressed=true]');
  const device=$('button[data-size][aria-pressed=true]').getAttribute('aria-label');
- $('#labCaption').textContent=layout+' · '+device;
+ $('#labCaption').textContent=selected.textContent.trim()+' · '+device;
+ $('#labGuide').textContent=guides[selected.dataset.layout];
 }
 layouts.forEach(b=>b.onclick=()=>{
  press(layouts,b);
  all('[data-example]').forEach(example=>{
    example.hidden=example.dataset.example!==b.dataset.layout;
-   example.querySelector('.tryMore').hidden=true;
-   example.querySelector('.tryContent').hidden=false;
  });
  tellLayout();
 });
-views.forEach(b=>b.onclick=()=>{
- press(views,b);lab.dataset.size=b.dataset.size;tellLayout();
-});
+views.forEach(b=>b.onclick=()=>{press(views,b);lab.dataset.size=b.dataset.size;tellLayout()});
 all('[data-demo],[data-back]').forEach(b=>b.onclick=()=>{
- const pane=b.closest('[data-example]'),show=b.hasAttribute('data-demo');
- pane.querySelector('.tryMore').hidden=!show;
- pane.querySelector('.tryContent').hidden=show;
- pane.querySelector(show?'[data-back]':'[data-demo]').focus({preventScroll:true});
+ const show=b.hasAttribute('data-demo');
+ $('.buildings .tryMore').hidden=!show;
+ $('.buildings .tryContent').hidden=show;
+ noScroll($(show?'[data-back]':'[data-demo]'));
 });
+
+// Product variants, favourite and bag. Use one set of quantities for the bag badge and subtotal.
+const store=$('.arcShop'),bag=$('#arcCart'),colours=all('[data-colour]'),bagLink=$('#arcBag');
+const price=189,bagRows=$('.arcRows'),cart=new Map();
+const productImage=key=>'/assets/studio/development-v1/arc-'+key+'.webp';
+const save=$('#arcSave');
+save.onclick=()=>{
+ const saved=save.getAttribute('aria-pressed')!=='true';
+ save.setAttribute('aria-pressed',String(saved));
+ save.setAttribute('aria-label',saved?'Remove saved headphones':'Save headphones');
+};
+colours.forEach(btn=>{
+ const key=btn.dataset.colour,name=btn.getAttribute('aria-label');
+ btn.onclick=()=>{
+   press(colours,btn);
+   store.dataset.finish=key;
+   $('#arcPhoto').src=productImage(key);
+   $('.arcTone strong').textContent=name;
+ };
+ const row=document.createElement('div');
+ row.className='arcRow';
+ row.innerHTML='<img width="48" height="48" alt=""><div><strong>Arc One</strong><span></span></div>'+
+   '<div class="arcQty"><button type="button">−</button><b>0</b><button type="button">+</button></div>';
+ row.hidden=true;
+ row.querySelector('span').textContent=name;
+ bagRows.append(row);
+ const [minus,plus]=row.querySelectorAll('button');
+ minus.setAttribute('aria-label','Remove one '+name);
+ plus.setAttribute('aria-label','Add one '+name);
+ cart.set(key,{row,qty:0,plus,minus});
+ minus.onclick=()=>{
+   changeBag(key,-1);
+   if(row.hidden)noScroll(bagRows.querySelector('.arcRow:not([hidden]) button')||$('#arcContinue'));
+ };
+ plus.onclick=()=>changeBag(key,1);
+});
+function changeBag(key,change){
+ const line=cart.get(key);
+ line.qty=Math.min(9,Math.max(0,line.qty+change));
+ line.row.hidden=line.qty===0;
+ if(line.qty)line.row.querySelector('img').src=productImage(key);
+ line.row.querySelector('b').textContent=line.qty;
+ line.plus.disabled=line.qty>=9;
+ if(line.plus.disabled&&document.activeElement===line.plus)noScroll(line.minus);
+ const count=Array.from(cart.values()).reduce((n,item)=>n+item.qty,0);
+ bagLink.querySelector('b').textContent=count;
+ bagLink.setAttribute('aria-label','View bag, '+count+(count===1?' item':' items'));
+ $('#arcPrice').textContent='$'+(price*count).toLocaleString('en-US');
+ $('.arcEmpty').hidden=count!==0;
+ bagRows.hidden=count===0;
+}
+let bagOpener=bagLink;
+function openBag(opener){
+ if(opener)bagOpener=opener;
+ bag.hidden=!opener;$('.arcShow').hidden=!!opener;
+ noScroll(opener?$('#arcBack'):bagOpener);
+}
+bagLink.onclick=()=>openBag(bagLink);
+$('#arcAdd').onclick=e=>{
+ const key=store.dataset.finish;
+ changeBag(key,1);
+ openBag(e.currentTarget);
+};
+$('#arcBack').onclick=$('#arcContinue').onclick=()=>openBag(null);
+store.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bag.hidden)openBag(null)});
+
+// Project review. Decisions are reversible and survive layout and device changes.
+const files=all('.fileStack button'),review=$('.spaceReview'),overview=$('.spaceHome');
+const demoFiles={
+ home:['Homepage','Review the lead image and the main call to action.'],
+ shop:['Product page','Check the finish selector and the add-to-bag button.'],
+ brand:['Brand mark','Check the mark against a dark background.']
+};
+let activeFile,decisions;
+function updatePortal(){
+ let approved=0,edits=0;
+ files.forEach(btn=>{
+   const key=btn.dataset.file,value=decisions[key];
+   if(value==='approved')approved++;
+   if(value==='edits')edits++;
+   btn.dataset.state=value||'pending';
+   btn.querySelector('b').textContent=value==='approved'?'Approved':value==='edits'?'Edits':'Review';
+ });
+ const percent=Math.round(100*approved/files.length);
+ const left=files.length-approved-edits;
+ $('.spaceGauge strong').textContent=percent+'%';
+ $('.spaceGauge circle:last-child').setAttribute('stroke-dashoffset',100-percent);
+ $('#spaceProgress').textContent=approved+' of '+files.length+' designs approved';
+ $('#spaceCount').textContent=left?left+' to review':edits?'Edits requested':'All approved';
+}
+function closeReview(){
+ overview.hidden=false;review.hidden=true;
+ if(activeFile)noScroll(activeFile);
+}
+function resetPortal(){
+ decisions={brand:'approved'};
+ activeFile=null;
+ closeReview();updatePortal();
+ $('#portalNotice').textContent='';
+}
+$('#spaceReset').onclick=resetPortal;
+resetPortal();
+files.forEach(btn=>btn.onclick=()=>{
+ activeFile=btn;
+ const key=btn.dataset.file,state=decisions[key];
+ overview.hidden=true;review.hidden=false;
+ $('.proofVisual').dataset.preview=key;
+ $('.spaceSub span').textContent=state==='edits'?'Changes requested':state==='approved'?'Approved':'Awaiting review';
+ $('#proofName').textContent=demoFiles[key][0];
+ $('.proofText p').textContent=demoFiles[key][1];
+ $('#approveFile').setAttribute('aria-pressed',String(state==='approved'));
+ $('#reviseFile').setAttribute('aria-pressed',String(state==='edits'));
+ noScroll($('#spaceBack'));
+});
+function decide(state){
+ const key=activeFile.dataset.file;
+ decisions[key]=state;
+ updatePortal();closeReview();
+ $('#portalNotice').textContent=demoFiles[key][0]+(state==='approved'?' approved. ':' changes requested. ')+$('#spaceProgress').textContent+'.';
+}
+$('#approveFile').onclick=()=>decide('approved');
+$('#reviseFile').onclick=()=>decide('edits');
+$('#spaceBack').onclick=closeReview;
+review.addEventListener('keydown',e=>{if(e.key==='Escape')closeReview()});
+
 
 // Let visitors pause the process. No timers when the section or tab is out of view.
 const steps=all('[data-step]'),examples=all('.buildStep'),play=$('#playSteps'),walk=$('#delivery');
