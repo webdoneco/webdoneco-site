@@ -396,7 +396,7 @@ function initDirectory(){
  const columns=()=>sizes.filter(m=>m.matches).length+1;
  const start=()=>Math.min(current,groups.length-columns());
  function render(){
-   const query=normal(find.value),first=start(),last=first+columns()-1;
+   const query=normal(cleanName(find.value).replace(/\s+(?:web\s*)?sites?$/i,'')),first=start(),last=first+columns()-1;
    const active=groups[current].initial;
    let count=0;
    groups.forEach(({el,items},i)=>{
@@ -408,6 +408,7 @@ function initDirectory(){
        if(hit)matched++;
      });
      el.hidden=query?!matched:!showAll&&!inRange;
+     el.style.setProperty('--matches',matched||1);
      el.classList.toggle('azFocus',!query&&!showAll&&i===current);
      if(!el.hidden)count+=matched;
    });
@@ -420,6 +421,9 @@ function initDirectory(){
    empty.hidden=count>0;
    grid.hidden=!count;
    pager.hidden=!!query||showAll;
+   const counter=$('#azCount');
+   counter.hidden=!pager.hidden;
+   counter.textContent=count+(query?(count===1?' match':' matches'):' types');
    fold.hidden=!showAll||!!query;
    const span=columns()===1?active:(groups[first].initial+' to '+groups[last].initial);
    $('#azStatus').textContent=count+(count===1?' website type':' website types')+(query||showAll?'':' from '+span);

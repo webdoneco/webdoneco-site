@@ -1102,3 +1102,29 @@ main>section:not(.running) :is(.devSpace,.devArt img,.devDot,.devOrbit b,.switch
 @media(prefers-reduced-motion:reduce){.azGroup{animation:none}.azGroup:hover h3 span,.azGroup:focus-within h3 span{transform:none}}
 @media(forced-colors:active){.azIndex button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}.azReady .azGroup h3 span{background:none;color:CanvasText}}
 
+
+/* Keep the search field in place and give each match a visible link. */
+#azCount{display:grid;place-items:center;min-width:100px;height:46px;color:#ffc6a8;font-weight:700;font-size:14px}
+@media(max-width:1119px){#azCount{min-width:90px;font-size:13px;height:41px}}
+@media(max-width:579px){#azCount{min-width:88px;font-size:13px}}
+@media(max-width:370px){#azCount{min-width:78px;font-size:12px}}
+.azGrid.azSearching{display:flex;flex-wrap:wrap}
+.azSearching .azGroup{display:grid;flex:1 1 calc(50% - 10px);min-width:0;align-items:center;grid-template-columns:125px minmax(0,1fr);grid-template-rows:repeat(var(--matches),minmax(0,auto));padding:10px 20px 10px 7px;column-gap:20px}
+.azSearching .azGroup h3{grid-column:1;grid-row:1/-1;height:100%;min-height:81px;border:0;border-right:1px solid #ffffff23;margin:0}
+.azSearching .azGroup h3:before,.azSearching .azGroup h3:after{width:81px;height:25px}
+.azSearching .azGroup h3 span{width:104px}
+.azSearching .azGroup:before{height:100%;background:radial-gradient(ellipse 190px 140px at 60px 30%,rgb(var(--az)/.18),transparent)}
+.azSearching .azGroup a{grid-column:2;gap:13px;font-size:clamp(16px,1.25vw,20px);padding:10px;min-height:54px}
+.azSearching .azGroup a:after{display:block;position:static;transform:none;opacity:1;font-size:20px;font-weight:500}
+@media(max-width:960px){
+ .azSearching .azGroup{flex-basis:100%}
+}
+@media(max-width:579px){
+ .azSearching .azGroup{grid-template-columns:72px minmax(0,1fr);column-gap:8px;padding:8px 8px 8px 0}
+ .azSearching .azGroup h3{min-height:63px}
+ .azSearching .azGroup h3 span{width:77px}
+ .azSearching .azGroup h3:before,.azSearching .azGroup h3:after{width:47px;height:18px}
+ .azSearching .azGroup a{gap:9px;font-size:14px;min-height:48px;padding:9px 3px}
+ .azSearching .azGroup a:after{font-size:16px}
+ .azSearching .azGroup a .icon{width:18px;height:18px}
+}
