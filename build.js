@@ -630,6 +630,11 @@ function build() {
     const studio = html.includes('<!--#include studio-header-->');
     html = studioLayout(html, fileName);
     if (studio && html.includes('<!--#include form-routing-->')) html = studioRouting(html);
+    if (html.includes('<!--#include compact-mobile-->')) {
+      const menu = readPartial('compact-mobile.html').trim()
+        .replace('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"');
+      html = html.replace('<!--#include compact-mobile-->', () => menu);
+    }
     const beforeHeader = studio || html.includes('<!--#include header-->');
     const beforeFooter = studio || html.includes('<!--#include footer-->');
     const beforeFavicon = html.includes('<!--#include favicon-->');

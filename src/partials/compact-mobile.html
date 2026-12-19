@@ -1,0 +1,36 @@
+<style>
+#mobileNav.open{display:block;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;padding:12px clamp(16px,5vw,32px)}
+#mobileNav a,#mobileNav summary{display:flex;align-items:center;min-height:44px;line-height:1.4;font-size:14px;padding:10px 12px;border-radius:8px;color:#dce5f2}
+#mobileNav summary{justify-content:space-between;list-style:none;cursor:pointer;user-select:none}
+#mobileNav summary::-webkit-details-marker{display:none}
+#mobileNav summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px}
+#mobileNav details[open] summary::after{transform:rotate(225deg)}
+#mobileNav details[open] summary,#mobileNav a:hover,#mobileNav summary:hover,#mobileNav a[aria-current="page"]{color:#ff9c70;background:#ff6b3514}
+#mobileNav details>div{padding:6px 0 6px 11px;margin:4px 0 4px 12px;border-left:1px solid #f976443f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#mobileNav :focus-visible{outline:2px solid #ff9568;outline-offset:-2px}
+</style>
+<nav class="mobile" id="mobileNav" aria-label="Mobile navigation">
+  <a href="/index.html">Home</a>
+  <details>
+    <summary>Services</summary>
+    <div>
+      <a href="/services.html">All services</a>
+      <a href="/web-development.html">Web Development</a>
+      <a href="/wordpress-development.html">WordPress & WooCommerce</a>
+      <a href="/shopify-development.html">Shopify</a>
+      <a href="/custom-development.html">Custom Development</a>
+      <a href="/seo-services.html">SEO Services</a>
+      <a href="/contact.html#quote">Google & Meta Ads</a>
+      <a href="/contact.html#quote">AI & Automation</a>
+      <a href="/crm-solutions.html">CRM Integrations</a>
+      <a href="/website-maintenance.html">Website Maintenance</a>
+      <a href="/website-fixes.html">Website Fixes</a>
+      <a href="/saas-development.html">SaaS Development</a>
+      <a href="/white-label-partnerships">White-Label Partnerships</a>
+    </div>
+  </details>
+  <a href="/portfolio.html">Portfolio</a>
+  <a href="/about.html">About</a>
+  <a href="/blog.html">Blog</a>
+  <a href="/contact.html">Contact</a>
+</nav>
