@@ -600,18 +600,19 @@ function build() {
         part = part.replace(' aria-current="page"', '')
           .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
           .replaceAll('href="/contact.html#quote"', 'href="#enquire"')
+          .replaceAll('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"')
           .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
       }
       return part.replace('{{SECTION_LINKS}}', mobile);
     });
   }
 
-  // Both enquiry forms use the existing public form destination.
-  function partnerRouting(html) {
+  // Studio enquiry forms use the existing public form destination.
+  function studioRouting(html) {
     const contact = fs.readFileSync(path.join(SRC_PAGES_DIR, 'contact.html'), 'utf8');
     const key = contact.match(/<input type="hidden" name="access_key" value="[^"]+"\s*\/?>/);
     if (!key || !contact.includes('action="https://api.web3forms.com/submit"'))
-      throw new Error('Check the shared contact form destination before releasing the partnership page.');
+      throw new Error('Check the shared contact form destination before releasing this page.');
     return html.replace('<!--#include form-routing-->', () => key[0]);
   }
 
@@ -628,7 +629,7 @@ function build() {
 
     const studio = html.includes('<!--#include studio-header-->');
     html = studioLayout(html, fileName);
-    if (fileName === 'white-label-partnerships.html') html = partnerRouting(html);
+    if (studio && html.includes('<!--#include form-routing-->')) html = studioRouting(html);
     const beforeHeader = studio || html.includes('<!--#include header-->');
     const beforeFooter = studio || html.includes('<!--#include footer-->');
     const beforeFavicon = html.includes('<!--#include favicon-->');

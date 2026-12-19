@@ -1,1156 +1,330 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
-  <title>Web Development Services — WordPress, Shopify, Wix & Custom | WebDone Co.</title>
-  <!--#include favicon-->
-  <meta name="description" content="Professional web development on every major platform. WordPress, Shopify, Wix, and fully custom-built websites — fast, mobile-first, SEO-ready, delivered worldwide by WebDone Co."/>
-  <meta name="keywords" content="web development, WordPress development, Shopify development, Wix development, custom web development, website builder comparison, WebDone Co"/>
-  <meta name="author" content="WebDone Co."/>
-  <link rel="canonical" href="https://webdoneco.com/web-development.html"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://webdoneco.com/web-development.html"/>
-  <meta property="og:title" content="Web Development Services — WebDone Co."/>
-  <meta property="og:description" content="WordPress, Shopify, Wix & custom web development — fast, mobile-first, SEO-ready, delivered worldwide."/>
-  <meta property="og:image" content="https://webdoneco.com/assets/og-image.jpg"/>
-  <meta property="og:site_name" content="WebDone Co."/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:site" content="@webdoneco"/>
-  <meta name="twitter:title" content="Web Development Services — WebDone Co."/>
-  <meta name="twitter:description" content="WordPress, Shopify, Wix & custom web development — fast, mobile-first, SEO-ready."/>
-  <meta name="twitter:image" content="https://webdoneco.com/assets/og-image.jpg"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WebDone Co.","url":"https://webdoneco.com","logo":"https://webdoneco.com/assets/logo.svg","contactPoint":[{"@type":"ContactPoint","telephone":"+92-311-4005856","contactType":"customer service","areaServed":["PK","GB","AE","US"],"availableLanguage":["English","Urdu"]}],"sameAs":["https://linkedin.com/company/webdoneco","https://facebook.com/webdoneco","https://instagram.com/webdoneco","https://twitter.com/webdoneco"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://webdoneco.com/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://webdoneco.com/services.html"},{"@type":"ListItem","position":3,"name":"Web Development","item":"https://webdoneco.com/web-development.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","serviceType":"Web Development","provider":{"@type":"Organization","name":"WebDone Co."},"areaServed":"Worldwide","description":"WordPress, Shopify, Wix, and custom web development services."}</script>
-
-<style>
-/* ═══════════════════════════════════════════════
-   TOKENS
-═══════════════════════════════════════════════ */
-:root{
-  --bg:#0A0F1E;--card:#111827;--surface:#1C2333;
-  --accent:#FF6B35;--accent-h:#FF8C5A;--accent-dim:rgba(255,107,53,.12);
-  --white:#FFFFFF;--muted:#A0AEC0;--border:#2D3748;
-  --font-h:'DM Sans',sans-serif;--font-b:'Inter',sans-serif;
-  --r:12px;--r-lg:20px;
-  --shadow:0 4px 24px rgba(0,0,0,.45);
-  --shadow-lg:0 12px 48px rgba(0,0,0,.6);
-  --ease:.25s cubic-bezier(.4,0,.2,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
-body{background:var(--bg);color:var(--white);font-family:var(--font-b);line-height:1.65;overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
-button{cursor:pointer;border:none;background:none;font:inherit}
-input,textarea,select{font:inherit}
-
-.container{width:min(1240px,100% - 2.5rem);margin-inline:auto}
-.section-pad{padding-block:clamp(4.5rem,9vw,7.5rem)}
-
-/* ═══════════════════════════════════════════════
-   CUSTOM SVG ICON SYSTEM
-═══════════════════════════════════════════════ */
-.ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.ico svg{width:1em;height:1em}
-
-/* ═══════════════════════════════════════════════
-   BUTTONS
-═══════════════════════════════════════════════ */
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:var(--r);font-family:var(--font-h);font-weight:600;font-size:.95rem;transition:all var(--ease);cursor:pointer;border:none;white-space:nowrap}
-.btn-accent{background:var(--accent);color:#fff}
-.btn-accent:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.4)}
-.btn-outline{background:transparent;color:var(--white);border:1.5px solid var(--border)}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.btn-ghost{background:rgba(255,255,255,.07);color:var(--white);backdrop-filter:blur(8px)}
-.btn-ghost:hover{background:rgba(255,255,255,.14)}
-.btn-wa{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;padding:.75rem 1.5rem;border-radius:var(--r);font-family:var(--font-h);font-weight:600;font-size:.95rem;transition:all var(--ease);border:none;cursor:pointer;white-space:nowrap}
-.btn-wa:hover{background:#1ebe5d;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.35)}
-.btn-sm{padding:.5rem 1rem;font-size:.82rem}
-.btn-lg{padding:1rem 2rem;font-size:1.05rem}
-
-/* ═══════════════════════════════════════════════
-   LABELS & TITLES
-═══════════════════════════════════════════════ */
-.label{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent-dim);border:1px solid rgba(255,107,53,.25);color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:100px;margin-bottom:1rem}
-.section-title{font-family:var(--font-h);font-size:clamp(1.85rem,3.5vw,2.8rem);font-weight:800;line-height:1.15;letter-spacing:-.025em}
-.section-title span{color:var(--accent)}
-.section-sub{color:var(--muted);font-size:1.05rem;max-width:58ch;margin-top:.75rem;line-height:1.7}
-.t-center{text-align:center}
-.t-center .section-sub{margin-inline:auto}
-
-/* ═══════════════════════════════════════════════
-   SCROLL REVEAL
-═══════════════════════════════════════════════ */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
-.reveal.visible{opacity:1;transform:none}
-.rv1{transition-delay:.08s}.rv2{transition-delay:.16s}.rv3{transition-delay:.24s}.rv4{transition-delay:.32s}
-/* ═══════════════════════════════════════════════
-   HEADER
-═══════════════════════════════════════════════ */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:900;transition:background var(--ease),box-shadow var(--ease)}
-.site-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),rgba(99,102,241,.8),var(--accent),transparent);opacity:0;transition:opacity var(--ease)}
-.site-header.scrolled::before{opacity:1}
-.site-header.scrolled{background:rgba(10,15,30,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border),0 4px 24px rgba(0,0,0,.3)}
-.nav-wrap{display:flex;align-items:center;height:72px;gap:.5rem}
-/* Logo using actual uploaded image */
-.nav-logo{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
-.nav-logo img{height:38px;width:auto}
-.nav-logo-text{display:flex;flex-direction:column;line-height:1}
-.nav-logo-name{font-family:var(--font-h);font-weight:800;font-size:1.1rem;letter-spacing:-.02em}
-.nav-logo-name strong{color:var(--white)}
-.nav-logo-name span{color:var(--accent)}
-
-.nav-links{display:flex;align-items:center;gap:.1rem;margin-left:auto}
-.nav-link{display:flex;align-items:center;gap:.3rem;padding:.45rem .8rem;border-radius:8px;font-size:.875rem;font-weight:500;color:var(--muted);transition:color var(--ease),background var(--ease);white-space:nowrap;cursor:pointer;border:none;background:none;font-family:var(--font-b)}
-.nav-link:hover,.nav-item.active .nav-link{color:var(--white);background:rgba(255,255,255,.06)}
-.nav-chevron{transition:transform var(--ease);flex-shrink:0}
-.has-dd:hover .nav-chevron{transform:rotate(180deg)}
-
-/* Mega dropdown */
-.has-dd{position:relative}
-/* invisible bridge so cursor moving from trigger to menu never breaks hover */
-.has-dd::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);width:800px;height:14px;z-index:199}
-.dd-menu{position:absolute;top:calc(100% + .6rem);left:50%;transform:translateX(-50%) translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:800px;z-index:200}
-.has-dd:hover .dd-menu,.has-dd:focus-within .dd-menu{opacity:1;visibility:visible;pointer-events:all;transform:translateX(-50%) translateY(0);transition-delay:0s}
-.dd-inner{display:grid;grid-template-columns:1fr 1fr 250px}
-.dd-col{padding:1.5rem}
-.dd-col+.dd-col{border-left:1px solid var(--border)}
-.dd-section-label{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem;padding:0 .5rem;display:flex;align-items:center;gap:.5rem}
-.dd-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
-.dd-item{display:flex;align-items:flex-start;gap:.85rem;padding:.6rem .65rem;border-radius:10px;transition:background var(--ease),transform var(--ease);margin-bottom:.05rem;cursor:pointer}
-.dd-item:hover{background:rgba(255,107,53,.07);transform:translateX(2px)}
-.dd-item-ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;background:rgba(255,107,53,.1);transition:background var(--ease)}
-.dd-item:hover .dd-item-ico{background:rgba(255,107,53,.18)}
-.dd-item-ico svg{width:17px;height:17px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.dd-item strong{display:block;font-size:.875rem;font-weight:600;color:var(--white);line-height:1.3}
-.dd-item small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:.1rem}
-/* CTA col in dropdown */
-.dd-cta-col{display:flex;align-items:stretch;padding:1.5rem}
-.dd-cta-box{background:linear-gradient(160deg,rgba(255,107,53,.14),rgba(99,102,241,.06));border:1px solid rgba(255,107,53,.22);border-radius:var(--r-lg);padding:1.35rem;display:flex;flex-direction:column;gap:.85rem;width:100%;position:relative;overflow:hidden}
-.dd-cta-box::before{content:'';position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,107,53,.18);filter:blur(20px)}
-.dd-cta-ico{width:38px;height:38px;border-radius:10px;background:rgba(255,107,53,.18);display:grid;place-items:center;position:relative;z-index:1}
-.dd-cta-ico svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dd-cta-title{font-family:var(--font-h);font-weight:800;font-size:1rem;line-height:1.3;position:relative;z-index:1}
-.dd-cta-sub{font-size:.8rem;color:var(--muted);line-height:1.6;flex:1;position:relative;z-index:1}
-.dd-cta-btn{display:flex;align-items:center;justify-content:center;gap:.55rem;background:var(--accent);color:#fff;padding:.9rem 1.15rem;border-radius:var(--r);font-family:var(--font-h);font-weight:800;font-size:.82rem;line-height:1.2;transition:all var(--ease);border:none;cursor:pointer;position:relative;z-index:1;text-align:center;min-height:46px}
-.dd-cta-btn span{white-space:normal}
-.dd-cta-btn:hover{background:var(--accent-h);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.4)}
-.dd-cta-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--ease)}
-.dd-cta-btn:hover svg{transform:translateX(3px)}
-
-/* Nav CTA — distinctive gradient-bordered premium button */
-.nav-cta{
-  margin-left:1rem;flex-shrink:0;position:relative;overflow:hidden;isolation:isolate;
-  background:linear-gradient(135deg,var(--accent) 0%,var(--accent-h) 50%,#FFB199 100%);
-  padding:.7rem 1.35rem;border-radius:10px;
-  box-shadow:0 4px 18px rgba(255,107,53,.35),inset 0 1px 0 rgba(255,255,255,.25);
-}
-.nav-cta::before{
-  content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;
-  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
-  transform:skewX(-20deg);z-index:1;
-  animation:navShine 3.2s ease-in-out infinite;
-}
-@keyframes navShine{
-  0%{left:-60%}
-  35%{left:130%}
-  100%{left:130%}
-}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,107,53,.45),inset 0 1px 0 rgba(255,255,255,.3);background:linear-gradient(135deg,var(--accent) 0%,var(--accent-h) 50%,#FFB199 100%)}
-.nav-cta span{position:relative;z-index:2;display:flex;align-items:center;gap:.45rem;color:#fff}
-.nav-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--ease);position:relative;z-index:2}
-.nav-cta:hover svg{transform:translateX(3px) rotate(-45deg)}
-.hamburger{display:none;flex-direction:column;gap:5px;padding:6px;margin-left:auto}
-.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:all var(--ease)}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mobile-menu{display:none;background:rgba(10,15,30,.98);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:1.25rem;max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
-.mobile-menu.open{max-height:90vh;overflow-y:auto}
-.mob-link{display:block;padding:.75rem 1rem;font-weight:500;font-size:.95rem;border-radius:8px;color:var(--muted);transition:all var(--ease)}
-.mob-link:hover{color:var(--white);background:rgba(255,255,255,.06)}
-.mob-dd summary{list-style:none}
-.mob-dd summary::-webkit-details-marker{display:none}
-.mob-dd-items{padding-left:1.5rem;display:flex;flex-direction:column;gap:.1rem;margin-top:.25rem}
-.mob-dd-items a{display:block;padding:.45rem .75rem;font-size:.875rem;color:var(--muted);border-radius:6px;transition:all var(--ease)}
-.mob-dd-items a:hover{color:var(--white);background:rgba(255,255,255,.05)}
-
-
-/* ═══════════════════════════════════════════════
-
-/* ═══════════════════════════════════════════════
-   WEB DEV HERO
-═══════════════════════════════════════════════ */
-.svc-hero{position:relative;padding-top:calc(72px + clamp(3rem,7vw,5.5rem));padding-bottom:clamp(3rem,7vw,5rem);overflow:hidden}
-.svc-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% -5%,rgba(255,107,53,.18) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 85% 65%,rgba(99,102,241,.07) 0%,transparent 60%),var(--bg)}
-.svc-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(45,55,72,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(45,55,72,.3) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 0%,transparent 100%);animation:gridDrift 24s linear infinite}
-@keyframes gridDrift{to{background-position:64px 64px,64px 64px}}
-.svc-hero-orb{position:absolute;border-radius:50%;filter:blur(90px);animation:orbPulse 9s ease-in-out infinite alternate}
-.svc-orb1{width:480px;height:480px;background:rgba(255,107,53,.13);top:-140px;right:-100px;animation-delay:0s}
-.svc-orb2{width:320px;height:320px;background:rgba(99,102,241,.1);bottom:-80px;left:-100px;animation-delay:3s}
-@keyframes orbPulse{0%{transform:translate(0,0) scale(1)}100%{transform:translate(25px,-25px) scale(1.08)}}
-.svc-hero-inner{position:relative;z-index:1;max-width:760px;margin-inline:auto;text-align:center}
-.svc-hero h1{font-family:var(--font-h);font-size:clamp(2.4rem,5.5vw,4rem);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin-bottom:1.35rem}
-.svc-hero h1 span{background:linear-gradient(135deg,var(--accent),#FF8C5A 50%,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.svc-hero p{color:var(--muted);font-size:1.1rem;line-height:1.75;max-width:56ch;margin-inline:auto;margin-bottom:2rem}
-.svc-hero-pills{display:flex;flex-direction:column;align-items:center;gap:.75rem}
-.svc-pill-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
-.svc-pill{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:.5rem 1.1rem;font-size:.8rem;font-weight:600;color:var(--muted);transition:all var(--ease)}
-.svc-pill:hover{border-color:rgba(255,107,53,.35);color:var(--white);transform:translateY(-2px)}
-.svc-pill svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.svc-pill.primary{background:rgba(255,107,53,.1);border-color:rgba(255,107,53,.3);color:var(--white);font-weight:700}
-.svc-pill.primary svg{stroke:var(--accent)}
-
-/* breadcrumb */
-.breadcrumb{display:flex;align-items:center;gap:.5rem;justify-content:center;font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;position:relative;z-index:1}
-.breadcrumb a{color:var(--muted);transition:color var(--ease)}
-.breadcrumb a:hover{color:var(--accent)}
-.breadcrumb svg{width:12px;height:12px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.breadcrumb .current{color:var(--accent);font-weight:600}
-
-/* ═══════════════════════════════════════════════
-   PLATFORM CHOOSER — expanded centerpiece
-═══════════════════════════════════════════════ */
-.platform-sec{background:var(--card);position:relative;overflow:hidden}
-.platform-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(255,107,53,.05) 0%,transparent 70%)}
-.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem;position:relative;z-index:1}
-.platform-split{max-width:760px;margin:2.5rem auto 0;position:relative;z-index:1}
-.ps-split-bar{display:flex;height:36px;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.ps-split-seg{display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease);position:relative}
-.ps-split-seg:not(:last-child){border-right:2px solid var(--bg)}
-.ps-split-seg:hover{transform:scaleY(1.2);z-index:2}
-.ps-split-seg span{display:none}
-.platform-split-legend{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem}
-.psl-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;color:var(--white)}
-.psl-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.platform-split-caption{text-align:center;font-size:.78rem;color:var(--muted);margin-top:.85rem}
-.platform-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem;transition:all var(--ease);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.platform-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),transparent);transform:scaleX(0);transform-origin:left;transition:transform var(--ease)}
-.platform-card:hover{border-color:rgba(255,107,53,.25);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.35)}
-.platform-card:hover::after{transform:scaleX(1)}
-.platform-card.featured{border-color:rgba(255,107,53,.4);background:linear-gradient(160deg,rgba(255,107,53,.08),var(--surface));box-shadow:0 0 0 1px rgba(255,107,53,.15),0 16px 40px rgba(255,107,53,.12)}
-.platform-card.featured:hover{box-shadow:0 0 0 1px rgba(255,107,53,.25),0 20px 48px rgba(255,107,53,.18)}
-.platform-featured-tag{position:absolute;top:1rem;right:1rem;background:linear-gradient(135deg,var(--accent),var(--accent-h));color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:100px;box-shadow:0 4px 14px rgba(255,107,53,.4);display:flex;align-items:center;gap:.3rem}
-.platform-featured-tag svg{width:10px;height:10px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.platform-ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:1rem}
-.platform-ico svg{width:22px;height:22px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.platform-card h3{font-family:var(--font-h);font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
-.platform-card p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;flex:1}
-.platform-best{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem}
-.platform-best svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.platform-meta{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.25rem;padding-top:.85rem;border-top:1px solid var(--border)}
-.platform-meta-row{display:flex;align-items:center;justify-content:space-between;font-size:.74rem}
-.platform-meta-label{color:var(--muted)}
-.platform-meta-val{color:var(--white);font-weight:700}
-.platform-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--accent);transition:gap var(--ease)}
-.platform-link:hover{gap:.65rem}
-.platform-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
-
-/* ═══════════════════════════════════════════════
-   COMPARISON TABLE
-═══════════════════════════════════════════════ */
-.compare-sec{background:var(--bg);border-top:1px solid var(--border)}
-.compare-table-wrap{overflow-x:auto;margin-top:3rem;border-radius:var(--r-lg);border:1px solid var(--border)}
-.compare-table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px}
-.compare-table th,.compare-table td{padding:1rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);font-size:.85rem}
-.compare-table th{background:var(--surface);font-family:var(--font-h);font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.compare-table th:first-child,.compare-table td:first-child{position:sticky;left:0;background:var(--card);font-weight:600;color:var(--white)}
-.compare-table th:first-child{background:var(--surface)}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table td{color:var(--muted)}
-.compare-table .cmp-best{color:var(--accent);font-weight:700}
-.compare-table .cmp-icon{display:inline-flex;align-items:center;gap:.4rem}
-.compare-table .cmp-icon svg{width:14px;height:14px;flex-shrink:0}
-.compare-table .cmp-yes svg{stroke:#10B981;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.compare-table .cmp-no svg{stroke:#EF4444;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* ═══════════════════════════════════════════════
-   SERVICES DETAIL LIST — alternating rows
-═══════════════════════════════════════════════ */
-.svc-list-sec{background:var(--bg);position:relative}
-.svc-row{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-block:clamp(3rem,6vw,5rem)}
-.svc-row:not(:last-child){border-bottom:1px solid var(--border)}
-.svc-row.reverse .svc-visual{order:2}
-.svc-row.reverse .svc-content{order:1}
-.svc-content{}
-.svc-num{font-family:var(--font-h);font-size:.8rem;font-weight:800;letter-spacing:.15em;color:var(--accent);margin-bottom:.85rem;display:flex;align-items:center;gap:.75rem}
-.svc-num::after{content:'';flex:1;height:1px;background:var(--border);max-width:80px}
-.svc-icon-badge{width:56px;height:56px;border-radius:14px;background:rgba(255,107,53,.12);display:grid;place-items:center;margin-bottom:1.25rem;box-shadow:0 0 0 1px rgba(255,107,53,.15),0 8px 24px rgba(255,107,53,.08)}
-.svc-icon-badge svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.svc-content h2{font-family:var(--font-h);font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.85rem;line-height:1.2}
-.svc-content > p{color:var(--muted);font-size:.98rem;line-height:1.75;margin-bottom:1.5rem}
-.svc-features{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.75rem}
-.svc-feature{display:flex;align-items:flex-start;gap:.65rem;font-size:.875rem;color:var(--white)}
-.svc-feature svg{width:16px;height:16px;stroke:#10B981;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:.15rem}
-.svc-links{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
-
-/* Visual side: mini dashboard / showcase card */
-.svc-visual{position:relative}
-.svc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);transition:transform .5s ease,border-color var(--ease)}
-.svc-card:hover{transform:translateY(-4px);border-color:rgba(255,107,53,.25)}
-.svc-card-head{background:var(--surface);border-bottom:1px solid var(--border);padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem}
-.svc-card-dot{width:9px;height:9px;border-radius:50%}
-.svc-card-dot.r{background:#FF5F57}.svc-card-dot.y{background:#FEBC2E}.svc-card-dot.g{background:#28C840}
-.svc-card-url{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:.2rem .65rem;font-size:.7rem;color:var(--muted);flex:1;max-width:200px;margin-left:.5rem}
-.svc-card-body{padding:1.35rem}
-
-/* generic mini-bars for stack visuals */
-.svc-bars{display:flex;flex-direction:column;gap:.65rem}
-.svc-bar-row{display:flex;align-items:center;gap:.7rem}
-.svc-bar-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
-.svc-bar-ico svg{width:14px;height:14px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.svc-bar-lbl{font-size:.8rem;font-weight:600;flex:1}
-.svc-bar-track{flex:2;height:6px;background:var(--surface);border-radius:3px;overflow:hidden}
-.svc-bar-fill{height:100%;border-radius:3px;background:var(--accent)}
-
-/* mini stat grid inside cards */
-.svc-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1rem}
-.svc-mini-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem .75rem;text-align:center}
-.svc-mini-val{font-family:var(--font-h);font-size:1.3rem;font-weight:800;color:var(--accent)}
-.svc-mini-lbl{font-size:.65rem;color:var(--muted);margin-top:.2rem}
-
-/* package/tier cards (SEO) */
-.svc-tiers{display:flex;flex-direction:column;gap:.65rem}
-.svc-tier{display:flex;align-items:center;gap:.85rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem 1rem;transition:all var(--ease)}
-.svc-tier:hover{border-color:rgba(255,107,53,.3)}
-.svc-tier-badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--font-h);font-weight:800;font-size:.8rem;flex-shrink:0}
-.svc-tier-info{flex:1}
-.svc-tier-name{font-size:.85rem;font-weight:700}
-.svc-tier-sub{font-size:.72rem;color:var(--muted)}
-
-/* list-tiles for online tools / pos */
-.svc-tile-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
-.svc-tile{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem;text-align:center;transition:all var(--ease)}
-.svc-tile:hover{border-color:rgba(255,107,53,.3);transform:translateY(-2px)}
-.svc-tile svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin:0 auto .4rem}
-.svc-tile-lbl{font-size:.74rem;font-weight:600;color:var(--white);line-height:1.3}
-
-
-/* ═══════════════════════════════════════════════
-   WHY CHOOSE (reused)
-═══════════════════════════════════════════════ */
-.why-sec{background:var(--surface)}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-top:3rem}
-.why-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem;position:relative;overflow:hidden;transition:all var(--ease)}
-.why-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--accent),transparent);transform:scaleX(0);transform-origin:left;transition:transform var(--ease)}
-.why-card:hover::after{transform:scaleX(1)}
-.why-card:hover{border-color:rgba(255,107,53,.2);transform:translateY(-4px)}
-.why-ico{width:44px;height:44px;border-radius:11px;background:rgba(255,107,53,.1);display:grid;place-items:center;margin-bottom:1rem}
-.why-ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.why-card h3{font-family:var(--font-h);font-weight:700;font-size:1rem;margin-bottom:.45rem}
-.why-card p{font-size:.845rem;color:var(--muted);line-height:1.65}
-
-/* ═══════════════════════════════════════════════
-   PROCESS — all 7 in one row (reused)
-═══════════════════════════════════════════════ */
-.process-sec{background:var(--bg)}
-.process-row{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin-top:3.5rem;position:relative}
-.process-row::before{content:'';position:absolute;top:27px;left:3.5%;right:3.5%;height:1px;background:linear-gradient(to right,transparent,var(--accent),transparent);z-index:0}
-.ps{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .25rem;position:relative;z-index:1}
-.ps-bubble{width:54px;height:54px;border-radius:50%;background:var(--card);border:2px solid var(--border);display:grid;place-items:center;margin-bottom:.9rem;position:relative;transition:all var(--ease);flex-shrink:0}
-.ps-bubble svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--ease)}
-.ps-num{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:.58rem;font-weight:800;display:grid;place-items:center;line-height:1}
-.ps:hover .ps-bubble{border-color:var(--accent);background:rgba(255,107,53,.08);transform:scale(1.08)}
-.ps:hover .ps-bubble svg{stroke:var(--accent)}
-.ps h3{font-family:var(--font-h);font-weight:700;font-size:.78rem;margin-bottom:.25rem;line-height:1.25}
-.ps p{font-size:.69rem;color:var(--muted);line-height:1.5}
-
-/* ═══════════════════════════════════════════════
-   FAQ (reused)
-═══════════════════════════════════════════════ */
-.faq-sec{background:var(--surface)}
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:3rem}
-.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color var(--ease)}
-.faq-item:hover{border-color:rgba(255,107,53,.2)}
-.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem;cursor:pointer;gap:1rem;font-weight:600;font-size:.875rem;list-style:none;transition:color var(--ease)}
-.faq-q::-webkit-details-marker{display:none}
-details[open] .faq-q{color:var(--accent)}
-.faq-plus{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:.9rem;transition:all var(--ease);color:var(--muted)}
-details[open] .faq-plus{background:rgba(255,107,53,.12);color:var(--accent);transform:rotate(45deg)}
-.faq-a{padding:0 1.25rem 1.1rem;font-size:.845rem;color:var(--muted);line-height:1.75}
-.faq-cta{display:flex;justify-content:center;margin-top:2.5rem;gap:1rem;flex-wrap:wrap;align-items:center}
-.faq-cta p{color:var(--muted);font-size:.9rem}
-/* ═══════════════════════════════════════════════
-   FINAL CTA — spectacular glass card
-═══════════════════════════════════════════════ */
-.cta-sec{position:relative;overflow:hidden;padding-block:clamp(5rem,10vw,8rem)}
-.cta-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--surface) 0%,var(--bg) 100%)}
-.cta-glow{position:absolute;inset:0;background:radial-gradient(ellipse 90% 80% at 50% 110%,rgba(255,107,53,.22) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 15% -5%,rgba(99,102,241,.1) 0%,transparent 60%)}
-.cta-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,53,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,53,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 0%,transparent 100%)}
-.cta-shape{position:absolute;border-radius:50%;background:rgba(255,107,53,.07);filter:blur(60px)}
-.cs1{width:400px;height:400px;top:-120px;left:-100px}
-.cs2{width:300px;height:300px;bottom:-80px;right:-60px}
-
-/* Glass card wrapper with animated gradient border */
-.cta-card{position:relative;z-index:1;max-width:900px;margin-inline:auto;border-radius:28px;padding:1px;background:linear-gradient(120deg,rgba(255,107,53,.5),rgba(99,102,241,.35),rgba(255,107,53,.5));background-size:200% 200%;animation:ctaBorderShift 6s ease infinite}
-@keyframes ctaBorderShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.cta-card-inner{background:rgba(17,24,39,.92);backdrop-filter:blur(20px);border-radius:27px;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,5vw,3.5rem);text-align:center;position:relative;overflow:hidden}
-.cta-card-inner::before{content:'';position:absolute;top:-50%;left:50%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,.12) 0%,transparent 60%);transform:translateX(-50%);pointer-events:none}
-.cta-inner{position:relative;z-index:1;max-width:680px;margin-inline:auto}
-.cta-label{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border-radius:100px;margin-bottom:1.75rem}
-.cta-label svg{animation:ctaBolt 2s ease-in-out infinite}
-@keyframes ctaBolt{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-.cta-inner h2{font-family:var(--font-h);font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.08;margin-bottom:1.35rem}
-.cta-inner h2 span{background:linear-gradient(135deg,var(--accent),#FF8C5A 50%,#818CF8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
-.cta-inner .sub{color:var(--muted);font-size:1.08rem;line-height:1.75;margin-bottom:2.5rem;max-width:50ch;margin-inline:auto}
-.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem}
-.cta-btns .btn-accent{padding:1.05rem 2.5rem;font-size:1.05rem;height:58px;box-shadow:0 8px 32px rgba(255,107,53,.35);letter-spacing:.01em;position:relative;overflow:hidden}
-.cta-btns .btn-accent::before{content:'';position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:navShine 3.5s ease-in-out infinite}
-.cta-btns .btn-wa{padding:1.05rem 2rem;font-size:1.05rem;height:58px;flex-shrink:0}
-.cta-trust-row{display:flex;align-items:center;justify-content:center;gap:1.75rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--border)}
-.ctr-item{display:flex;align-items:center;gap:.45rem;font-size:.82rem;color:var(--muted)}
-.ctr-item svg{width:14px;height:14px;stroke:#10B981;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* ═══════════════════════════════════════════════
-   FOOTER — premium redesign
-═══════════════════════════════════════════════ */
-.site-footer{background:var(--card);border-top:1px solid var(--border)}
-.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1.4fr;gap:2.5rem;padding-block:4.5rem}
-.ft-brand{}
-.ft-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem}
-.ft-logo img{height:34px;width:auto}
-.ft-tagline{font-family:var(--font-h);font-weight:700;color:var(--accent);font-size:.875rem;margin-bottom:.75rem}
-.ft-desc{font-size:.81rem;color:var(--muted);line-height:1.7;max-width:28ch}
-.ft-socials{display:flex;gap:.5rem;margin-top:1.25rem}
-.ft-soc{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;transition:all var(--ease)}
-.ft-soc svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--ease)}
-.ft-soc:hover{border-color:var(--accent);transform:translateY(-2px)}
-.ft-soc:hover svg{stroke:var(--accent)}
-.ft-col-title{font-family:var(--font-h);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
-.ft-col-title::after{content:'';flex:1;height:1px;background:rgba(255,107,53,.15)}
-.ft-links{display:flex;flex-direction:column;gap:.55rem}
-.ft-links a{font-size:.845rem;color:var(--muted);transition:color var(--ease);display:flex;align-items:center;gap:.4rem}
-.ft-links a:hover{color:var(--white)}
-.ft-contact-list{display:flex;flex-direction:column;gap:.75rem}
-.ft-ci{display:flex;align-items:flex-start;gap:.75rem;font-size:.83rem;color:var(--muted)}
-.ft-ci-ico{width:30px;height:30px;border-radius:8px;background:rgba(255,107,53,.1);display:grid;place-items:center;flex-shrink:0;margin-top:.05rem}
-.ft-ci-ico svg{width:14px;height:14px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.ft-ci a{color:var(--muted);transition:color var(--ease);line-height:1.5}
-.ft-ci a:hover{color:var(--accent)}
-.ft-ci span{line-height:1.5}
-.footer-bottom{border-top:1px solid var(--border);padding-block:1.35rem}
-.footer-bottom-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
-.footer-bottom p{font-size:.78rem;color:var(--muted)}
-.footer-bottom p span{color:var(--accent)}
-.ft-legal{display:flex;gap:1.5rem;flex-wrap:wrap}
-.ft-legal a{font-size:.78rem;color:var(--muted);transition:color var(--ease)}
-.ft-legal a:hover{color:var(--white)}
-
-/* ═══════════════════════════════════════════════
-   PORTFOLIO TEASER
-═══════════════════════════════════════════════ */
-.wd-port-sec{background:var(--surface)}
-.wd-port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
-.wd-port-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;transition:all var(--ease)}
-.wd-port-card:hover{transform:translateY(-5px);border-color:rgba(255,107,53,.3);box-shadow:0 18px 44px rgba(0,0,0,.4)}
-.wd-port-thumb{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--surface)}
-.wd-port-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.wd-port-card:hover .wd-port-thumb img{transform:scale(1.06)}
-.wd-port-platform-tag{position:absolute;top:.85rem;left:.85rem;background:rgba(10,15,30,.85);backdrop-filter:blur(6px);border:1px solid var(--border);color:var(--white);font-size:.68rem;font-weight:700;padding:.3rem .65rem;border-radius:100px;display:flex;align-items:center;gap:.4rem}
-.wd-port-platform-tag svg{width:11px;height:11px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wd-port-info{padding:1.25rem 1.4rem}
-.wd-port-info h3{font-family:var(--font-h);font-size:.98rem;font-weight:700;margin-bottom:.35rem}
-.wd-port-info p{font-size:.8rem;color:var(--muted);line-height:1.55}
-.wd-port-cta{text-align:center;margin-top:2.25rem}
-
-/* ═══════════════════════════════════════════════
-   ALREADY HAVE A WEBSITE? (migration)
-═══════════════════════════════════════════════ */
-.migrate-sec{background:var(--card);position:relative;overflow:hidden}
-.migrate-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 100% 50%,rgba(99,102,241,.07) 0%,transparent 60%)}
-.migrate-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
-.migrate-content h2{font-family:var(--font-h);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.9rem;line-height:1.25}
-.migrate-content h2 span{color:var(--accent)}
-.migrate-content > p{color:var(--muted);font-size:.98rem;line-height:1.75;margin-bottom:1.5rem}
-.migrate-list{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.75rem}
-.migrate-item{display:flex;align-items:flex-start;gap:.75rem}
-.migrate-item-ico{width:32px;height:32px;border-radius:8px;background:rgba(255,107,53,.1);display:grid;place-items:center;flex-shrink:0}
-.migrate-item-ico svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.migrate-item-text strong{display:block;font-size:.9rem;font-weight:700;margin-bottom:.15rem}
-.migrate-item-text span{font-size:.82rem;color:var(--muted);line-height:1.5}
-.migrate-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;box-shadow:var(--shadow-lg)}
-.migrate-step{display:flex;align-items:center;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--border)}
-.migrate-step:last-child{border-bottom:none;padding-bottom:0}
-.migrate-step:first-child{padding-top:0}
-.migrate-step-num{width:30px;height:30px;border-radius:50%;background:rgba(255,107,53,.12);color:var(--accent);font-family:var(--font-h);font-weight:800;font-size:.8rem;display:grid;place-items:center;flex-shrink:0}
-.migrate-step-text{font-size:.85rem;font-weight:600}
-.migrate-step-sub{font-size:.74rem;color:var(--muted);margin-top:.1rem}
-
-
-/* ═══════════════════════════════════════════════
-   RESPONSIVE
-═══════════════════════════════════════════════ */
-@media(max-width:1100px){
-  .platform-grid{grid-template-columns:repeat(2,1fr)}
-  .svc-row{grid-template-columns:1fr;gap:2.5rem}
-  .svc-row.reverse .svc-visual{order:1}
-  .svc-row.reverse .svc-content{order:2}
-  .process-row{grid-template-columns:repeat(4,1fr)}
-  .process-row::before{display:none}
-  .footer-top{grid-template-columns:1fr 1fr 1fr;gap:2rem}
-  .ft-brand{grid-column:span 3}
-  .migrate-inner{grid-template-columns:1fr;gap:2.5rem}
-  .wd-port-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:768px){
-  .nav-links,.nav-cta{display:none}
-  .hamburger{display:flex}
-  .mobile-menu{display:block}
-  .faq-grid{grid-template-columns:1fr}
-  .footer-top{grid-template-columns:1fr 1fr;gap:1.75rem}
-  .ft-brand{grid-column:span 2}
-  .process-row{grid-template-columns:repeat(2,1fr);gap:1.5rem}
-  .dd-menu{display:none}
-  .cta-btns .btn,.cta-btns .btn-wa{flex:0 1 100%}
-  .platform-grid{grid-template-columns:1fr 1fr}
-  .svc-mini-grid{grid-template-columns:1fr 1fr 1fr}
-  .svc-tile-grid{grid-template-columns:1fr 1fr}
-  .svc-hero-pills{gap:.5rem}
-  .svc-pill-row{gap:.5rem}
-}
-@media(max-width:480px){
-  .footer-top{grid-template-columns:1fr}
-  .ft-brand{grid-column:span 1}
-  .cta-btns .btn-accent,.cta-btns .btn-wa{width:100%;justify-content:center}
-  .cta-card{border-radius:20px}
-  .cta-card-inner{border-radius:19px;padding:2.25rem 1.25rem}
-  .cta-trust-row{gap:1rem .9rem}
-  .platform-grid{grid-template-columns:1fr}
-  .svc-mini-grid{grid-template-columns:1fr 1fr}
-  .svc-tile-grid{grid-template-columns:1fr}
-  .svc-icon-badge{width:48px;height:48px}
-  .svc-icon-badge svg{width:22px;height:22px}
-  .compare-table th,.compare-table td{padding:.75rem .9rem;font-size:.78rem}
-  .platform-split-legend{gap:.85rem 1rem}
-  .wd-port-grid{grid-template-columns:1fr}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Development Services | WordPress, Shopify &amp; Custom Sites</title>
+<meta name="description" content="Compare WordPress, Shopify, Wix and custom web development. Preview responsive layouts, see starting prices and request a website quote from WebDone Co.">
+<link rel="canonical" href="https://webdoneco.com/web-development">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json" type="application/ai-catalog+json">
+<link rel="icon" href="/assets/images/favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta name="theme-color" content="#0A0F1E">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="Web Development Services | WordPress, Shopify &amp; Custom Sites">
+<meta property="og:description" content="Compare WordPress, Shopify, Wix and custom web development. Preview responsive layouts, see starting prices and request a website quote from WebDone Co.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://webdoneco.com/web-development">
+<meta property="og:image" content="https://webdoneco.com/assets/studio/development-v1/workstation.webp">
+<meta property="og:image:alt" content="WebDone Co. web design on desktop and mobile">
+<meta property="og:site_name" content="WebDone Co.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="/assets/studio/v3/DMSans_700Bold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/studio/v3/Inter_400Regular.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio/v3/site.css">
+<link rel="stylesheet" href="/assets/studio/development-v1/page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://webdoneco.com/#organization","name":"WebDone Co.","url":"https://webdoneco.com/","logo":"https://webdoneco.com/assets/images/webdone-logo.webp"},{"@type":"WebSite","@id":"https://webdoneco.com/#website","url":"https://webdoneco.com/","name":"WebDone Co.","publisher":{"@id":"https://webdoneco.com/#organization"}},{"@type":"WebPage","@id":"https://webdoneco.com/web-development#webpage","url":"https://webdoneco.com/web-development","name":"Web Development Services | WordPress, Shopify & Custom Sites","description":"Compare WordPress, Shopify, Wix and custom web development. Preview responsive layouts, see starting prices and request a website quote from WebDone Co.","inLanguage":"en","isPartOf":{"@id":"https://webdoneco.com/#website"},"breadcrumb":{"@id":"https://webdoneco.com/web-development#breadcrumbs"},"mainEntity":{"@id":"https://webdoneco.com/web-development#service"}},{"@type":"BreadcrumbList","@id":"https://webdoneco.com/web-development#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://webdoneco.com/"},{"@type":"ListItem","position":2,"name":"Web development","item":"https://webdoneco.com/web-development"}]},{"@type":"Service","@id":"https://webdoneco.com/web-development#service","name":"Web development services","serviceType":"Website design and development","url":"https://webdoneco.com/web-development","provider":{"@id":"https://webdoneco.com/#organization"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website platforms","itemListElement":[{"@type":"Offer","url":"https://webdoneco.com/wordpress-development","itemOffered":{"@type":"Service","name":"WordPress development","description":"Give each service its own page. Publish articles, edit your own content or add a WooCommerce store."}},{"@type":"Offer","url":"https://webdoneco.com/shopify-development","itemOffered":{"@type":"Service","name":"Shopify development","description":"Help customers find a product, pick a size and pay. Manage stock, delivery and returns in one place."}},{"@type":"Offer","url":"https://webdoneco.com/wix-development","itemOffered":{"@type":"Service","name":"Wix development","description":"Show your work, opening times and services. Let customers request an appointment from their phone."}},{"@type":"Offer","url":"https://webdoneco.com/custom-development","itemOffered":{"@type":"Service","name":"Custom development","description":"Give each customer their own account. Connect orders, approvals and documents to the tools you use."}}]}}]}</script>
+<script defer src="/assets/studio/development-v1/page.js"></script>
+<link rel="stylesheet" href="/assets/studio/v3/viewer.css" media="print" onload="this.media='all'">
+<script defer src="/assets/studio/v3/viewer.js"></script>
 </head>
 <body>
-
-<!--#include header-->
+<a class="skip" href="#main">Skip to content</a>
+<!--#include studio-header-->
 <main id="main">
 
-<!-- ═══════════════════ WEB DEV HERO ═══════════════════ -->
-<section class="svc-hero" aria-labelledby="wdHeroH">
-  <div class="svc-hero-bg"></div>
-  <div class="svc-hero-grid"></div>
-  <div class="svc-hero-orb svc-orb1"></div>
-  <div class="svc-hero-orb svc-orb2"></div>
-  <div class="svc-hero-inner container">
-    <div class="breadcrumb reveal">
-      <a href="/index.html">Home</a>
-      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-      <a href="/services.html">Services</a>
-      <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-      <span class="current">Web Development</span>
-    </div>
-    <span class="label reveal">Core Service</span>
-    <h1 id="wdHeroH" class="reveal rv1">Websites Built on the<br/><span>Right Platform</span> for You</h1>
-    <p class="reveal rv2">From content-rich blogs to high-converting stores and fully bespoke applications — we build on WordPress, Shopify, Wix, or custom code, matching the right technology to your goals, budget, and timeline.</p>
-    <div class="svc-hero-pills reveal rv3">
-      <div class="svc-pill-row">
-        <div class="svc-pill primary"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>WordPress</div>
-        <div class="svc-pill primary"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>Shopify</div>
-      </div>
-      <div class="svc-pill-row">
-        <div class="svc-pill"><svg viewBox="0 0 24 24"><polyline points="3 6 12 3 21 6"/><path d="M3 6v12l9 3 9-3V6"/></svg>Wix</div>
-        <div class="svc-pill"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Custom Development</div>
-      </div>
-    </div>
-  </div>
+<section class="devHero" aria-labelledby="wdHeroH">
+<div class="wrap duo">
+<div class="devCopy">
+<span class="kicker">Web development services</span>
+<h1 id="wdHeroH">We build<br> websites<br> <em>that work.</em></h1>
+<p>Give customers a clear path to a quote, a purchase or a booking. We design and build WordPress, Shopify, Wix and custom websites.</p>
+<div class="actions"><a class="btn primary" href="#planner">Plan my website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a><a class="btn outline" href="#platforms">Compare platforms <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></div>
+<div class="benefits"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-message"/></svg> Free consultation</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-shield"/></svg> 60 days of launch support</span></div>
+</div>
+<div class="devArt" aria-hidden="true">
+<div class="devOrbit"><b></b><b></b><b></b></div>
+<div class="devSpace"></div>
+<img width="1232" height="1059" src="/assets/studio/development-v1/workstation.webp" srcset="/assets/studio/development-v1/workstation-sm.webp 680w, /assets/studio/development-v1/workstation.webp 1232w" sizes="(max-width:760px) min(102vw,550px), min(56vw,825px)" fetchpriority="high" alt="">
+<span class="devDot d1">+</span><span class="devDot d2">+</span><span class="devDot d3">+</span>
+</div></div></section>
+<!--#include studio-platforms-->
+
+<section id="studio" class="space" aria-labelledby="labH">
+<div class="wrap tryGrid">
+<div>
+<span class="kicker">Responsive design studio</span>
+<h2 id="labH">Try it on<br> <em>any screen.</em></h2>
+<p>Pick a website and switch screen sizes. See how the layout changes to keep the next step within reach.</p>
+<div class="layoutChoices" role="group" aria-label="Website concept">
+<button type="button" data-layout="enquiry" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-desktop"/></svg> Business website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
+<button type="button" data-layout="shop" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg> Online store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
+<button type="button" data-layout="portal" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-layers"/></svg> Client portal <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button>
+</div>
+<a class="pLink useLayout" href="#planner">Use this idea in my brief <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a>
+</div>
+<div class="tryLab" data-size="desktop">
+<div class="tryTop"><span><i></i> Design preview</span><div role="group" aria-label="Preview size">
+<button type="button" aria-label="Desktop" title="Desktop" aria-pressed="true" data-size="desktop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-desktop"/></svg></button>
+<button type="button" aria-label="Tablet" title="Tablet" aria-pressed="false" data-size="tablet"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 19h2"/></svg></button>
+<button type="button" aria-label="Phone" title="Phone" aria-pressed="false" data-size="phone"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-mobile"/></svg></button></div></div>
+<div class="tryDesk">
+<div class="tryView">
+<div class="tryBar"><i></i><i></i><i></i><span></span></div>
+<div class="tryScreen">
+<div class="tryPane buildings" data-example="enquiry">
+<img loading="lazy" width="750" height="640" src="/assets/studio/v3/studio.webp" alt="A courtyard home at dusk">
+<div class="tryBrand"><b>WebDone Co.</b><span>Homes &nbsp; &nbsp; Studio &nbsp; &nbsp; Contact</span><i></i></div>
+<div class="tryContent"><span>Residential design</span><strong>A space<br>of your own.</strong><button type="button" data-demo>Explore homes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></button></div>
+<div class="tryMore" hidden><strong>Courtyard house</strong><p>Three bedrooms, a shaded terrace and a pool. Ask the studio for the floor plan.</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Back to design</button></div></div>
+<div class="tryPane objects" data-example="shop" hidden>
+<div class="tryBrand"><b>WebDone Co.</b><span>Objects &nbsp; &nbsp; About &nbsp; &nbsp; Bag (0)</span><i></i></div>
+<img loading="lazy" width="430" height="369" src="/assets/studio/development-v1/loop.webp" alt="Glossy orange loop sculpture">
+<div class="tryContent"><span>Studio collection</span><strong>Loop<br>Object 01</strong><button type="button" data-demo>Add to bag <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg></button></div>
+<div class="tryMore" hidden><strong>Added to your bag</strong><p>Loop Object 01 · Tangerine · Qty 1</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Reset bag</button></div></div>
+<div class="tryPane portal" data-example="portal" hidden>
+<div class="tryBrand"><b>WebDone Co.</b><span>Projects &nbsp; &nbsp; Files &nbsp; &nbsp; Account</span><i></i></div>
+<div class="tryContent"><span>Client workspace</span><strong>Design review</strong>
+<div class="demoFile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Homepage mockups <b>Ready</b></div><div class="demoFile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-wire"/></svg> Page layouts <b>Ready</b></div>
+<button type="button" data-demo>Review files <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></button></div>
+<div class="tryMore" hidden><strong>Review pack</strong><p>Check the desktop and mobile layouts. Collect any changes before your team signs off.</p><button type="button" data-back><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Back to files</button></div></div>
+</div></div></div>
+<div class="tryBottom" role="status"><span id="labCaption">Business website · Desktop</span><span>Concept only</span></div>
+</div></div></section>
+
+<section class="space wash" id="platforms" aria-labelledby="platformH">
+<div class="wrap">
+<div class="pIntro"><div><span class="kicker">Compare platforms</span><h2 id="platformH">Which platform<br> <em>fits your business?</em></h2></div>
+<p>Compare the starting cost, build time and everyday work each platform suits. Pick one to start a brief or let us recommend one.</p></div>
+<div class="platformsGrid" id="compareH">
+<article class="platform" data-key="wordpress" data-match="A good fit for service pages, articles and a site you can keep expanding.">
+<div class="pfArt"><span>Content &amp; enquiries</span><img src="/assets/studio/development-v1/wordpress.webp" loading="lazy" decoding="async" width="352" height="302" alt=""></div>
+<h3><a href="/wordpress-development">WordPress <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a></h3>
+<p>Give each service its own page. Publish articles, edit your own content or add a WooCommerce store.</p>
+<div class="pfCost"><span>From <strong>&#36;399</strong></span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-clock"/></svg> 2–4 weeks</span></div>
+<a class="pickPlatform" href="#planner" data-pf="wordpress">Plan a WordPress site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></article>
+<article class="platform" data-key="shopify" data-match="A good fit for products, stock management and a hosted checkout.">
+<div class="pfArt"><span>Online selling</span><img src="/assets/studio/development-v1/shopify.webp" loading="lazy" decoding="async" width="352" height="302" alt=""></div>
+<h3><a href="/shopify-development">Shopify <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a></h3>
+<p>Help customers find a product, pick a size and pay. Manage stock, delivery and returns in one place.</p>
+<div class="pfCost"><span>From <strong>&#36;799</strong></span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-clock"/></svg> 3–5 weeks</span></div>
+<a class="pickPlatform" href="#planner" data-pf="shopify">Plan a Shopify site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></article>
+<article class="platform" data-key="wix" data-match="A good fit for a small site with straightforward editing and appointment requests.">
+<div class="pfArt"><span>Small business</span><img src="/assets/studio/development-v1/wix.webp" loading="lazy" decoding="async" width="352" height="302" alt=""></div>
+<h3><a href="/wix-development">Wix <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a></h3>
+<p>Show your work, opening times and services. Let customers request an appointment from their phone.</p>
+<div class="pfCost"><span>From <strong>&#36;349</strong></span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-clock"/></svg> 1–3 weeks</span></div>
+<a class="pickPlatform" href="#planner" data-pf="wix">Plan a Wix site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></article>
+<article class="platform" data-key="custom" data-match="A good fit for private accounts, custom workflows and integrations.">
+<div class="pfArt"><span>Portals &amp; software</span><img src="/assets/studio/development-v1/custom.webp" loading="lazy" decoding="async" width="352" height="302" alt=""></div>
+<h3><a href="/custom-development">Custom development <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a></h3>
+<p>Give each customer their own account. Connect orders, approvals and documents to the tools you use.</p>
+<div class="pfCost"><span>From <strong>&#36;1,999</strong></span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-clock"/></svg> 4–10 weeks</span></div>
+<a class="pickPlatform" href="#planner" data-pf="custom">Plan a custom site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></article>
+
+</div>
+<p class="pfNote">Starting prices in USD. Timing depends on scope, content and approvals. We confirm the build cost and any hosting, app or licence fees before work begins.</p>
+</div></section>
+<section class="space" id="projects" aria-labelledby="wdPortH"><div class="wrap">
+<div class="pIntro"><div><span class="kicker">Selected projects</span><h2 id="wdPortH">Websites <em>we’ve built.</em></h2></div><a class="pLink" href="/portfolio">See the full portfolio <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a></div>
+<div class="devGallery">
+<article data-work="oasys-realty" class="devProject">
+<button type="button" class="devCover" data-show="oasys-realty" aria-label="View Oasys Realty project" aria-haspopup="dialog">
+<img loading="lazy" decoding="async" fetchpriority="low" width="840" height="473" src="/assets/studio/v3/oasys-realty.webp" alt="Oasys Realty website">
+<span>View project <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-expand"/></svg></span></button>
+<div><small>01 &nbsp; · &nbsp; Real estate</small><h3>Oasys Realty</h3><p>A property search experience that brings location, property type and budget together before a buyer reaches out.</p></div></article>
+<article data-work="moostar" class="devProject">
+<button type="button" class="devCover" data-show="moostar" aria-label="View Moostar project" aria-haspopup="dialog">
+<img loading="lazy" decoding="async" fetchpriority="low" width="840" height="473" src="/assets/studio/v3/moostar.webp" alt="Moostar website">
+<span>View project <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-expand"/></svg></span></button>
+<div><small>02 &nbsp; · &nbsp; Retail</small><h3>Moostar</h3><p>A UK retail experience with a dark visual identity and a focus on exploring the product range.</p></div></article>
+<article data-work="brio" class="devProject">
+<button type="button" class="devCover" data-show="brio" aria-label="View BRIO Rewards project" aria-haspopup="dialog">
+<img loading="lazy" decoding="async" fetchpriority="low" width="840" height="473" src="/assets/studio/v3/brio.webp" alt="BRIO Rewards website">
+<span>View project <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-expand"/></svg></span></button>
+<div><small>03 &nbsp; · &nbsp; Loyalty &amp; rewards</small><h3>BRIO Rewards</h3><p>A rewards platform that gives members a clear route from discovering benefits to managing their account.</p></div></article>
+
+</div></div></section>
+<section class="space wash" id="delivery" aria-labelledby="processH"><div class="wrap">
+<div class="pIntro"><div><span class="kicker">How we work</span><h2 id="processH">What happens <em>next?</em></h2></div>
+<p>You see the work before it goes live. Follow a project from the first conversation to the first weeks after launch.</p></div>
+<div class="buildShow">
+<div class="buildRail" role="group" aria-label="Project stages">
+<button type="button" data-step="0" aria-pressed="true" aria-controls="buildDetail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-compass"/></svg> Plan</button>
+<button type="button" data-step="1" aria-pressed="false" aria-controls="buildDetail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-pen"/></svg> Design</button>
+<button type="button" data-step="2" aria-pressed="false" aria-controls="buildDetail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-code"/></svg> Build</button>
+<button type="button" data-step="3" aria-pressed="false" aria-controls="buildDetail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-rocket"/></svg> Launch</button>
+<button type="button" data-step="4" aria-pressed="false" aria-controls="buildDetail"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-shield"/></svg> Support</button>
+</div>
+<div id="buildDetail" aria-live="off">
+<div class="buildStep" >
+<div class="buildText"><small>Phase 01 / 05</small><h3>Scope and quote</h3><p>What should a visitor do on your site? We identify that action, map the pages and agree on a budget before design begins.</p><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Page map and written quote</strong></div>
+<div class="stageArt" aria-hidden="true"><div class="orbital"><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-compass"/></svg></div>
+<div class="taskLines"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Site structure</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Services</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Enquiry form</span></div></div></div>
+<div class="buildStep" hidden>
+<div class="buildText"><small>Phase 02 / 05</small><h3>Desktop and mobile layouts</h3><p>Review the home page, navigation and one key journey on two screen sizes. We work through your feedback before building the templates.</p><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Approved designs</strong></div>
+<div class="stageArt" aria-hidden="true"><div class="orbital"><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-pen"/></svg></div>
+<div class="taskLines"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Page layout</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Brand colours</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Mobile view</span></div></div></div>
+<div class="buildStep" hidden>
+<div class="buildText"><small>Phase 03 / 05</small><h3>A private working site</h3><p>Try editing a page, sending an enquiry or placing a test order. We connect the tools your team uses and fix issues in a private preview.</p><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Staging link for review</strong></div>
+<div class="stageArt" aria-hidden="true"><div class="orbital"><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-code"/></svg></div>
+<div class="taskLines"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Components</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Forms and checkout</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Integrations</span></div></div></div>
+<div class="buildStep" hidden>
+<div class="buildText"><small>Phase 04 / 05</small><h3>Final checks and launch</h3><p>Once you approve the site, we connect the domain, check redirects and test the main customer journey again on the live site.</p><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Live site and access details</strong></div>
+<div class="stageArt" aria-hidden="true"><div class="orbital"><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-rocket"/></svg></div>
+<div class="taskLines"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Domain</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Redirects</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Live checks</span></div></div></div>
+<div class="buildStep" hidden>
+<div class="buildText"><small>Phase 05 / 05</small><h3>Handover and support</h3><p>We show your team how to manage the site. For 60 days after launch, you can bring us bugs, small tweaks and questions.</p><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-folder"/></svg> Editing guidance and 60 days of support</strong></div>
+<div class="stageArt" aria-hidden="true"><div class="orbital"><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-shield"/></svg></div>
+<div class="taskLines"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Editor guide</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Bug fixes</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Minor tweaks</span></div></div></div>
+
+</div>
+<div class="buildProgress"><div><i></i></div><button type="button" id="playSteps" hidden>Pause</button></div>
+</div></div></section>
+
+<section class="space" id="quality" aria-labelledby="whyH"><div class="wrap duo">
+<div>
+<span class="kicker">Before you go live</span>
+<h2 id="whyH">It looks good.<br> <em>Does it work?</em></h2>
+<p>We check what your customers actually do, from finding you in search to sending the first enquiry.</p>
+<a class="pLink" href="#enquire">Talk through your requirements <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a>
+</div>
+<div class="testList">
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-mobile"/></svg><div><h3>Mobile usability</h3><p>Check menus, tap targets, text size and forms on small screens.</p></div></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bolt"/></svg><div><h3>Loading speed</h3><p>Size images for the screen, defer secondary scripts and check for layout shifts.</p></div></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-search"/></svg><div><h3>Search visibility</h3><p>Review page titles, headings, internal links, canonical URLs and sitemap entries.</p></div></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-flow"/></svg><div><h3>Leads and orders</h3><p>Trace forms, email notifications and test orders through to the people who handle them.</p></div></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-eye"/></svg><div><h3>Accessible navigation</h3><p>Test keyboard focus, labels, colour contrast and reduced motion.</p></div></div>
+<div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-report"/></svg><div><h3>Measurement</h3><p>Check that successful enquiries are measured according to the visitor’s consent settings.</p></div></div>
+</div></div></section>
+
+<section class="space wash" id="migration" aria-labelledby="migrateH">
+<div class="wrap duo">
+<div class="switchArt" aria-hidden="true"><i></i><i></i><i></i><img loading="lazy" src="/assets/studio/development-v1/switch.webp" width="720" height="619" alt=""></div>
+<div>
+<span class="kicker">Redesigns &amp; migrations</span><h2 id="migrateH">A new website.<br> <em>Keep what works.</em></h2>
+<p>Already getting traffic or orders? We check which pages, features and integrations matter before recommending a redesign or a platform move.</p>
+<ul class="devList">
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Map important URLs and plan redirects.</li>
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Test the new site privately with a backup in place.</li>
+<li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-ok"/></svg> Recheck forms, checkout and tracking after the switch.</li>
+</ul>
+<div class="actions"><a class="btn primary" href="#planner" data-move="redesign">Plan a redesign <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a>
+<a class="pLink" href="#planner" data-move="migration">Move my website <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-arrow"/></svg></a></div>
+</div></div></section>
+
+<section class="space" id="faq" aria-labelledby="faqH"><div class="wrap duo">
+<div><span class="kicker">Web development FAQs</span>
+<h2 id="faqH">Before you<br> <em>get started.</em></h2>
+<p>Have a specific question about a feature, deadline or existing site?</p>
+<a class="pLink" href="#enquire">Ask our team <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a>
+</div>
+<div class="questionsList">
+<details open><summary>How much does a website cost? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Wix sites start at $349, WordPress at $399, Shopify at $799 and custom development at $1,999. We confirm the scope, price and recurring costs in writing. Larger projects can use milestone payments.</p></details>
+<details><summary>How long will the build take? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Allow around 1–3 weeks for Wix, 2–4 for WordPress, 3–5 for Shopify and 4–10 for a custom build. Complex integrations, a large catalogue or waiting on content can extend that time.</p></details>
+<details><summary>Should I choose Shopify or WooCommerce? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Shopify suits teams that want hosted checkout and built-in store management. WooCommerce is worth considering if you already publish on WordPress or need more control over hosting and plugins.</p></details>
+<details><summary>Can I edit the site myself? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Yes. We agree which parts you’ll need to change, set up the right access and show you how to update your pages or products. For a custom build, we define the editor features in the brief.</p></details>
+<details><summary>What if my content or brand assets aren’t ready? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Share what you have. We’ll identify missing copy, images and brand files and agree who will supply them before setting a launch date.</p></details>
+<details><summary>Will a redesign affect my search rankings? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Rankings can change during a move. We plan redirects, check that the right pages are indexable and review the sitemap. Ongoing search work is available through our <a href="/seo-services">SEO services</a>.</p></details>
+<details><summary>Can you integrate a booking tool or CRM? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>Yes. Tell us which tools you use and what should happen after a booking, order or enquiry. We’ll check what each tool supports and flag any paid add-ons.</p></details>
+<details><summary>What’s included after launch? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-add"/></svg></summary><p>You get 60 days of support for bug fixes, guidance and minor tweaks. For updates, backups and ongoing monitoring, see our <a href="/website-maintenance">website care service</a>.</p></details>
+
+</div></div></section>
+<section class="partnerLine" aria-label="For agencies"><div class="wrap">
+<img src="/assets/studio/partners-v1/links-sm.webp" loading="lazy" width="640" height="550" alt="">
+<div><small>For agencies</small><h2>Building under <em>your brand?</em></h2>
+<p>We can build and test the site privately while you manage the client relationship.</p></div>
+<a href="/white-label-partnerships" class="btn outline">White-label partnerships <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-up"/></svg></a>
+</div></section>
+
+<section class="space" id="planner" aria-labelledby="planH"><div class="wrap">
+<div class="pIntro"><div><span class="kicker">Website planner</span><h2 id="planH">Plan <em>your website.</em></h2></div>
+<p>Choose a goal and tell us where you’re starting. You’ll see a suggested platform and a brief you can edit before sending.</p></div>
+<div class="planGrid">
+<div class="briefInputs">
+<fieldset><legend><span>01</span> What should visitors do?</legend>
+<div class="picks "><label><input type="radio" name="goal" value="enquiry" checked><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-message"/></svg>Get in touch</span></label><label><input type="radio" name="goal" value="shop"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-bag"/></svg>Buy products</span></label><label><input type="radio" name="goal" value="book"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-calendar"/></svg>Book a service</span></label><label><input type="radio" name="goal" value="portal"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-lock"/></svg>Sign in to a portal</span></label></div>
+</fieldset>
+<fieldset><legend><span>02</span> Where are you starting?</legend>
+<div class="picks thirds"><label><input type="radio" name="build" value="new" checked><span>New website</span></label><label><input type="radio" name="build" value="redesign"><span>Redesign</span></label><label><input type="radio" name="build" value="migration"><span>Migration</span></label></div>
+</fieldset>
+<div class="prefs">
+<label>Platform<select id="platformSelect"><option value="auto">Recommend one</option><option value="wordpress">WordPress</option><option value="shopify">Shopify</option><option value="wix">Wix</option><option value="custom">Custom development</option></select></label>
+<label>Ideal launch<select id="launchSelect"><option>Flexible</option><option>Within a month</option><option>In 1–2 months</option><option>In 3+ months</option></select></label>
+</div></div>
+<div class="planSummary">
+<div class="summaryHead"><small>Website brief</small><button type="button" id="clearPlan"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-reset"/></svg> Reset</button></div>
+<div aria-live="polite" aria-atomic="true"><span id="recLabel">Suggested platform</span>
+<h3 id="recHeading">WordPress</h3>
+<p id="reason">A good fit for service pages, articles and a site you can keep expanding.</p>
+<div class="planCost"><div>Starts at<strong id="startPrice">$399</strong></div><div>Typical build<strong id="estimated">2–4 weeks</strong></div></div>
+<p id="scopeHint">A new site with a clear route from your services to an enquiry form.</p></div>
+<div class="actions"><a class="btn primary" id="applyBrief" href="#enquire">Add brief to enquiry <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a>
+<button type="button" class="pLink" id="copyBrief"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-copy"/></svg> Copy brief</button></div>
+<div id="copyNote" role="status"></div><textarea id="manualCopy" hidden readonly aria-label="Copy your brief"></textarea>
+</div></div>
+<p class="pfNote">Prices are a starting guide in USD. Your final quote depends on the number of pages, content and integrations. We’ll confirm your launch date after reviewing the brief.</p>
+<noscript><a class="pLink" href="#enquire">Contact us to plan your site <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#wd5-down"/></svg></a></noscript>
+</div></section>
+<section id="enquire" class="space">
+<div class="wrap duo">
+<div class="invite">
+<span class="kicker">Website enquiry</span>
+<h2 id="ctaH">Let’s build<br> <em>your site.</em></h2>
+<p>Send your idea, a question or a link to your current website. We’ll review it and get back to you with next steps for a free consultation.</p>
+<p class="directCaption">Prefer to talk directly?</p>
+<div class="directLinks">
+<a href="mailto:hello@webdoneco.com"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-mail"/></svg> hello@webdoneco.com <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></a>
+<a id="openWhatsApp" href="https://wa.me/923114005856" target="_blank" rel="noopener noreferrer"><svg class="icon waIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 11.67a9.2 9.2 0 0 1-13.62 8.06L2 21.17l1.46-5.09A9.23 9.23 0 1 1 20.9 11.67Z"/><path fill="currentColor" stroke="none" d="M8.72 6.72c.27 0 .43.04.57.4l.96 2.28c.09.2.06.41-.07.59l-.73.93c-.12.15-.15.31-.03.54.68 1.16 1.6 2.1 3.12 2.84.22.11.45.11.58-.07l.98-1.19c.17-.22.36-.23.65-.1l2.02.96c.42.21.44.34.4.71-.11 1.32-1.13 2.3-2.66 2.19-1.01-.04-2.58-.57-4.08-1.73-1.64-1.28-3.9-3.91-3.89-5.94.02-1.1.74-2.33 1.44-2.4Z"/></svg><span>Chat on WhatsApp</span> <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></a>
+<span id="howChat" hidden>Only your planner choices go into the WhatsApp draft. Review it there before sending.</span>
+</div>
+</div>
+<form id="partnerForm" method="post" action="https://api.web3forms.com/submit" data-clarity-mask="True" hidden>
+<!--#include form-routing-->
+<input type="hidden" name="subject" value="Web development enquiry | WebDone Co.">
+<input type="hidden" name="from_name" value="WebDone Co. web development">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+<div class="pFields">
+<label>Your name<input name="name" type="text" required autocomplete="name" maxlength="100" placeholder="Full name"></label>
+<label>Business <span>(optional)</span><input name="business" type="text" autocomplete="organization" maxlength="125" placeholder="Business name"></label>
+</div>
+
+<fieldset class="partnerContact">
+<legend>Contact details</legend>
+<p id="replyHint">Add your email, WhatsApp number or both.</p>
+<div class="pFields">
+<label for="agencyEmail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-mail"/></svg>Email
+<input id="agencyEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" aria-describedby="replyHint"></label>
+<label for="agencyPhone"><svg class="icon waIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 11.67a9.2 9.2 0 0 1-13.62 8.06L2 21.17l1.46-5.09A9.23 9.23 0 1 1 20.9 11.67Z"/><path fill="currentColor" stroke="none" d="M8.72 6.72c.27 0 .43.04.57.4l.96 2.28c.09.2.06.41-.07.59l-.73.93c-.12.15-.15.31-.03.54.68 1.16 1.6 2.1 3.12 2.84.22.11.45.11.58-.07l.98-1.19c.17-.22.36-.23.65-.1l2.02.96c.42.21.44.34.4.71-.11 1.32-1.13 2.3-2.66 2.19-1.01-.04-2.58-.57-4.08-1.73-1.64-1.28-3.9-3.91-3.89-5.94.02-1.1.74-2.33 1.44-2.4Z"/></svg>WhatsApp number
+<input id="agencyPhone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="32" aria-describedby="replyHint waHint" placeholder="+44 7700 900000"></label>
+</div>
+<span id="waHint">Include the country code for WhatsApp.</span>
+</fieldset>
+<div class="includeBrief" hidden><div><strong><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-folder"/></svg> Your brief</strong><a href="#planner" class="pLink">Edit choices <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></a></div><p id="included"></p><button type="button" id="removeBrief">Remove brief</button></div>
+<label id="messageLabel"><span id="messageTitle">What do you need?</span><textarea name="message" id="agencyMessage" rows="4" maxlength="2400" required placeholder="Tell us about your goals, current website or deadline."></textarea></label>
+<p class="safeNote"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-lock"/></svg> Keep passwords and sensitive information out of your brief.</p>
+<button class="btn primary" type="submit">Send enquiry <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></button>
+<p id="formStatus" role="status"></p>
+</form>
+<noscript><a class="btn primary" href="/contact#quote">Enquire via our contact page <svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><use href="#wd5-up"/></svg></a></noscript>
+</div>
 </section>
-
-<!-- ═══════════════════ PLATFORM CHOOSER ═══════════════════ -->
-<section class="platform-sec section-pad" aria-labelledby="platformH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">Choose Your Platform</span>
-      <h2 class="section-title" id="platformH">Which <span>Platform</span> Is Right for You?</h2>
-      <p class="section-sub">Every business is different. Here's a quick guide to help you choose — or let us recommend the best fit during your free consultation.</p>
-    </div>
-
-    <div class="platform-split reveal rv1">
-      <div class="ps-split-bar">
-        <div class="ps-split-seg" style="width:42%;background:linear-gradient(135deg,#818CF8,#6366F1)">
-          <span>WordPress 42%</span>
-        </div>
-        <div class="ps-split-seg" style="width:31%;background:linear-gradient(135deg,#10B981,#0d9c6c)">
-          <span>Shopify 31%</span>
-        </div>
-        <div class="ps-split-seg" style="width:15%;background:linear-gradient(135deg,#F59E0B,#dc8a09)">
-          <span>Wix 15%</span>
-        </div>
-        <div class="ps-split-seg" style="width:12%;background:linear-gradient(135deg,var(--accent),var(--accent-h))">
-          <span>Custom 12%</span>
-        </div>
-      </div>
-      <div class="platform-split-legend">
-        <div class="psl-item"><span class="psl-dot" style="background:#818CF8"></span>WordPress 42%</div>
-        <div class="psl-item"><span class="psl-dot" style="background:#10B981"></span>Shopify 31%</div>
-        <div class="psl-item"><span class="psl-dot" style="background:#F59E0B"></span>Wix 15%</div>
-        <div class="psl-item"><span class="psl-dot" style="background:var(--accent)"></span>Custom 12%</div>
-      </div>
-      <p class="platform-split-caption">Platform mix across 247+ projects delivered by WebDone Co.</p>
-    </div>
-
-    <div class="platform-grid">
-
-      <div class="platform-card featured reveal rv1">
-        <div class="platform-featured-tag"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Most Popular</div>
-        <div class="platform-ico" style="background:rgba(99,102,241,.15)"><svg viewBox="0 0 24 24" style="stroke:#818CF8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <div class="platform-best"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Best for content &amp; blogs</div>
-        <h3>WordPress</h3>
-        <p>The world's most flexible CMS. Perfect for businesses that need blogs, custom functionality, and full ownership of their content with thousands of plugin options.</p>
-        <div class="platform-meta">
-          <div class="platform-meta-row"><span class="platform-meta-label">Build time</span><span class="platform-meta-val">2–4 weeks</span></div>
-          <div class="platform-meta-row"><span class="platform-meta-label">Starting from</span><span class="platform-meta-val">$399</span></div>
-        </div>
-        <a href="/wordpress-development.html" class="platform-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-
-      <div class="platform-card reveal rv2">
-        <div class="platform-ico" style="background:rgba(16,185,129,.15)"><svg viewBox="0 0 24 24" style="stroke:#10B981"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
-        <div class="platform-best"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Best for online stores</div>
-        <h3>Shopify</h3>
-        <p>The leading e-commerce platform. Ideal for product-based businesses that want secure payments, inventory management, and a checkout built to convert.</p>
-        <div class="platform-meta">
-          <div class="platform-meta-row"><span class="platform-meta-label">Build time</span><span class="platform-meta-val">3–5 weeks</span></div>
-          <div class="platform-meta-row"><span class="platform-meta-label">Starting from</span><span class="platform-meta-val">$799</span></div>
-        </div>
-        <a href="/shopify-development.html" class="platform-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-
-      <div class="platform-card reveal rv3">
-        <div class="platform-ico" style="background:rgba(245,158,11,.15)"><svg viewBox="0 0 24 24" style="stroke:#F59E0B"><polyline points="3 6 12 3 21 6"/><path d="M3 6v12l9 3 9-3V6"/><line x1="12" y1="3" x2="12" y2="21"/></svg></div>
-        <div class="platform-best"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Best for quick launches</div>
-        <h3>Wix</h3>
-        <p>Beautiful drag-and-drop sites that launch fast and look stunning. Great for small businesses, portfolios, and brands that need to get online quickly without compromise.</p>
-        <div class="platform-meta">
-          <div class="platform-meta-row"><span class="platform-meta-label">Build time</span><span class="platform-meta-val">1–3 weeks</span></div>
-          <div class="platform-meta-row"><span class="platform-meta-label">Starting from</span><span class="platform-meta-val">$349</span></div>
-        </div>
-        <a href="/wix-development.html" class="platform-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-
-      <div class="platform-card reveal rv4">
-        <div class="platform-ico" style="background:rgba(255,107,53,.15)"><svg viewBox="0 0 24 24" style="stroke:var(--accent)"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div class="platform-best"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Best for complex needs</div>
-        <h3>Custom Development</h3>
-        <p>When off-the-shelf won't cut it. Bespoke web applications, APIs, and platforms built with React, Node.js, Laravel, and Next.js — engineered to scale with your business.</p>
-        <div class="platform-meta">
-          <div class="platform-meta-row"><span class="platform-meta-label">Build time</span><span class="platform-meta-val">4–10 weeks</span></div>
-          <div class="platform-meta-row"><span class="platform-meta-label">Starting from</span><span class="platform-meta-val">$1,999</span></div>
-        </div>
-        <a href="/custom-development.html" class="platform-link">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ COMPARISON TABLE ═══════════════════ -->
-<section class="compare-sec section-pad" aria-labelledby="compareH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">Side by Side</span>
-      <h2 class="section-title" id="compareH">Platform <span>Comparison</span></h2>
-      <p class="section-sub">A closer look at how each platform stacks up across the factors that matter most.</p>
-    </div>
-    <div class="compare-table-wrap reveal rv1">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>Feature</th>
-            <th>WordPress</th>
-            <th>Shopify</th>
-            <th>Wix</th>
-            <th>Custom</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Best use case</td>
-            <td>Blogs &amp; content sites</td>
-            <td>E-commerce stores</td>
-            <td>Quick launches</td>
-            <td class="cmp-best">Complex apps</td>
-          </tr>
-          <tr>
-            <td>Typical build time</td>
-            <td>2–4 weeks</td>
-            <td>3–5 weeks</td>
-            <td class="cmp-best">1–3 weeks</td>
-            <td>4–10 weeks</td>
-          </tr>
-          <tr>
-            <td>Ongoing platform fees</td>
-            <td><span class="cmp-icon cmp-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>None (hosting only)</span></td>
-            <td>From $39/mo</td>
-            <td>From $17/mo</td>
-            <td><span class="cmp-icon cmp-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>None (hosting only)</span></td>
-          </tr>
-          <tr>
-            <td>Scalability</td>
-            <td>High</td>
-            <td>High</td>
-            <td>Moderate</td>
-            <td class="cmp-best">Unlimited</td>
-          </tr>
-          <tr>
-            <td>Content management</td>
-            <td class="cmp-best">Excellent</td>
-            <td>Good</td>
-            <td>Good</td>
-            <td>Custom-built</td>
-          </tr>
-          <tr>
-            <td>Built-in checkout</td>
-            <td><span class="cmp-icon cmp-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Via plugin</span></td>
-            <td><span class="cmp-icon cmp-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Native</span></td>
-            <td><span class="cmp-icon cmp-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Native</span></td>
-            <td><span class="cmp-icon cmp-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fully custom</span></td>
-          </tr>
-          <tr>
-            <td>SEO control</td>
-            <td class="cmp-best">Excellent</td>
-            <td>Good</td>
-            <td>Good</td>
-            <td class="cmp-best">Excellent</td>
-          </tr>
-          <tr>
-            <td>Code ownership</td>
-            <td><span class="cmp-icon cmp-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Full</span></td>
-            <td><span class="cmp-icon cmp-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Platform-locked</span></td>
-            <td><span class="cmp-icon cmp-no"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>Platform-locked</span></td>
-            <td><span class="cmp-icon cmp-yes"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Full</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ PORTFOLIO TEASER ═══════════════════ -->
-<section class="wd-port-sec section-pad" aria-labelledby="wdPortH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">Recent Work</span>
-      <h2 class="section-title" id="wdPortH">Built on Every <span>Platform</span></h2>
-      <p class="section-sub">A few real projects showing how each platform comes to life in production.</p>
-    </div>
-    <div class="wd-port-grid">
-
-      <article class="wd-port-card reveal rv1">
-        <div class="wd-port-thumb">
-          <img src="/assets/images/portfolio-geneva-taxi.jpg" alt="Geneva Airport Taxi booking website preview" loading="lazy"/>
-          <div class="wd-port-platform-tag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>WordPress</div>
-        </div>
-        <div class="wd-port-info">
-          <h3>Geneva Airport Taxi</h3>
-          <p>A multilingual WordPress booking platform for a Swiss airport taxi service, fully integrated with their dispatch system.</p>
-        </div>
-      </article>
-
-      <article class="wd-port-card reveal rv2">
-        <div class="wd-port-thumb">
-          <img src="/assets/images/portfolio-kbeautyshop.jpg" alt="KBeautyShop UAE e-commerce website preview" loading="lazy"/>
-          <div class="wd-port-platform-tag"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>Shopify</div>
-        </div>
-        <div class="wd-port-info">
-          <h3>KBeautyShop — UAE</h3>
-          <p>A high-converting Shopify store with Arabic RTL support and frictionless checkout for the UAE beauty market.</p>
-        </div>
-      </article>
-
-      <article class="wd-port-card reveal rv3">
-        <div class="wd-port-thumb">
-          <img src="/assets/images/portfolio-nixacom.jpg" alt="Nixacom enterprise technology website preview" loading="lazy"/>
-          <div class="wd-port-platform-tag"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Custom Build</div>
-        </div>
-        <div class="wd-port-info">
-          <h3>Nixacom — Enterprise Tech</h3>
-          <p>A fully custom B2B platform with enterprise-grade architecture and seamless lead generation flows.</p>
-        </div>
-      </article>
-
-    </div>
-    <div class="wd-port-cta reveal">
-      <a href="/portfolio.html" class="btn btn-outline">View Full Portfolio →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ WHAT'S INCLUDED ═══════════════════ -->
-<section class="svc-list-sec" style="border-top:1px solid var(--border)">
-  <div class="container">
-    <div class="t-center reveal" style="padding-top:clamp(3rem,6vw,5rem)">
-      <span class="label">Every Project Includes</span>
-      <h2 class="section-title">Built to the Same <span>High Standard</span></h2>
-      <p class="section-sub">No matter which platform you choose, every WebDone Co. website ships with these non-negotiables.</p>
-    </div>
-
-    <!-- Row 1: Performance & SEO -->
-    <div class="svc-row">
-      <div class="svc-content reveal">
-        <div class="svc-num">01 — PERFORMANCE</div>
-        <div class="svc-icon-badge"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <h2>Speed &amp; SEO, Built In</h2>
-        <p>We don't bolt on performance after launch — it's engineered from the first commit. Every site is optimised for Core Web Vitals, structured data, and clean semantic markup so search engines and visitors both have a great experience.</p>
-        <div class="svc-features">
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>90+ Google PageSpeed score, guaranteed</div>
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Schema markup &amp; XML sitemaps included</div>
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Image optimisation &amp; lazy loading by default</div>
-        </div>
-        <div class="svc-links">
-          <a href="/seo-services.html" class="btn btn-outline">Explore SEO Add-Ons →</a>
-        </div>
-      </div>
-      <div class="svc-visual reveal rv2">
-        <div class="svc-card">
-          <div class="svc-card-head">
-            <span class="svc-card-dot r"></span><span class="svc-card-dot y"></span><span class="svc-card-dot g"></span>
-            <div class="svc-card-url">pagespeed.web.dev</div>
-          </div>
-          <div class="svc-card-body">
-            <div class="svc-mini-grid" style="margin-bottom:0">
-              <div class="svc-mini-stat"><div class="svc-mini-val">98</div><div class="svc-mini-lbl">Performance</div></div>
-              <div class="svc-mini-stat"><div class="svc-mini-val">97</div><div class="svc-mini-lbl">SEO</div></div>
-              <div class="svc-mini-stat"><div class="svc-mini-val">100</div><div class="svc-mini-lbl">Best Practices</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Row 2: Mobile & Security -->
-    <div class="svc-row reverse">
-      <div class="svc-content reveal">
-        <div class="svc-num">02 — MOBILE &amp; SECURITY</div>
-        <div class="svc-icon-badge"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-        <h2>Mobile-First, Locked Down</h2>
-        <p>Over 70% of traffic is mobile, so every layout is designed for small screens first, then enhanced for desktop. Security isn't an afterthought either — SSL, hardened configs, and regular backups are standard on every build.</p>
-        <div class="svc-features">
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Tested across iOS, Android &amp; every major browser</div>
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Free SSL certificate &amp; HTTPS by default</div>
-          <div class="svc-feature"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Automated backups &amp; hardened configurations</div>
-        </div>
-        <div class="svc-links">
-          <a href="/contact.html" class="btn btn-outline">Ask About Security →</a>
-        </div>
-      </div>
-      <div class="svc-visual reveal rv2">
-        <div class="svc-card">
-          <div class="svc-card-head">
-            <span class="svc-card-dot r"></span><span class="svc-card-dot y"></span><span class="svc-card-dot g"></span>
-            <div class="svc-card-url">webdoneco.com/security</div>
-          </div>
-          <div class="svc-card-body">
-            <div class="svc-tile-grid">
-              <div class="svc-tile">
-                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <div class="svc-tile-lbl">SSL Encryption</div>
-              </div>
-              <div class="svc-tile">
-                <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
-                <div class="svc-tile-lbl">Auto Backups</div>
-              </div>
-              <div class="svc-tile">
-                <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <div class="svc-tile-lbl">Mobile Tested</div>
-              </div>
-              <div class="svc-tile">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <div class="svc-tile-lbl">Threat Monitoring</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ═══════════════════ WHY CHOOSE ═══════════════════ -->
-<section class="why-sec section-pad" aria-labelledby="whyH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">Why WebDone Co.</span>
-      <h2 class="section-title" id="whyH">Development Done <span>Right</span></h2>
-      <p class="section-sub">Anyone can build a website. We build websites that perform, rank, and convert — on whichever platform fits your business best.</p>
-    </div>
-    <div class="why-grid">
-      <div class="why-card reveal rv1">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <h3>Fast, Fixed-Price Delivery</h3>
-        <p>Most projects launch in 2–6 weeks with a fixed quote agreed upfront — no surprise invoices, ever.</p>
-      </div>
-      <div class="why-card reveal rv2">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-        <h3>Platform-Agnostic Advice</h3>
-        <p>We're not locked into selling one platform — we recommend whatever's genuinely best for your goals.</p>
-      </div>
-      <div class="why-card reveal rv3">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-        <h3>Mobile-First, Always</h3>
-        <p>Every layout is designed and tested mobile-first, then enhanced for tablet and desktop.</p>
-      </div>
-      <div class="why-card reveal rv1">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
-        <h3>One Point of Contact</h3>
-        <p>Need your site connected to a CRM or POS too? One team, one project manager, one conversation.</p>
-      </div>
-      <div class="why-card reveal rv2">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
-        <h3>Worldwide Delivery</h3>
-        <p>Clients across UAE, UK, USA, Switzerland and beyond — flexible time zones, English &amp; Urdu support.</p>
-      </div>
-      <div class="why-card reveal rv3">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-        <h3>Direct WhatsApp Support</h3>
-        <p>Skip the ticket queue. Message us directly and get real answers from real people, fast.</p>
-      </div>
-      <div class="why-card reveal rv1">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-        <h3>Transparent, Fixed Pricing</h3>
-        <p>Every quote is broken down by component — no vague "starting from" pricing or hidden line items.</p>
-      </div>
-      <div class="why-card reveal rv2">
-        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-        <h3>60 Days Free Support</h3>
-        <p>Every project ships with 60 days of post-launch support included — bug fixes, tweaks, and guidance.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ PROCESS ═══════════════════ -->
-<section class="process-sec section-pad" aria-labelledby="processH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">How It Works</span>
-      <h2 class="section-title" id="processH">From Idea to <span>Live Site</span></h2>
-      <p class="section-sub">A clear, collaborative process — you always know what's happening and when.</p>
-    </div>
-    <div class="process-row">
-      <div class="ps reveal rv1">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="ps-num">1</span></div>
-        <h3>Discovery</h3>
-        <p>Free consultation call to understand goals, audience &amp; scope.</p>
-      </div>
-      <div class="ps reveal rv2">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="ps-num">2</span></div>
-        <h3>Strategy</h3>
-        <p>Platform recommendation, wireframes &amp; fixed quote in 48 hours.</p>
-      </div>
-      <div class="ps reveal rv3">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg><span class="ps-num">3</span></div>
-        <h3>Design</h3>
-        <p>High-fidelity Figma designs. Your vision, refined.</p>
-      </div>
-      <div class="ps reveal rv4">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="ps-num">4</span></div>
-        <h3>Build</h3>
-        <p>Clean, fast, secure code with weekly demo updates.</p>
-      </div>
-      <div class="ps reveal rv1">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span class="ps-num">5</span></div>
-        <h3>QA</h3>
-        <p>Cross-browser, cross-device &amp; performance testing.</p>
-      </div>
-      <div class="ps reveal rv2">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="ps-num">6</span></div>
-        <h3>Launch</h3>
-        <p>Zero-downtime deployment. DNS, SSL, analytics ready.</p>
-      </div>
-      <div class="ps reveal rv3">
-        <div class="ps-bubble"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="ps-num">7</span></div>
-        <h3>Grow</h3>
-        <p>Ongoing SEO, updates &amp; optimisation over time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ ALREADY HAVE A WEBSITE? ═══════════════════ -->
-<section class="migrate-sec section-pad" aria-labelledby="migrateH">
-  <div class="container">
-    <div class="migrate-inner">
-      <div class="migrate-content reveal">
-        <span class="label">Redesigns &amp; Migrations</span>
-        <h2 id="migrateH">Already Have a Website? <span>We Can Take It Further.</span></h2>
-        <p>Outgrown your current site, or just not seeing results? We audit, redesign, or fully migrate existing websites — preserving your SEO rankings, content, and traffic while upgrading everything else.</p>
-        <div class="migrate-list">
-          <div class="migrate-item">
-            <div class="migrate-item-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <div class="migrate-item-text"><strong>Free Website Audit</strong><span>We review speed, SEO, and UX, then show you exactly what's holding your site back.</span></div>
-          </div>
-          <div class="migrate-item">
-            <div class="migrate-item-ico"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-            <div class="migrate-item-text"><strong>SEO-Safe Migration</strong><span>Rankings and traffic are preserved with proper redirects and structured migration planning.</span></div>
-          </div>
-          <div class="migrate-item">
-            <div class="migrate-item-ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-            <div class="migrate-item-text"><strong>Switch Platforms Freely</strong><span>Move from Wix to Shopify, WordPress to custom, or anywhere in between — no lock-in.</span></div>
-          </div>
-        </div>
-        <a href="/contact.html" class="btn btn-accent">Get a Free Website Audit →</a>
-      </div>
-      <div class="migrate-visual reveal rv2">
-        <div class="migrate-step">
-          <div class="migrate-step-num">1</div>
-          <div>
-            <div class="migrate-step-text">Free Audit Call</div>
-            <div class="migrate-step-sub">We review your current site together, live</div>
-          </div>
-        </div>
-        <div class="migrate-step">
-          <div class="migrate-step-num">2</div>
-          <div>
-            <div class="migrate-step-text">Migration Plan</div>
-            <div class="migrate-step-sub">Redirect map, content checklist, fixed quote</div>
-          </div>
-        </div>
-        <div class="migrate-step">
-          <div class="migrate-step-num">3</div>
-          <div>
-            <div class="migrate-step-text">Build in Parallel</div>
-            <div class="migrate-step-sub">New site built while your old one stays live</div>
-          </div>
-        </div>
-        <div class="migrate-step">
-          <div class="migrate-step-num">4</div>
-          <div>
-            <div class="migrate-step-text">Seamless Switch-Over</div>
-            <div class="migrate-step-sub">Zero downtime, rankings protected, done</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ FAQ ═══════════════════ -->
-<section class="faq-sec section-pad" aria-labelledby="faqH">
-  <div class="container">
-    <div class="t-center reveal">
-      <span class="label">FAQ</span>
-      <h2 class="section-title" id="faqH">Web Development <span>FAQ</span></h2>
-      <p class="section-sub">Quick answers to the most common platform and development questions.</p>
-    </div>
-    <div class="faq-grid">
-      <details class="faq-item reveal rv1">
-        <summary class="faq-q">I'm not sure which platform I need — can you help?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Yes — this is the most common starting point. During your free consultation, we'll ask about your goals, content needs, and budget, then recommend the platform that fits best. No pressure to choose the most expensive option.</p>
-      </details>
-      <details class="faq-item reveal rv2">
-        <summary class="faq-q">Can I switch platforms later if I outgrow one?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Yes. We regularly migrate clients from Wix or basic WordPress setups to Shopify or custom platforms as they scale. We'll preserve your SEO rankings and content during any migration.</p>
-      </details>
-      <details class="faq-item reveal rv1">
-        <summary class="faq-q">Do you build the website or just design it?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Both. Our team handles design, development, content integration, testing, and launch — you don't need to hire separate designers and developers.</p>
-      </details>
-      <details class="faq-item reveal rv2">
-        <summary class="faq-q">What happens after my website launches?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Every project includes 60 days of free post-launch support for bug fixes and minor tweaks. After that, we offer affordable monthly maintenance plans, or you can manage it yourself with full code ownership.</p>
-      </details>
-      <details class="faq-item reveal rv1">
-        <summary class="faq-q">Will my website be optimised for Google from day one?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Yes — technical SEO fundamentals like schema markup, fast load times, and clean site structure are included on every build regardless of platform. For ongoing SEO campaigns, see our dedicated SEO services.</p>
-      </details>
-      <details class="faq-item reveal rv2">
-        <summary class="faq-q">Do you offer payment plans for development projects?<span class="faq-plus">+</span></summary>
-        <p class="faq-a">Yes — most projects are split into milestone-based payments (e.g. deposit, midpoint, and final delivery) rather than one lump sum, so you only pay as work is completed.</p>
-      </details>
-    </div>
-    <div class="faq-cta reveal">
-      <p>Have more questions?</p>
-      <a href="/faq.html" class="btn btn-outline">View All FAQs →</a>
-      <a href="/contact.html" class="btn btn-accent">Ask Us Directly →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
-<section class="cta-sec" aria-labelledby="ctaH">
-  <div class="cta-bg"></div>
-  <div class="cta-glow"></div>
-  <div class="cta-grid-lines"></div>
-  <div class="cta-shape cs1"></div>
-  <div class="cta-shape cs2"></div>
-  <div class="cta-card container reveal">
-    <div class="cta-card-inner">
-    <div class="cta-inner">
-    <div class="cta-label">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      Ready to Start?
-    </div>
-    <h2 id="ctaH">Let's Find Your<br/><span>Perfect Platform</span></h2>
-    <p class="sub">Tell us about your business and goals — we'll recommend the right platform, with a free consultation, clear strategy, and a no-obligation quote within 24 hours.</p>
-    <div class="cta-btns">
-      <a href="/contact.html#quote" class="btn btn-accent btn-lg">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        Get Your Free Quote
-      </a>
-      <a href="https://wa.me/923114005856" class="btn-wa btn-lg" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM11.999 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.533 5.852L.044 23.944a.5.5 0 00.613.613l6.17-1.515A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 11.999 0zm0 21.818a9.812 9.812 0 01-5.016-1.373l-.36-.214-3.724.915.946-3.637-.235-.374A9.818 9.818 0 012.182 12c0-5.422 4.396-9.818 9.818-9.818 5.421 0 9.818 4.396 9.818 9.818 0 5.421-4.397 9.818-9.819 9.818z"/></svg>
-        WhatsApp Us Now
-      </a>
-    </div>
-    <div class="cta-trust-row">
-      <div class="ctr-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Free consultation</div>
-      <div class="ctr-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Fixed-price quotes</div>
-      <div class="ctr-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Response within 24 hours</div>
-      <div class="ctr-item"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>No obligation</div>
-    </div>
-    </div>
-    </div>
-  </div>
-</section>
-
 </main>
-<!--#include footer-->
-<script>
-// Footer year
-document.getElementById('footerYear').textContent = new Date().getFullYear();
-
-// Sticky nav
-const hdr = document.getElementById('siteHeader');
-window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20), {passive:true});
-
-// Hamburger
-const ham = document.getElementById('hamburger');
-const mob = document.getElementById('mobileMenu');
-ham.addEventListener('click', () => {
-  const o = ham.classList.toggle('open');
-  ham.setAttribute('aria-expanded', o);
-  mob.classList.toggle('open', o);
-  mob.setAttribute('aria-hidden', !o);
-  document.body.style.overflow = o ? 'hidden' : '';
-});
-
-// Reveal on scroll
-const ro = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); ro.unobserve(e.target); } });
-}, {threshold:0.08, rootMargin:'0px 0px -32px 0px'});
-document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-// Active nav highlight (Services is marked active server-side for this page)
-const pg = location.pathname.split('/').pop() || 'index.html';
-document.querySelectorAll('.nav-links a').forEach(a => {
-  const href = a.getAttribute('href') || '';
-  const hrefPage = href.startsWith('#') ? '' : (new URL(href, location.origin).pathname.split('/').pop() || 'index.html');
-  if(hrefPage === pg) a.closest('.nav-item')?.classList.add('active');
-});
-</script>
+<nav class="jump" hidden aria-label="Web development shortcuts">
+<button class="sections" type="button" aria-expanded="false" aria-controls="jumpList" aria-label="Jump to section"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1" stroke-width="2.35"/></svg><span>On this page</span></button>
+<a href="#main" aria-label="Return to top"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+<div id="jumpList" hidden>
+<a href="#studio">Design studio</a>
+<a href="#platforms">Platform comparison</a>
+<a href="#projects">Selected websites</a>
+<a href="#delivery">Our process</a>
+<a href="#quality">Launch checks</a>
+<a href="#migration">Redesign &amp; migration</a>
+<a href="#faq">FAQs</a>
+<a href="#planner">Website planner</a>
+<a href="#enquire">Get a quote ↗</a>
+</div></nav>
+<!--#include studio-footer-->
+<!--#include studio-viewer-->
 </body>
 </html>
