@@ -132,36 +132,166 @@ function press(options,active){
  options.forEach(el=>el.setAttribute('aria-pressed',String(el===active)));
 }
 
-// The editor illustrates changes locally. Preview text is never added to the enquiry.
-const edInput=$('#edText'), scene=$('.sceneFrame'), layouts=all('[data-lay]'), tints=all('[data-tint]');
-function drawHeadline(){
- $('#edHeadline').textContent=edInput.value.trim()||'Your heading';
- $('#edCount').textContent=edInput.value.length+' / 42';
- scene.classList.toggle('longTitle',edInput.value.length>23);
-}
-function setLayout(btn){
- press(layouts,btn);
- scene.dataset.laymode=btn.dataset.lay;
-}
-function setTint(btn){
- press(tints,btn);
- scene.style.setProperty('--button',btn.dataset.tint);
-}
-layouts.forEach(b=>b.onclick=()=>setLayout(b));
-tints.forEach(b=>b.onclick=()=>setTint(b));
-edInput.oninput=drawHeadline;
-const ctaSelect=$('#edButton');
-ctaSelect.onchange=()=>$('#edCta').textContent=ctaSelect.value;
-$('#edReset').onclick=()=>{
- edInput.value=edInput.defaultValue;
- drawHeadline();
- ctaSelect.selectedIndex=0;ctaSelect.onchange();
- setTint(tints[0]);setLayout(layouts[0]);
+// Service selector. The two optional illustrations only load on demand.
+const artDir='/assets/studio/wp-v1/';
+const hero=$('.devHero'), heroModes=all('[data-hero]'), figure=$('.sculpture'), hTry=$('#heroTry'), hPlan=$('#heroPlan');
+const heroData={
+ business:{headline:['A website','you can run','yourself.'],copy:$('#heroPitch').textContent,plan:'Plan my website',try:'Try the editor',href:'#editor',tier:'launch',status:'Easy editing',icon:'pen'},
+ shop:{headline:['Your store.','Your rules.','Your sales.'],copy:'Sell physical or digital products with WooCommerce. Your team can change prices, check stock and manage orders in one place.',plan:'Plan my store',try:'Try the store',href:'#woocommerce',tier:'growth',status:'Stock updated',icon:'bag'},
+ course:{headline:['Teach on','your own','platform.'],copy:'Sell courses and memberships from your WordPress site. Choose who can open each lesson and let learners follow their progress.',plan:'Plan my course',try:'Try a lesson',href:'#learning',tier:'scale',status:'Lesson unlocked',icon:'book'}
 };
-drawHeadline();
+function animateIn(element,distance=8){
+ if(!still&&element.animate)element.animate([{opacity:.2,transform:'translateY('+distance+'px)'},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.17,.67,.23,1)'});
+}
+heroModes.forEach(btn=>btn.onclick=()=>{
+ const kind=btn.dataset.hero,item=heroData[kind];
+ if(hero.dataset.show===kind)return;
+ const next=$('.heroAsset[data-kind="'+kind+'"]');
+ let img=next.querySelector('img');
+ if(!img){
+  img=new Image();img.alt='';img.width=1040;img.height=894;
+  img.src=artDir+kind+(matchMedia('(max-width:640px)').matches?'-sm':'')+'.webp';
+  next.append(img);
+ }
+ hero.dataset.show=kind;
+ press(heroModes,btn);
+ const show=()=>{
+  if(hero.dataset.show!==kind||!img.naturalWidth)return;
+  all('.heroAsset').forEach(a=>a.hidden=a!==next);
+  animateIn(next,19);
+ };
+ if(img.complete)show();else img.addEventListener('load',show,{once:true});
+ item.headline.forEach((word,i)=>$('#heroLine'+(i+1)).textContent=word);
+ $('#heroPitch').textContent=item.copy;
+ hTry.href=item.href;hTry.querySelector('span').textContent=item.try;
+ hPlan.dataset.build=kind;hPlan.querySelector('span').textContent=item.plan;
+ $('.basePrice b').textContent='From '+$('#wp-'+item.tier+' .dollars strong').textContent;
+ $('.benefits span b').textContent=(item.tier==='scale'?'90':'60')+' days of support';
+ $('.artStatus use').setAttribute('href','#wd5-'+item.icon);
+ $('.artStatus span').textContent=item.status;
+ animateIn($('.devCopy'));animateIn($('.artStatus'));
+});
+const artHover=matchMedia('(hover:hover) and (pointer:fine)');
+let frame=0;
+const resetPosition=()=>{cancelAnimationFrame(frame);figure.style.transform=''};
+hero.addEventListener('pointermove',e=>{
+ if(!artHover.matches||still||e.pointerType!=='mouse')return;
+ cancelAnimationFrame(frame);
+ frame=requestAnimationFrame(()=>{
+  const box=hero.getBoundingClientRect();
+  const x=(e.clientX-box.left)/box.width-.5,y=(e.clientY-box.top)/box.height-.5;
+  figure.style.transform='translate3d('+x*17+'px,'+y*15+'px,0) rotate('+(x*1.6)+'deg)';
+ });
+},{passive:true});
+hero.addEventListener('pointerleave',resetPosition);
+document.addEventListener('wd:motion',resetPosition);
+
+// Browser-only editor. Each template retains its own text and styles during this visit.
+const scene=$('.sceneFrame'), edInput=$('#edText'), ctaSelect=$('#edButton'), edCanvas=$('#edCanvas'), sample=$('#studioSample');
+const undo=$('#edUndo'),redo=$('#edRedo'),templates=all('[data-template]'),layouts=all('[data-lay]'),tints=all('[data-tint]'),faces=all('[data-typeface]'),devices=all('[data-screen]');
+const designs={
+ studio:{title:'Room to live.',label:'Architecture studio',src:'/assets/studio/v3/studio.webp',alt:'Modern courtyard home and pool at sunset',layout:'cover',tint:'#fff5de',face:'serif',buttons:['Explore homes','View the collection','Meet our team'],
+ pages:[['Courtyard House','Three bedrooms, a shaded terrace and a pool. A home designed for warm evenings outside.'],['The collection','Explore courtyard homes, compact city apartments and family retreats.'],['Our studio','Our designers plan each room around the way you live.']]},
+ shop:{title:'Light that feels like home.',label:'The lighting shop',src:artDir+'paprika.webp',alt:'An orange dome lamp',layout:'split',tint:'#ff9768',face:'sans',buttons:['Shop the lamp','View all colours','Delivery options'],
+ pages:[['Dome lamp · $120','A curved metal shade and a pull chain. Choose Paprika, Olive or Ink.'],['Three finishes','Warm Paprika, soft Olive and deep Ink. Try each colour in the store demo below.'],['Delivery options','Standard delivery is free. Choose express for $15 or collect in store.']]},
+ school:{title:'Design your first website.',label:'Web design course',src:artDir+'course-sm.webp',alt:'A graduation cap with books and a play button',layout:'cover',tint:'#a0d8fd',face:'sans',buttons:['Explore the course','See the lessons','Who is it for?'],
+ pages:[['Build your first page','Practise writing a headline, choosing a button and designing for mobile.'],['Three short lessons','Start with a headline. Add a clear action, then check your page on a phone.'],['First-time designers','For business owners and beginners who want to manage their own website.']]}
+};
+const cleanEditor=()=>({active:'studio',drafts:Object.fromEntries(Object.entries(designs).map(([key,d])=>[key,{title:d.title,layout:d.layout,face:d.face,tint:d.tint,cta:0}]))});
+let editor=cleanEditor(),past=[],future=[],lastType=0;
+function syncHistory(){undo.disabled=!past.length;redo.disabled=!future.length}
+function targetVisible(open){
+ $('#sceneDestination').hidden=!open;
+ $('.sceneCopy').hidden=open;
+ $('.sceneBrand').hidden=open;
+}
+function drawHeadline(){
+ const t=edInput.value;
+ $('#edHeadline').textContent=t.trim()||'Your heading';
+ $('#edCount').textContent=t.length+' / 42';
+ scene.classList.toggle('longTitle',t.length>23);
+ scene.classList.toggle('denseTitle',t.length>33);
+}
+function drawEditor(){
+ const key=editor.active,d=designs[key],state=editor.drafts[key],photo=scene.querySelector('img');
+ if(scene.dataset.design!==key||!ctaSelect.options.length){
+  photo.alt=d.alt;photo.src=d.src;
+  ctaSelect.replaceChildren(...d.buttons.map(s=>new Option(s,s)));
+ }
+ edInput.value=state.title;ctaSelect.selectedIndex=state.cta;
+ scene.dataset.design=key;scene.dataset.face=state.face;scene.dataset.laymode=state.layout;
+ scene.style.setProperty('--button',state.tint);
+ $('#sceneLabel').textContent=d.label;
+ $('#edCta').textContent=ctaSelect.value;
+ press(templates,templates.find(b=>b.dataset.template===key));
+ press(layouts,layouts.find(b=>b.dataset.lay===state.layout));
+ press(tints,tints.find(b=>b.dataset.tint===state.tint));
+ press(faces,faces.find(b=>b.dataset.typeface===state.face));
+ targetVisible(false);drawHeadline();syncHistory();
+}
+function stash(typing=false){
+ if(!typing||Date.now()-lastType>850){
+  past.push(JSON.stringify(editor));
+  if(past.length>40)past.shift();
+ }
+ lastType=typing?Date.now():0;
+ future=[];syncHistory();
+}
+function goHistory(from,to){
+ if(!from.length)return;
+ to.push(JSON.stringify(editor));
+ editor=JSON.parse(from.pop());lastType=0;drawEditor();
+}
+undo.onclick=()=>goHistory(past,future);redo.onclick=()=>goHistory(future,past);
+edInput.oninput=()=>{
+ stash(true);editor.drafts[editor.active].title=edInput.value;
+ targetVisible(false);drawHeadline();
+};
+ctaSelect.onchange=()=>{stash();editor.drafts[editor.active].cta=ctaSelect.selectedIndex;drawEditor()};
+for(const [list,key,prop] of [[templates,'template','active'],[layouts,'lay','layout'],[tints,'tint','tint'],[faces,'typeface','face']]){
+ list.forEach(b=>b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  stash();
+  if(key==='template')editor.active=b.dataset.template;
+  else editor.drafts[editor.active][prop]=b.dataset[key];
+  drawEditor();if(key==='template')animateIn(scene);
+ });
+}
+function setDevice(btn){
+ press(devices,btn);
+ sample.dataset.device=btn.dataset.screen;
+ $('#screenCaption').textContent=btn.textContent.trim()+' layout';
+ animateIn(edCanvas);
+}
+devices.forEach(b=>b.onclick=()=>setDevice(b));
+$('#edReset').onclick=()=>{stash();editor=cleanEditor();drawEditor();setDevice(devices[0])};
+$('#testCta').onclick=()=>{
+ const d=designs[editor.active], [title,caption]=d.pages[ctaSelect.selectedIndex];
+ $('#targetTitle').textContent=title;$('#targetCopy').textContent=caption;
+ $('#targetTag').textContent=d.label;
+ targetVisible(true);animateIn($('#sceneDestination'));$('#demoBack').focus({preventScroll:true});
+};
+$('#demoBack').onclick=()=>{targetVisible(false);$('#testCta').focus({preventScroll:true})};
+const bigView=$('#fullPreview'),expandBtn=$('#edFull'),dock=$('#previewDock');
+function setExpandLabel(open){
+ const msg=open?'Close preview':'Enlarge preview';
+ expandBtn.setAttribute('aria-label',msg);expandBtn.title=msg;
+}
+expandBtn.onclick=()=>{
+ if(bigView.open){bigView.close();return}
+ dock.style.minHeight=dock.offsetHeight+'px';
+ bigView.append(sample);bigView.showModal();setExpandLabel(true);expandBtn.focus();
+};
+bigView.addEventListener('click',e=>{if(e.target===bigView)bigView.close()});
+bigView.addEventListener('close',()=>{
+ dock.append(sample);dock.style.minHeight='';setExpandLabel(false);expandBtn.focus({preventScroll:true});
+});
+drawEditor();
+
 
 // Example WooCommerce order, using sample stock and local controls only.
 const finishes=all('[data-swatch]'), artwork=$('#lampImg'), carrier=$('#dispatch'), orderBtn=$('#orderBtn'), receipt=$('#receipt');
+const light=$('#lampSwitch');
 const stock={paprika:8,olive:6,ink:9};
 let units=1,finish=finishes[0];
 function showOrder(open){
@@ -192,12 +322,20 @@ finishes.forEach((btn,i)=>btn.onclick=()=>{
  press(finishes,btn);
  const key=btn.dataset.swatch;
  artwork.parentElement.dataset.finish=key;
- artwork.src='/assets/studio/wp-v1/'+key+'.webp';
+ artwork.src=lampPath();
  artwork.alt='Dome table lamp in '+btn.getAttribute('aria-label').toLowerCase();
  $('.stamp').textContent='0'+(i+1)+' / 03';
  if(!still&&artwork.animate)artwork.animate([{transform:'translateY(6px) rotate(-4deg)',opacity:.55},{transform:'none',opacity:1}],{duration:340,easing:'ease-out'});
  orderSummary();
 });
+function lampPath(){return '/assets/studio/wp-v1/'+finish.dataset.swatch+(light.getAttribute('aria-pressed')==='true'?'-lit':'')+'.webp'}
+light.onclick=()=>{
+ const on=light.getAttribute('aria-pressed')!=='true';
+ light.setAttribute('aria-pressed',String(on));
+ light.querySelector('span').textContent=on?'Light off':'Light on';
+ artwork.parentElement.dataset.night=String(on);
+ artwork.src=lampPath();
+};
 $('#less').onclick=()=>{units--;orderSummary()};
 $('#more').onclick=()=>{units++;orderSummary()};
 carrier.onchange=orderSummary;
@@ -253,7 +391,7 @@ steps.forEach((b,i)=>b.onclick=()=>stepTo(i));
 control.onclick=()=>{userPaused=!userPaused;syncRoad()};
 document.addEventListener('wd:motion',syncRoad);
 document.addEventListener('visibilitychange',syncRoad);
-const motionAreas=all('.devHero,.tech,#builds,#delivery,.partnerLine');
+const motionAreas=all('.devHero,.tech,#builds,#delivery,.partnerLine,#editor,#learning,#customiser');
 if('IntersectionObserver' in window){
  const monitor=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   target.classList.toggle('running',isIntersecting);
@@ -368,17 +506,132 @@ $('#copyPlan').onclick=async()=>{
 recalc();
 
 
-// Native FAQ disclosures remain available with or without this filter.
-const topics=all('.faqTopics button');
-topics.forEach(button=>button.onclick=()=>{
- press(topics,button);
- let first=true;
- all('.questionsList details').forEach(answer=>{
-   answer.hidden=button.dataset.topic!=='all'&&button.dataset.topic!==answer.dataset.category;
-   answer.open=!answer.hidden&&first;
-   if(!answer.hidden)first=false;
+// Sample LMS. Guests can try lesson one. Only the current page holds progress.
+const unitsData=[
+ {label:'A clear headline',text:'Tell visitors what you offer and who it helps. Which headline would work better for an architect?',options:['Welcome to our world','Modern homes for growing families'],right:1,tip:'“Modern homes” describes the service. “Growing families” identifies the reader.',hint:'A welcome tells visitors very little. Try a headline that names the audience.'},
+ {label:'A useful button',text:'A visitor wants to see the price of a service. Which button makes the next step clear?',options:['Compare packages','Learn more'],right:0,tip:'“Compare packages” tells the visitor what they’ll find on the next screen.',hint:'Can the visitor tell where “Learn more” will take them? Try the more specific action.'},
+ {label:'A mobile layout',text:'Two columns fit comfortably on a laptop. What should happen on a narrow phone screen?',options:['Make the text smaller to fit','Stack the content in reading order'],right:1,tip:'Stacking keeps the type readable and leaves room for buttons people can tap.',hint:'Small text can be hard to read. Try changing the layout instead.'}
+];
+const members=all('[data-roleview]'),lessonTabs=all('[data-lesson]'),answers=all('[data-answer]');
+const lessonPanel=$('.lessonStage'),advance=$('#lessonNext'),completed=new Set(),lock=$('#studyLock'),done=$('#studyDone'),question=$('.lessonTask');
+const lessonIcons=['pen','wire','mobile'];
+let role='member',current=0;
+function updateProgress(){
+ const size=completed.size;
+ const percent=Math.round(size/unitsData.length*100);
+ $('.progressDial').style.setProperty('--progress',percent+'%');
+ $('.progressDial b').textContent=percent+'%';
+ $('#courseCount').textContent=size+' of '+unitsData.length+' complete';
+ lessonTabs.forEach((tab,i)=>{
+  const locked=role==='guest'&&i>0;
+  tab.classList.toggle('lessonPassed',completed.has(i)&&!locked);
+  tab.querySelector('use').setAttribute('href','#wd5-'+(locked?'lock':completed.has(i)?'ok':lessonIcons[i]));
+  tab.setAttribute('aria-label',unitsData[i].label+(locked?' (members only)':completed.has(i)?' (complete)':''));
  });
+}
+function nextText(){
+ advance.hidden=false;
+ advance.querySelector('span').textContent=completed.size===unitsData.length?'See results':role==='guest'?'Try member view':'Next lesson';
+}
+function lesson(n,focus=false){
+ current=n;const data=unitsData[n],locked=role==='guest'&&n>0,passed=completed.has(n);
+ press(lessonTabs,lessonTabs[n]);press(members,members.find(m=>m.dataset.roleview===role));
+ lessonPanel.dataset.unit=String(n);
+ lock.hidden=!locked;done.hidden=true;question.hidden=locked;
+ $('#lessonTag').textContent='Lesson 0'+(n+1)+' / 03';
+ $('#lessonTitle').textContent=data.label;$('#lessonContent').textContent=data.text;
+ answers.forEach((b,i)=>{
+  b.querySelector('span').textContent=data.options[i];
+  b.classList.remove('retry');b.classList.toggle('correct',passed&&data.right===i);
+  b.disabled=passed;
+ });
+ $('#feedback').textContent=passed?data.tip:'Choose an answer.';
+ advance.hidden=true;if(passed)nextText();updateProgress();
+ if(focus)$('#lessonTitle').focus({preventScroll:true});
+}
+lessonTabs.forEach((b,n)=>b.onclick=()=>lesson(n));
+members.forEach(b=>b.onclick=()=>{role=b.dataset.roleview;lesson(current)});
+$('#unlockLesson').onclick=()=>{role='member';lesson(current,true)};
+answers.forEach((b,i)=>b.onclick=()=>{
+ const data=unitsData[current];
+ if(!lock.hidden||completed.has(current))return;
+ if(i!==data.right){b.classList.add('retry');$('#feedback').textContent=data.hint;return}
+ completed.add(current);lesson(current);
+ advance.focus({preventScroll:true});
 });
+advance.onclick=()=>{
+ role='member';
+ if(completed.size===unitsData.length){
+  question.hidden=true;done.hidden=false;animateIn(done);
+  press(members,members[1]);updateProgress();
+  $('#studyAgain').focus({preventScroll:true});
+  return;
+ }
+ let n=(current+1)%unitsData.length;
+ while(completed.has(n))n=(n+1)%unitsData.length;
+ lesson(n,true);
+};
+$('#courseReset').onclick=$('#studyAgain').onclick=()=>{completed.clear();lesson(0,true)};
+lesson(0);
+
+// No text from this product builder is submitted, saved or added to a project.
+const sign=$('#signText'),pane=$('.signCanvas'),letters=$('#lightText'),power=$('#powerSwitch');
+const shades=all('[data-glow]'),styles=all('[data-fontsign]'),widths=all('[data-size]');
+let shade=shades[0],type=styles[0],span=widths[1],lit=true;
+function fitSign(){
+ const available=letters.parentElement.clientWidth;
+ if(!available||!letters.offsetWidth)return;
+ letters.style.transform='scale('+Math.min(1,available/letters.offsetWidth)+')';
+}
+function renderSign(){
+ const cm=Number(span.dataset.size);
+ const value=sign.value.trim();
+ const chars=Array.from(value.replace(/\s/g,'')).length;
+ const base=cm*1.5;
+ letters.textContent=value||'Your text';
+ pane.dataset.face=type.dataset.fontsign;
+ pane.dataset.power=lit?'on':'off';
+ pane.style.setProperty('--glow',shade.dataset.glow);
+ pane.style.setProperty('--neonSpan',cm*.69+'%');
+ pane.style.setProperty('--neonSize',cm*.098+'cqw');
+ $('#signCount').textContent=sign.value.length+' / 16';
+ $('#signPrice').textContent=chars?'$'+(base+chars*4):'—';
+ $('#equation').textContent=chars?'$'+base+' base + '+chars+' × $4 per character':'Type a name to see a sample price.';
+ $('.signRuler span').textContent=cm+' cm';
+ $('#glowName').textContent=shade.getAttribute('aria-label');
+ power.setAttribute('aria-pressed',String(lit));
+ power.querySelector('span').textContent=lit?'On':'Off';
+ press(shades,shade);press(styles,type);press(widths,span);fitSign();
+}
+shades.forEach(b=>b.onclick=()=>{shade=b;renderSign()});
+styles.forEach(b=>b.onclick=()=>{type=b;renderSign()});
+widths.forEach(b=>b.onclick=()=>{span=b;renderSign()});
+sign.oninput=renderSign;power.onclick=()=>{lit=!lit;renderSign()};
+$('#signReset').onclick=()=>{lit=true;shade=shades[0];type=styles[0];span=widths[1];sign.value=sign.defaultValue;renderSign()};
+renderSign();
+if('ResizeObserver' in window)new ResizeObserver(fitSign).observe(letters.parentElement);
+else window.addEventListener('resize',fitSign);
+document.fonts?.ready.then(fitSign);
+
+// FAQs remain native disclosure elements without scripts.
+const topics=all('.faqTopics button'),lookup=$('#faqSearch'),clearLookup=$('#clearSearch'),results=$('#searchStatus');
+const qs=all('.questionsList details');
+function filterQuestions(topic){
+ const term=lookup.value.trim().toLowerCase();
+ press(topics,topic);
+ let count=0;
+ qs.forEach(answer=>{
+   answer.hidden=(topic.dataset.topic!=='all'&&topic.dataset.topic!==answer.dataset.category)||!answer.textContent.toLowerCase().includes(term);
+   if(!answer.hidden)count++;
+   answer.open=!answer.hidden&&count===1;
+ });
+ clearLookup.hidden=!term;
+ results.textContent=!term?'':!count?'No matching questions. Try “cost”, “hosting” or “CRM”.':count+(count===1?' answer':' answers')+' found';
+}
+lookup.oninput=()=>filterQuestions(topics[0]);
+clearLookup.onclick=()=>{lookup.value='';filterQuestions(topics[0]);lookup.focus()};
+topics.forEach(button=>button.onclick=()=>{lookup.value='';filterQuestions(button)});
+
 
 // Either contact works on its own. When both are supplied, keep both in the same enquiry.
 const form=$('#partnerForm'),send=form.querySelector('[type="submit"]'),response=$('#formStatus');
