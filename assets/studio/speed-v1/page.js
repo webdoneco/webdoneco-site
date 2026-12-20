@@ -250,7 +250,7 @@ connect('platform',slug=>{
 // Core Web Vitals are separate from the lab test. Only read numeric metrics, never render report HTML.
 const fields=all('.scoreFields input'),file=$('#lFile'),readTitle=$('#readTitle'), readAction=$('#readAction'),addData=$('#useData');
 const definitions=[
- {name:'LCP',unit:' s',target:2.5,limit:4,issue:'images',fix:'Check which image or text appears last in the main view. Look at the server wait and when the browser starts downloading it.'},
+ {name:'LCP',unit:' s',target:2.5,limit:4,issue:'images',fix:'Find the largest image or block of text in the initial view. Check the server wait and how soon the browser starts loading that content.'},
  {name:'INP',unit:' ms',target:200,limit:500,issue:'taps',fix:'Try the slow menu or cart action on a phone. Look for long scripts and expensive work before the screen can update.'},
  {name:'CLS',unit:'',target:.1,limit:.25,issue:'shift',fix:'Watch for moving buttons. Check image dimensions, font changes and late banners, especially above the first action.'}
 ];
@@ -270,6 +270,7 @@ function markFields(){
  fields.forEach(x=>x.setAttribute('aria-invalid',String(!x.validity.valid||x.valueAsNumber>1000000)));
 }
 function describe(raw,kind){
+ if(attached){detachResults();updatePlan()}
  reading=null;
  const flags=$('#metricFlags');flags.replaceChildren();
  if(kind==='field'&&fields.some(f=>f.getAttribute('aria-invalid')==='true')){
@@ -310,7 +311,7 @@ function clearReading(){
 function switchTo(mode){
  device=mode;setPressed('device',mode);clearReading()
 }
-connect('device',switchTo);
+connect('device',mode=>{if(device!==mode||readingMode!=='field')switchTo(mode)});
 $('#clearData').onclick=()=>switchTo(device||'mobile');
 $('#exampleData').onclick=()=>{
  switchTo('mobile');readingMode='sample';$('#kindLabel').textContent='Sample figures';
@@ -352,7 +353,7 @@ file.onchange=async()=>{
 // Build a local plan. The public URL and selected figures go into a draft only after an explicit click.
 const brief=$('.includeBrief'),note=$('#agencyMessage'),chat=$('#openWhatsApp'),baseChat=chat.href,attach=$('#applyBrief');
 const pageUrl=$('#pageUrl'),siteType=$('#siteType'),deviceType=$('#deviceType'),jobs=$('#jobType'),symptoms=all('[name=symptom]');
-let draft='',target='',tasks=[];
+let draft='',tasks=[];
 const checks={
  images:'Check the size and priority of the first screen’s main image and fonts.',
  taps:'Trace the slow tap and the scripts that delay the next screen update.',

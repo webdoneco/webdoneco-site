@@ -404,10 +404,8 @@ button:disabled{cursor:default}
 .shopInfo{background:#fffdf8;font-size:clamp(17px,1.65vw,25px);padding-block:3.2%;gap:3%}
 .shopInfo span{font-size:.64em}
 .shopInfo i{margin-left:auto;width:.8em;height:.8em;background:#ff610f;box-shadow:0 0 0 2px white,0 0 0 3px #2c1b15;border-radius:100%}
-.paper{aspect-ratio:2.03;position:relative;isolation:isolate;background:#e7dbc8}
-.paper img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#dbb783}
-.paper{aspect-ratio:1.655}
-.paper img{object-fit:cover;object-position:50% 46%}
+.paper{aspect-ratio:1.5;position:relative;isolation:isolate;background:#e7dbc8}
+.paper img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0;background:#dbb783}
 .skeleton{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:13px;color:#6d5745;font:700 14px var(--heading)}
 .skeleton i{height:32px;width:32px;border:3px solid #6e534b46;border-top-color:#6d4734;border-radius:50%}
 .laneBar{background:#2a354c;position:relative;height:5px;margin:20px 0 9px;border-radius:6px}
@@ -653,7 +651,7 @@ main>section:not(.running) :is(.lightArc b,.dialNote,.vitalViz *,.slab,.slab>div
  #appHero .appClaim{margin-top:14px}
  .devCopy p{font-size:15px;line-height:1.55}
  .velocity{width:min(91%,400px);margin-top:21px}
- .dialNote{font-size:clamp(8px,2.15vw,11px);gap:7px;line-height:1.25}
+ .dialNote{font-size:clamp(9px,2.48vw,11px);gap:7px;line-height:1.25}
  .devCopy .actions{gap:9px}
  .devCopy .actions .btn{font-size:13px;padding:0 13px;gap:8px}
  .benefits,.benefits .basePrice{font-size:12px}
@@ -752,3 +750,23 @@ main>section:not(.running) :is(.lightArc b,.dialNote,.vitalViz *,.slab,.slab>div
 }
 @media(forced-colors:active){.symptoms input:checked+span{outline:2px solid Highlight}}
 
+
+.questionsList summary{display:flex;align-items:center;padding-inline-end:7px}
+#faqSearch::placeholder{color:#aab6cc}
+.btn.primary{color:#fff}
+.scoreFields label span{font-size:13px}
+.skeleton,.loadingFile .paper{color:#5d4733}
+#raceSummary{min-height:1.55em}
+#readState{letter-spacing:.1em}
+#report a[hidden]{display:none!important}
+#planSummary:empty{display:none}
+#planner .planHead .icon{flex:none}
+#partnerForm .includeBrief>div{flex-wrap:wrap;gap:7px 15px}
+#partnerForm .includeBrief a{min-height:36px}
+#jumpList a{min-height:40px}
+@media(max-width:680px){
+ .scoreFields input{font-size:17px}
+ .fileWrap label{min-height:39px}
+ .readResult a,.exampleActions button,.fileActions button{min-height:43px}
+ .roadSteps button:not(:first-child):before{right:calc(50% + 20px)}
+}
