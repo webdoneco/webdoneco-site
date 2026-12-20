@@ -160,7 +160,7 @@ steps.forEach((b,i)=>b.onclick=()=>stepTo(i));
 control.onclick=()=>{userPaused=!userPaused;syncRoad()};
 document.addEventListener('wd:motion',syncRoad);
 document.addEventListener('visibilitychange',syncRoad);
-const motionAreas=all('.devHero,.tech,#builds,#delivery,.partnerLine,#storefront,#bundles,#orders');
+const motionAreas=all('.devHero,.tech,#builds,#delivery,.partnerLine,#storefront,#bundles,#orders,#migrate');
 if('IntersectionObserver' in window){
  const monitor=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   target.classList.toggle('running',isIntersecting);
@@ -179,6 +179,7 @@ setInterval(()=>{
  badge=(badge+1)%3;
  tag.dataset.step=badge;
  tag.querySelector('strong').textContent=['In the bag','Order packed','On its way'][badge];
+ hero.dataset.order=badge;
  tag.querySelector('use').setAttribute('href','#wd5-'+['bag','cube','truck'][badge]);
 },3200);
 hero.addEventListener('pointermove',e=>{
@@ -209,7 +210,31 @@ const imageFor=(product,finish)=>'/assets/studio/shopify-v1/'+product+'-'+finish
 const money=n=>'$'+n;
 const shopWin=$('#shopWindow'),pen=$('#engraving'),engrave=$('#personalise'),lens=$('#closer');
 const pic=$('#flaskPic'),art=$('#merch'),shopDialog=$('#sampleBag');
-let tint='tide',size='500',first='ember',second='sand',bag=[],delivery='standard';
+let tint='tide',size='500',first='tide',second='ember',bag=[],delivery='standard',sku='bottle';
+const supply={
+ bottle:{title:'Field Bottle',volume:['500','750'],amount:[38,46],tone:'tide',copy:'Double-wall steel, a twist cap and a loop for the walk home.'},
+ cup:{title:'Trail Cup',volume:['320','450'],amount:[26,32],tone:'ember',copy:'A low profile, a sliding lid and a steel rim for coffee on the go.'}
+};
+const custom={};
+function switchProduct(choice,preset=false){
+ if(choice===sku&&!preset)return;
+ custom[sku]={tint,size,enabled:engrave.checked,word:pen.value};
+ const saved=preset?null:custom[choice],item=supply[choice];
+ sku=choice;
+ tint=saved?.tint||item.tone;size=saved?.size||item.volume[0];
+ engrave.checked=!!saved?.enabled;pen.value=saved?.word||'';
+ $('.skuTop h3').textContent=item.title;
+ $('.buyPanel>p').textContent=item.copy;
+ $('.productWatermark').textContent=choice==='cup'?'TRAIL':'FIELD';
+ $('.productMeta').textContent=choice==='cup'?'TRAIL SERIES  /  02':'FIELD SERIES  /  01';
+ $('.finishRow .tones').setAttribute('aria-label',choice==='cup'?'Cup colour':'Bottle colour');
+ all('[data-volume]').forEach((button,i)=>{
+  button.dataset.volume=item.volume[i];button.textContent=item.volume[i]+' ml';
+ });
+ setPressed('sku',sku);setPressed('volume',size);setPressed('finish',tint);
+ product();animateItem(pic);
+}
+connect('sku',choice=>switchProduct(choice));
 const narrow=matchMedia('(max-width:700px)');
 function device(mode){
  shopWin.dataset.screen=mode;
@@ -230,18 +255,20 @@ if('ResizeObserver' in window){
  const fitObserver=new ResizeObserver(fitMark);
  fitObserver.observe(bottle);fitObserver.observe(mark);
 }else window.addEventListener('resize',fitMark);
-function price(){return (size==='500'?38:46)+(engrave.checked?5:0)}
+function price(){return supply[sku].amount[supply[sku].volume.indexOf(size)]+(engrave.checked?5:0)}
 function zoom(on){
  lens.setAttribute('aria-pressed',String(on));art.classList.toggle('closeUp',on);
- lens.title=on?'Show full bottle':'Zoom product';
+ lens.title=on?'Show full product':'Zoom product';
  lens.setAttribute('aria-label',lens.title);
 }
 function product(){
- pic.src=imageFor('bottle',tint);pic.alt=colours[tint]+' bottle with a loop cap';
+ if(pic.getAttribute('src')!==imageFor(sku,tint))pic.src=imageFor(sku,tint);
+ pic.alt=colours[tint]+' '+(sku==='cup'?'cup with a sliding lid':'bottle with a loop cap');
+ art.dataset.sku=sku;
  art.className='merch '+tint;
  zoom(false);
  $('#finishLabel').textContent=colours[tint];$('#volMark').textContent=size+' ml';
- $('#bottle').classList.toggle('large',size==='750');
+ $('#bottle').classList.toggle('large',size===supply[sku].volume[1]);
  $('#retailPrice').textContent=$('#retailTotal').textContent=money(price());
  $('.inscription').hidden=!engrave.checked;
  $('#etchCount').textContent=pen.value.length+' / 8';
@@ -262,6 +289,54 @@ function matchPair(){
 }
 connect('flask',value=>{first=value;matchPair();animateItem($('#pairA'))});
 connect('mug',value=>{second=value;matchPair();animateItem($('#pairB'))});
+// The photograph always offers the two items exactly as shown. The colour picker is independent.
+let activePin='';
+function showShot(kind){
+ activePin=kind;
+ all('[data-pin]').forEach(pin=>pin.setAttribute('aria-pressed',String(pin.dataset.pin===kind)));
+ $('#lookStart').hidden=!!kind;
+ $('#lookBuy').hidden=!kind;
+ if(!kind)return;
+ const item=supply[kind];
+ $('#quickTitle').textContent=item.title;
+ $('#quickSpec').textContent=colours[item.tone]+' · '+item.volume[0]+' ml';
+ $('#quickAdd span').textContent='Add to bag · '+money(item.amount[0]);
+ animateItem($('#lookBuy'));
+}
+connect('pin',kind=>showShot(kind===activePin?'':kind));
+function closeShot(){
+ const last=activePin;
+ showShot('');
+ if(last)$('[data-pin="'+last+'"]').focus({preventScroll:true});
+}
+$('#closeLook').onclick=closeShot;
+$('.lookBook').addEventListener('keydown',e=>{if(e.key==='Escape')closeShot()});
+$('#quickAdd').onclick=()=>{
+ const item=supply[activePin];
+ if(item)addItem(singleItem(activePin,item.tone,item.volume[0],''));
+};
+$('#toCustom').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!activePin)return;
+ switchProduct(activePin);
+};
+function singleItem(kind,finish,ml,word){
+ const item=supply[kind];
+ return {kind,finish,plain:!word&&ml===item.volume[0],label:item.title,
+  detail:colours[finish]+' · '+ml+' ml'+(word?' · “'+word+'”':''),
+  base:item.amount[item.volume.indexOf(ml)]+(word?5:0),saving:0,pics:[imageFor(kind,finish)]};
+}
+function pairItem(a,b){
+ return {label:'Field Duo',detail:colours[a]+' bottle · '+colours[b]+' cup',base:64,saving:8,pics:[imageFor('bottle',a),imageFor('cup',b)]};
+}
+function singles(){return ['bottle','cup'].map(kind=>bag.find(line=>line.kind===kind&&line.plain))}
+$('#makePair').onclick=()=>{
+ const [a,b]=singles();
+ if(!a||!b)return;
+ a.qty--;b.qty--;bag=bag.filter(item=>item.qty>0);
+ putItem(pairItem(a.finish,b.finish));drawBag();
+ $('#bagLines').scrollTop=$('#bagLines').scrollHeight;
+ if($('#pairOffer').hidden)$('#checkout').focus({preventScroll:true});
+};
 function totals(){
  const sub=bag.reduce((n,x)=>n+x.qty*x.base,0);
  const off=bag.reduce((n,x)=>n+x.qty*x.saving,0),net=sub-off;
@@ -288,15 +363,18 @@ function drawBag(){
  const count=bag.reduce((s,x)=>s+x.qty,0);
  all('.itemCount').forEach(q=>{q.textContent=count;q.parentElement.setAttribute('aria-label','Open sample bag, '+count+' items')});
  const lines=$('#bagLines');lines.replaceChildren();
+ $('#pairOffer').hidden=!singles().every(Boolean);
  $('#shipGoal').hidden=$('#moneyBox').hidden=!count;
  if(!count){lines.append(node('p','Your bag is empty. Pick a bottle or build a gift set to get started.'));return}
  bag.forEach((item,index)=>{
   const line=node('div','','bagRow'),info=node('div',''),image=node('div','','bagThumb'),counter=node('div','','qty');
   item.pics.forEach(src=>{const img=new Image();img.src=src;img.alt='';image.append(img)});
   function change(delta,id){
+   const savedTop=lines.scrollTop;
    item.qty+=delta;
    if(!item.qty)bag.splice(index,1);
    drawBag();
+   lines.scrollTop=savedTop;
    const next=all('.qty')[Math.min(index,bag.length-1)]?.querySelectorAll('button');
    const focus=next?.[id]&&!next[id].disabled?next[id]:next?.[0]||$('#keep');
    focus.focus({preventScroll:true});
@@ -314,20 +392,20 @@ function openCart(){
  $('#bagTitle').textContent='Your sample bag';drawBag();
  shopDialog.showModal();shopDialog.scrollTop=0;
 }
-function addItem(item){
+function putItem(item){
  const same=bag.find(v=>v.label===item.label&&v.detail===item.detail);
  if(same)same.qty+=1;
  else bag.push({...item,qty:1});
- openCart();
 }
+function addItem(item){putItem(item);openCart()}
 $('#addBottle').onclick=()=>{
  const word=etching();
  if(engrave.checked&&!word){
   $('#engraveError').textContent='Enter a name or turn off engraving.';pen.focus();return;
  }
- addItem({label:'Field Bottle',detail:colours[tint]+' · '+size+' ml'+(word?' · “'+word+'”':''),base:price(),saving:0,pics:[pic.src]});
+ addItem(singleItem(sku,tint,size,word));
 };
-$('#addSet').onclick=()=>addItem({label:'Field Duo',detail:colours[first]+' bottle · '+colours[second]+' cup',base:64,saving:8,pics:[$('#pairA').src,$('#pairB').src]});
+$('#addSet').onclick=()=>addItem(pairItem(first,second));
 all('[data-bag]').forEach(b=>b.onclick=openCart);
 ['#keep','#again','#closeBag','#toBundle','#toDispatch'].forEach(sel=>$(sel).onclick=()=>shopDialog.close());
 shopDialog.addEventListener('click',event=>{
@@ -370,7 +448,8 @@ $('#checkout').onclick=()=>{
  shopDialog.scrollTop=0;$('#toDispatch').focus({preventScroll:true});
 };
 $('#storeReset').onclick=()=>{
- tint='tide';size='500';first='ember';second='sand';bag=[];delivery='standard';
+ switchProduct('bottle',true);delete custom.bottle;delete custom.cup;showShot('');
+ tint='tide';size='500';first='tide';second='ember';bag=[];delivery='standard';
  audience='team';orderStep=0;snapshot=null;engrave.checked=false;pen.value='';
  for(const [k,v] of Object.entries({finish:tint,volume:size,flask:first,mug:second,ship:delivery,audience}))setPressed(k,v);
  product();matchPair();drawBag();fulfil();zoom(false);
@@ -392,11 +471,29 @@ function include(on){
 const wizard=$('#wizard'),products=$('#stockPick'),deadline=$('#deadline'),fromStore=$('#fromStore');
 const extras=all('[name="features"]'),brief=$('.includeBrief'),note=$('#agencyMessage');
 const chat=$('#openWhatsApp'),baseChat=chat.href,attach=$('#applyBrief');
-let draft='',preferred='',previousPlatform='';
+let draft='',preferred='',previousPlatform='',linkType='item';
 const packages=['launch','growth','scale'];
+const groups={WooCommerce:'/product-category/drinkware/',Wix:'/category/drinkware',Other:'/shop/categories/drinkware'};
+let prep=[];
+$('#savePlan').onclick=()=>{
+ const content=['WebDone Co.  /  Shopify store brief',draft,'What to prepare',prep.map(t=>'[ ] '+t).join('\n'),'One-time project fees in USD. Shopify plans, paid apps, domains, licences and payment fees are separate.','https://webdoneco.com/shopify-development\nhello@webdoneco.com'].join('\n\n');
+ const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+ const el=document.createElement('a');
+ el.href=url;el.download='WebDone-Co-Shopify-brief.txt';
+ document.body.append(el);el.click();el.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),15000);
+};
+function sampleLink(){
+ const panel=$('[data-route]:not([hidden])'),item=linkType==='item';
+ $('#beforeLink').textContent=item?panel.dataset.old:groups[panel.dataset.route];
+ $('#afterLink').textContent=item?'/products/field-bottle':'/collections/drinkware';
+ animateItem($('#afterLink'));
+}
+connect('linktype',key=>{linkType=key;sampleLink()});
 function route(name){
  setPressed('source',name);
  all('[data-route]').forEach(panel=>panel.hidden=panel.dataset.route!==name);
+ sampleLink();
 }
 connect('source',platform=>{
  previousPlatform=platform;route(platform);
@@ -429,6 +526,16 @@ function recalc(){
  const type=start.nextElementSibling.textContent+(isMove&&fromStore.selectedIndex?' from '+fromStore.value:'');
  const scope=products.selectedIndex===3?'Product count to confirm':products.value+' products';
  const list=features.map(el=>el.nextElementSibling.textContent.trim()).join(', ');
+ const baseTask=isMove?'A product export without customer data and a list of URLs to keep.':
+  start.value==='redesign'?'Your store URL and two parts of the shopping experience you want to change.':
+  'Your logo, brand colours and a few product photos.';
+ prep=[baseTask, 'Your target countries, delivery rules and payment preferences.'];
+ if(!isMove)prep.push('A sample product with a price, SKU and available variants.');
+ if(has('bundle')||has('filters'))prep.push('One example of the product combinations or filters customers need.');
+ if(has('theme'))prep.push('A sketch or example of a section you want to edit yourself.');
+ if(has('emails')||has('measure'))prep.push('The marketing tools you use and the actions you want to measure.');
+ if(has('sync'))prep.push('Your stock system and an example of when quantities should update.');
+ $('#prepItems').replaceChildren(...prep.map(t=>node('li',t)));
  $('#summaryType').textContent=type;$('#summarySize').textContent=scope;$('#summaryDate').textContent=deadline.value;
  $('#summaryExtras').hidden=!list;$('#summaryExtras').textContent=list;
  draft=['Shopify project — '+type,preferred&&preferred!==tier?'Preferred package — '+requested:'','Catalogue — '+scope,
@@ -439,6 +546,7 @@ function recalc(){
 function resetBrief(){
  preferred='';previousPlatform='';[products,deadline,fromStore].forEach(el=>el.selectedIndex=0);
  $('[name=starting]').checked=true;extras.forEach(el=>el.checked=false);
+ linkType='item';setPressed('linktype',linkType);$('.prepare').open=false;
  route('WooCommerce');include(false);recalc();
 }
 all('a[data-build],a[data-pack]').forEach(a=>a.addEventListener('click',e=>{
