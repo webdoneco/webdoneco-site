@@ -813,6 +813,7 @@ function build() {
     '- [Web development](' + SITE_URL + '/web-development) — websites, stores and custom builds.',
     '- [WordPress and WooCommerce](' + SITE_URL + '/wordpress-development)',
     '- [Shopify](' + SITE_URL + '/shopify-development)',
+    '- [Custom web app development](' + SITE_URL + '/custom-development) — client portals, internal dashboards and API integrations.',
     '- [SaaS development](' + SITE_URL + '/saas-development)',
     '- [Telegram bots](' + SITE_URL + '/#telegram)',
     '- [SEO and AI search](' + SITE_URL + '/#searchH) — SEO, AEO, GEO and speed optimization.',
