@@ -541,7 +541,7 @@ select{cursor:pointer}
 :is(.demoHead,.audience,.migrationTabs,.shipChoice) button:hover{border-color:#ffe5d555;color:white}
 #storeReset .icon{color:var(--lit)}
 .stage{padding:clamp(23px,3.4vw,50px);background:radial-gradient(ellipse 50% 70% at 99% 80%,#f96c3230,transparent),radial-gradient(ellipse 63% 88% at 3% 18%,#3692b947,transparent),linear-gradient(#cae6ff0b 1px,transparent 1px),linear-gradient(90deg,#cae6ff0b 1px,transparent 1px),#0f182b;background-size:auto,auto,46px 46px,46px 46px,auto}
-.shopWindow{color-scheme:light;position:relative;color:#102a28;max-width:1150px;margin:auto;container-type:inline-size;border-radius:17px;background:#fcfbf5;box-shadow:0 12px 32px #040b17a1,0 0 0 4px #050c19bf;overflow:hidden}
+.shopWindow{color-scheme:light;position:relative;color:#102a28;max-width:1150px;margin:auto;container:shopfront / inline-size;border-radius:17px;background:#fcfbf5;box-shadow:0 12px 32px #040b17a1,0 0 0 4px #050c19bf;overflow:hidden}
 .shopWindow[data-screen=phone]{width:min(100%,385px);border:7px solid #070d18;border-radius:35px;box-shadow:0 0 0 1.8px #bdcfdab3,0 29px 56px #03081b80}
 .shopWindow[data-screen=phone]:before{content:"";width:23%;border-radius:16px;background:#0a1020;display:block;height:12px;margin:7px auto -6px}
 .miniNav{background:#fcfbf5;padding:clamp(10px,1.5cqw,19px) 4%;border-bottom:1px solid #cbd2ce}
@@ -567,7 +567,7 @@ select{cursor:pointer}
 #bottle.large{scale:1.1}
 #flaskPic{height:100%;width:100%;object-fit:contain;filter:drop-shadow(10px 25px 15px #102f3038) drop-shadow(-6px 2px 11px #16372b12)}
 #bottle:before{content:"";position:absolute;bottom:3.5%;width:47%;left:35%;height:6%;background:#143d3954;transform:skew(-68deg);filter:blur(9px);border-radius:50%}
-#monogram{position:absolute;top:57%;color:var(--mark);font:700 min(3.65cqh,4.5cqw)/1 var(--heading);letter-spacing:.02em;max-width:min(24cqh,30cqw);white-space:nowrap;overflow:hidden}
+#monogram{position:absolute;top:57%;color:var(--mark);font:700 min(3.65cqh,4.5cqw)/1.2 var(--heading);letter-spacing:.02em;width:max-content;white-space:nowrap}
 #closer{position:absolute;bottom:5%;right:6%;width:41px;height:41px;border-radius:50%;border:1px solid #fffa;background:#fff8;color:#142d2b;display:grid;place-items:center;font-size:18px}
 #closer:hover{background:white}
 .merch.closeUp #bottle{transform:scale(1.69) translateY(1%)}
@@ -577,7 +577,8 @@ select{cursor:pointer}
 .buyPanel>p{font-size:clamp(14px,1.54cqw,17px);margin:16px 0 19px;line-height:1.54;color:#425a54}
 .finishRow,.optRow,.engrave,.inscription{padding:15px 0;border-top:1px solid #ced4ce;font-size:14px;font-weight:700}
 .finishRow>span b{font-weight:400;margin-left:6px}
-.tones{gap:9px}
+.tones{gap:10px}
+.finishRow .tones{padding-right:5px}
 .tones button{position:relative;display:grid;place-items:center;border-radius:50%;background:var(--tone);width:31px;height:31px;color:white;outline-offset:3px;box-shadow:inset 0 0 0 1px #08222222}
 .tones button.sand{color:#0e2120}
 .tones button:after{content:"";position:absolute;inset:-5px}
@@ -600,14 +601,14 @@ select{cursor:pointer}
 .shopBuy span{margin-left:auto}
 .shopBuy:hover{background:#235e53}
 .deliveryNote{justify-content:center;gap:7px;font-size:13px;margin-top:17px;color:#3f5b51}
-@container(max-width:800px){
- .demoNav{display:none}
+@container shopfront (max-width:800px){
+ .miniNav .demoNav{display:none}
  .buyPanel{padding-inline:7%}
  .optRow,.finishRow{gap:6px}
  .capacity button{padding-inline:10px}
  .finishRow>span b{display:block;margin:2px 0 0}
 }
-@container(max-width:640px){
+@container shopfront (max-width:640px){
  .storeInner{grid-template-columns:1fr}
  .merch{min-height:0;height:clamp(244px,76cqw,338px)}
  .miniNav{padding:9px 5%}
@@ -632,7 +633,7 @@ select{cursor:pointer}
  .shopWindow[data-screen=wide] #closer{width:30px;height:30px;font-size:14px;bottom:7px}
  .shopWindow[data-screen=wide] .deliveryNote{margin-bottom:15px}
 }
-@container(max-width:320px){
+@container shopfront (max-width:320px){
  .buyPanel{padding:19px 5%}
  .finishRow>span b{display:block;margin:1px 0}
  .shopWindow h3{font-size:23px}
@@ -641,6 +642,10 @@ select{cursor:pointer}
  .tones button{width:26px;height:26px}
  .inscription span{display:none}
  .miniNav strong{font-size:14px}
+}
+@container shopfront (max-width:264px){
+ .miniNav strong i{display:none}
+ .miniNav{gap:6px}
 }
 
 

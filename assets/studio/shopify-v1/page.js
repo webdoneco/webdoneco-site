@@ -220,6 +220,16 @@ connect('device',device);
 device(narrow.matches?'phone':'wide');
 narrow.addEventListener('change',()=>device(narrow.matches?'phone':'wide'));
 function etching(){return engrave.checked?pen.value.trim():''}
+// Measure before transforms so zoom and the larger bottle keep the same fit.
+const mark=$('#monogram'),bottle=$('#bottle');
+function fitMark(){
+ if(!mark.textContent)return;
+ mark.style.scale=Math.min(1,Math.min(bottle.clientHeight*.24,bottle.clientWidth*.3)/Math.max(1,mark.offsetWidth));
+}
+if('ResizeObserver' in window){
+ const fitObserver=new ResizeObserver(fitMark);
+ fitObserver.observe(bottle);fitObserver.observe(mark);
+}else window.addEventListener('resize',fitMark);
 function price(){return (size==='500'?38:46)+(engrave.checked?5:0)}
 function zoom(on){
  lens.setAttribute('aria-pressed',String(on));art.classList.toggle('closeUp',on);
@@ -235,7 +245,8 @@ function product(){
  $('#retailPrice').textContent=$('#retailTotal').textContent=money(price());
  $('.inscription').hidden=!engrave.checked;
  $('#etchCount').textContent=pen.value.length+' / 8';
- $('#monogram').textContent=etching();
+ mark.textContent=etching();
+ fitMark();
  $('#engraveError').textContent='';
 }
 connect('finish',value=>{tint=value;product();animateItem(pic)});
@@ -436,7 +447,10 @@ all('a[data-build],a[data-pack]').forEach(a=>a.addEventListener('click',e=>{
  if(a.dataset.pack)preferred=a.dataset.pack;
  else if(['new','redesign','migrate'].includes(pick)){
   $('[name=starting][value="'+pick+'"]').checked=true;
-  if(pick==='migrate'&&previousPlatform)fromStore.value=previousPlatform;
+  if(pick==='migrate'){
+   if(a.closest('#migrate'))previousPlatform=$('[data-source][aria-pressed=true]').dataset.source;
+   if(previousPlatform)fromStore.value=previousPlatform;
+  }
  }else extras.find(el=>el.value===pick).checked=true;
  recalc();document.dispatchEvent(new Event('wd:plan'));
 }));
