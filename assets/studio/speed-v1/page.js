@@ -282,6 +282,7 @@ function describe(raw,kind){
   const level=value<=d.target?0:value<=d.limit?1:2;
   const text=d.name+' '+Number(value.toFixed(5))+d.unit;
   const elem=document.createElement('span');
+  elem.style.setProperty('--pos',Math.max(2,Math.min(100,value/d.limit*100))+'%');
   elem.textContent=text+' · '+['Good','Improve','Poor'][level];elem.className='grade'+level;flags.append(elem);
   records.push({d,text,level});
  }
@@ -452,6 +453,156 @@ $('#savePlan').onclick=()=>{
 };
 attach.addEventListener('click',e=>{if(address(pageUrl.value)===null){e.stopImmediatePropagation();e.preventDefault();pageUrl.focus()}},true);
 
+
+// One photo at a fixed 6 Mbps. Hold both endpoints without a running animation frame.
+{
+ const gauge=$('.velocity'),hand=$('#speedHand'),band=$('.activeBand'),secondsLabel=$('#dialSecs');
+ const buttons=all('[data-photo]'),control=$('#dialControl'),ends=sizes.map(bytes=>bytes*8/6000000);
+ let frame,wait,seen=!('IntersectionObserver' in window),manual=false,progress=1,selected=1;
+ function draw(p){
+  progress=p;
+  hand.setAttribute('transform','rotate('+(-106+180*p).toFixed(2)+')');
+  band.setAttribute('stroke-dashoffset',(96-85*p).toFixed(2));
+  secondsLabel.textContent=(ends[0]+(ends[1]-ends[0])*p).toFixed(2);
+ }
+ function stop(){cancelAnimationFrame(frame);clearTimeout(wait)}
+ function schedule(){
+  if(!manual&&!still&&seen&&!document.hidden)wait=setTimeout(()=>sweep(1-selected),selected?4650:2100);
+ }
+ function sweep(to,snap=false){
+  stop();
+  selected=to;press(buttons,buttons[to]);
+  const from=progress,begin=performance.now(),ms=to?1420:930;
+  if(snap||still||from===to){draw(to);schedule();return}
+  function tick(now){
+   const f=Math.min(1,Math.max(0,(now-begin)/ms));
+   draw(from+(to-from)*(f*f*(3-2*f)));
+   if(f<1)frame=requestAnimationFrame(tick);else schedule();
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ function labels(){
+  control.hidden=still;
+  control.setAttribute('aria-label',manual?'Play speed demo':'Pause speed demo');
+  gauge.classList.toggle('held',manual);
+ }
+ function syncDial(){
+  labels();stop();
+  if(still||manual||!seen||document.hidden){draw(selected);return}
+  sweep(selected,true);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{manual=true;labels();sweep(i)});
+ control.onclick=()=>{manual=!manual;labels();sweep(manual?selected:1-selected,manual)};
+ document.addEventListener('wd:motion',syncDial);
+ document.addEventListener('visibilitychange',syncDial);
+ if(!still)sweep(0,true);
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting;syncDial()},{threshold:.12}).observe(gauge);
+ syncDial();
+}
+
+
+// The image stays in this tab. Only the photo issue can be carried into the enquiry.
+{
+ const source=$('#yourPhoto'),state=$('#photoState'),card=$('.compareBox'),handle=$('#wipe'),preview=$('.splitPreview');
+ const original=$('#beforePic'),output=$('#afterPic'),pick=$('#pickPhoto'),remove=$('#clearPhoto'),download=$('#downloadPhoto');
+ const quality=$('#webQuality'),width=$('#maxWidth'),tool=$('.photoTools');
+ let photo=null,version=0;
+ const sizeText=n=>n>=1000000?(n/1000000).toFixed(2)+' MB':n>=1000?Number((n/1000).toFixed(1))+' KB':n+' B';
+ function status(t){state.textContent=t}
+ function invalidate(){
+  version++;
+  if(download.hasAttribute('href'))URL.revokeObjectURL(download.href);
+  download.removeAttribute('href');download.hidden=true;
+  output.width=output.height=1;
+  $('#newBytes').textContent='…';$('#newSize').textContent='';
+  $('#photoSaving').textContent='Converting…';
+ }
+ function reset(){
+  invalidate();photo=null;source.value='';original.width=original.height=1;
+  pick.querySelector('span').textContent='Choose a photo';card.hidden=true;
+  status('');handle.value=50;position();
+ }
+ function position(){
+  preview.style.setProperty('--split',handle.value+'%');
+  handle.setAttribute('aria-valuetext',handle.value+'% original, '+(100-handle.value)+'% WebP');
+ }
+ handle.oninput=position;
+ remove.onclick=()=>{reset();width.value='1200';quality.value='.8';pick.focus({preventScroll:true})};
+ async function loadPic(blob){
+  const url=URL.createObjectURL(blob);
+  try{
+   const img=new Image();img.src=url;await img.decode();return img;
+  }finally{URL.revokeObjectURL(url)}
+ }
+ function paint(c,img,w,h){
+  c.width=w;c.height=h;
+  const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,0,0,w,h);
+ }
+ async function encodePhoto(){
+  if(!photo)return;
+  invalidate();const pending=version;
+  const w=Math.min(photo.naturalWidth,Number(width.value),Math.max(1,Math.floor(2560*photo.naturalWidth/photo.naturalHeight)));
+  const h=Math.max(1,Math.round(photo.naturalHeight*w/photo.naturalWidth));
+  status('Preparing your WebP…');
+  try{
+   const canvas=document.createElement('canvas');paint(canvas,photo,w,h);
+   const data=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',Number(quality.value)));
+   canvas.width=canvas.height=1;
+   if(pending!==version)return;
+   if(data?.type!=='image/webp')throw Error();
+   const result=await loadPic(data);
+   if(pending!==version)return;
+   paint(output,result,w,h);
+   const diff=photo.originalBytes-data.size;
+   const saving=Math.min(99,Math.round(Math.abs(diff)*100/photo.originalBytes));
+   $('#photoSaving').textContent=diff>0?(saving?saving+'% smaller':'Under 1% smaller'):diff<0?'Original is smaller':'Same file size';
+   $('#newBytes').textContent=sizeText(data.size);$('#newSize').textContent=w+' × '+h;
+   download.href=URL.createObjectURL(data);download.hidden=false;
+   status(diff>0?'':'This WebP offers no size saving. Try a smaller width or keep your original.');
+  }catch{if(pending===version)status('WebP conversion failed. Try a smaller photo or a different browser.')}
+ }
+ // Verify a raster signature before decoding. Reject animated pictures and oversized canvases.
+ async function isPhoto(item){
+  const bytes=new Uint8Array(await item.slice(0,65536).arrayBuffer());
+  const tag=i=>String.fromCharCode(...bytes.slice(i,i+4));
+  if(item.type==='image/jpeg')return bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+  if(item.type==='image/webp')return tag(0)==='RIFF'&&tag(8)==='WEBP'&&!(tag(12)==='VP8X'&&(bytes[20]&2));
+  if(item.type!=='image/png'||tag(1)!=='PNG\r'||bytes[0]!==137)return false;
+  const data=new DataView(bytes.buffer);
+  for(let i=8;i+8<=bytes.length;i+=12+data.getUint32(i)){
+   if(tag(i+4)==='acTL')return false;
+   if(tag(i+4)==='IDAT')return true;
+  }
+  return false;
+ }
+ async function openPhoto(item){
+  if(!item)return;
+  reset();
+  const own=version;
+  if(item.size>10000000){status('Choose a photo of 10 MB or less.');return}
+  status('Reading your photo on this device…');
+  try{
+   if(!await isPhoto(item))throw Error();
+   if(own!==version)return;
+   const img=await loadPic(item);if(own!==version)return;
+   const w=img.naturalWidth,h=img.naturalHeight;
+   if(!w||!h||w*h>20000000||Math.max(w/h,h/w)>16){status('Choose a photo up to 20 megapixels with a standard aspect ratio.');return}
+   const scale=Math.min(1,1440/w,1440/h);
+   paint(original,img,Math.max(1,Math.round(w*scale)),Math.max(1,Math.round(h*scale)));
+   img.originalBytes=item.size;photo=img;
+   $('#rawBytes').textContent=sizeText(item.size);$('#rawSize').textContent=w+' × '+h;
+   card.hidden=false;pick.querySelector('span').textContent='Change photo';
+   await encodePhoto();
+   if(photo===img)card.scrollIntoView({behavior:still?'instant':'smooth',block:'nearest'});
+  }catch{if(own===version)status('Use a still JPG, PNG or WebP photo. This file could not be read.')}
+ }
+ source.onchange=()=>openPhoto(source.files?.[0]);
+ pick.onclick=()=>source.click();quality.onchange=width.onchange=encodePhoto;
+ tool.ondragover=e=>{e.preventDefault();tool.classList.add('dropping')};
+ tool.ondragleave=e=>{if(!tool.contains(e.relatedTarget))tool.classList.remove('dropping')};
+ tool.ondrop=e=>{e.preventDefault();tool.classList.remove('dropping');openPhoto(e.dataTransfer?.files[0])};
+}
 
 $('#resetPlan').onclick=resetBrief;
 $('#removeBrief').onclick=()=>{include(false);note.focus({preventScroll:true})};
