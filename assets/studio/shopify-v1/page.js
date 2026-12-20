@@ -264,7 +264,7 @@ function zoom(on){
 function product(){
  if(pic.getAttribute('src')!==imageFor(sku,tint))pic.src=imageFor(sku,tint);
  pic.alt=colours[tint]+' '+(sku==='cup'?'cup with a sliding lid':'bottle with a loop cap');
- art.dataset.sku=sku;
+ art.dataset.product=sku;
  art.className='merch '+tint;
  zoom(false);
  $('#finishLabel').textContent=colours[tint];$('#volMark').textContent=size+' ml';

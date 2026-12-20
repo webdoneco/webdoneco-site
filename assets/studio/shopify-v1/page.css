@@ -936,12 +936,12 @@ body:has(#sampleBag[open]){overflow:hidden}
 .demoNav button[aria-pressed=true]{background:#123d35;color:#fff}
 .demoNav a{padding:9px 3px 9px 10px}
 #shopWindow :focus-visible{outline:3px solid #0560ad;outline-offset:2px}
-#merch[data-sku=cup] #bottle{transform-origin:50% 75%;translate:0 -16%}
-#merch[data-sku=cup] #monogram{top:75%}
-#merch[data-sku=cup] #bottle:before{bottom:4%}
-#merch[data-sku=cup] .productWatermark{font-size:27cqw;top:38%}
-#merch[data-sku=cup].closeUp #bottle{transform:scale(1.48)}
-#merch[data-sku=cup].closeUp #flaskPic{filter:drop-shadow(5px 18px 8px #071e1640)}
+#merch[data-product=cup] #bottle{transform-origin:50% 75%;translate:0 -16%}
+#merch[data-product=cup] #monogram{top:75%}
+#merch[data-product=cup] #bottle:before{bottom:4%}
+#merch[data-product=cup] .productWatermark{font-size:27cqw;top:38%}
+#merch[data-product=cup].closeUp #bottle{transform:scale(1.48)}
+#merch[data-product=cup].closeUp #flaskPic{filter:drop-shadow(5px 18px 8px #071e1640)}
 #merch.closeUp :is(#volMark,.productMeta){visibility:hidden}
 #pairOffer{justify-content:space-between;gap:12px;flex-wrap:wrap;background:#86efc111;border-bottom:1px solid #9bffdb40;color:#a4f5d4;padding:11px 13px;font:700 14px var(--heading)}
 #pairOffer span{gap:7px}
