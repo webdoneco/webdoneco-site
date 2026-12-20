@@ -137,7 +137,7 @@ const artDir='/assets/studio/wp-v1/';
 const hero=$('.devHero'), heroModes=all('[data-hero]'), figure=$('.sculpture'), hTry=$('#heroTry'), hPlan=$('#heroPlan');
 const heroData={
  business:{headline:['A website','you can run','yourself.'],copy:$('#heroPitch').textContent,plan:'Plan my website',try:'Try the editor',href:'#editor',tier:'launch',status:'Easy editing',icon:'pen'},
- shop:{headline:['Your store.','Your rules.','Your sales.'],copy:'Sell physical or digital products with WooCommerce. Your team can change prices, check stock and manage orders in one place.',plan:'Plan my store',try:'Try the store',href:'#woocommerce',tier:'growth',status:'Stock updated',icon:'bag'},
+ shop:{headline:['One store.','Every order','in view.'],copy:'Sell physical or digital products with WooCommerce. Your team can change prices, check stock and manage orders in one place.',plan:'Plan my store',try:'Try the store',href:'#woocommerce',tier:'growth',status:'Stock updated',icon:'bag'},
  course:{headline:['Teach on','your own','platform.'],copy:'Sell courses and memberships from your WordPress site. Choose who can open each lesson and let learners follow their progress.',plan:'Plan my course',try:'Try a lesson',href:'#learning',tier:'scale',status:'Lesson unlocked',icon:'book'}
 };
 function animateIn(element,distance=8){
@@ -214,6 +214,9 @@ function drawHeadline(){
 }
 function drawEditor(){
  const key=editor.active,d=designs[key],state=editor.drafts[key],photo=scene.querySelector('img');
+ const kind={studio:'business',shop:'shop',school:'course'}[key];
+ $('#editorPlan').dataset.build=kind;
+ $('#editorPlan span').textContent=heroData[kind].plan;
  if(scene.dataset.design!==key||!ctaSelect.options.length){
   photo.alt=d.alt;photo.src=d.src;
   ctaSelect.replaceChildren(...d.buttons.map(s=>new Option(s,s)));
@@ -260,6 +263,7 @@ for(const [list,key,prop] of [[templates,'template','active'],[layouts,'lay','la
 function setDevice(btn){
  press(devices,btn);
  sample.dataset.device=btn.dataset.screen;
+ if(bigView.open)bigView.scrollTop=0;
  $('#screenCaption').textContent=btn.textContent.trim()+' layout';
  animateIn(edCanvas);
 }
@@ -280,7 +284,7 @@ function setExpandLabel(open){
 expandBtn.onclick=()=>{
  if(bigView.open){bigView.close();return}
  dock.style.minHeight=dock.offsetHeight+'px';
- bigView.append(sample);bigView.showModal();setExpandLabel(true);expandBtn.focus();
+ bigView.append(sample);bigView.showModal();bigView.scrollTop=0;setExpandLabel(true);expandBtn.focus();
 };
 bigView.addEventListener('click',e=>{if(e.target===bigView)bigView.close()});
 bigView.addEventListener('close',()=>{

@@ -860,10 +860,21 @@ body:has(#fullPreview[open]){overflow:hidden}
 #fullPreview #studioSample{min-height:min(86dvh,820px);border:0}
 #fullPreview #edFull .icon{display:none}
 #fullPreview #edFull:after{content:"×";font-size:26px;line-height:1}
-#fullPreview #studioSample[data-device=mobile] .pageWindow{width:min(100%,340px,36dvh)}
-#fullPreview #studioSample[data-device=tablet] .pageWindow{width:min(100%,670px,66dvh)}
+#fullPreview #studioSample[data-device=mobile] .pageWindow{width:min(100%,340px,max(210px,36dvh))}
+#fullPreview #studioSample[data-device=tablet] .pageWindow{width:min(100%,670px,max(248px,66dvh))}
 #fullPreview #studioSample[data-device=desktop] .pageWindow{max-width:max(385px,121dvh)}
 #fullPreview .edTools{position:sticky;top:0;z-index:5}
+@media (min-width:500px) and (max-height:550px){
+ #fullPreview #studioSample{grid-template-columns:133px minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 18px;padding:13px 18px;min-height:90dvh}
+ #fullPreview .edTools{grid-row:1/3;top:10px;align-self:start;flex-direction:column;gap:9px}
+ #fullPreview .deviceGroup{width:100%;flex-direction:column}
+ #fullPreview .deviceGroup button{flex-direction:row;min-height:40px;justify-content:flex-start;width:100%;gap:9px;font-size:13px;padding-inline:10px}
+ #fullPreview .edTools>button{width:100%;height:40px}
+ #fullPreview .demoLegend{grid-column:2;justify-content:center;font-size:11px}
+ #fullPreview #studioSample[data-device=mobile] .pageWindow{width:min(100%,max(210px,45dvh))}
+ #fullPreview #studioSample[data-device=tablet] .pageWindow{width:min(100%,max(248px,79dvh))}
+ #fullPreview #studioSample[data-device=mobile] #sceneDestination{padding-top:12cqw}
+}
 @media(max-width:1150px){
  #editor .editorExample{grid-template-columns:322px 1fr}
  .deviceGroup button{font-size:12px;padding:7px 10px}
