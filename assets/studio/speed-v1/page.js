@@ -425,7 +425,10 @@ pageUrl.onblur=()=>{const safe=address(pageUrl.value);if(safe)pageUrl.value=safe
 all('[data-site],[data-help],[data-issue]').forEach(a=>a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  if(a.dataset.site)siteType.value=a.dataset.site;
- if(a.dataset.issue)chooseIssue(a.dataset.issue);
+ if(a.dataset.issue){
+  $('[name=symptom][value="unsure"]').checked=false;
+  $('[name=symptom][value="'+a.dataset.issue+'"]').checked=true;
+ }
  if(a.dataset.help)jobs.value=a.dataset.help;
  updatePlan();
 });
@@ -461,8 +464,10 @@ attach.addEventListener('click',e=>{if(address(pageUrl.value)===null){e.stopImme
  let frame,wait,seen=!('IntersectionObserver' in window),manual=false,progress=1,selected=1;
  function draw(p){
   progress=p;
-  hand.setAttribute('transform','rotate('+(-106+180*p).toFixed(2)+')');
-  band.setAttribute('stroke-dashoffset',(96-85*p).toFixed(2));
+  // Correct for the angled face, keeping the tip on the engraved scale.
+  const angle=(-106+180*p).toFixed(2),length=(.81+.19*p).toFixed(3);
+  hand.setAttribute('transform','rotate('+angle+') translate(0 -81) scale(1 '+length+') translate(0 81)');
+  band.setAttribute('stroke-dashoffset',(97.5-72.5*p-7*p*p).toFixed(2));
   secondsLabel.textContent=(ends[0]+(ends[1]-ends[0])*p).toFixed(2);
  }
  function stop(){cancelAnimationFrame(frame);clearTimeout(wait)}
@@ -491,7 +496,7 @@ attach.addEventListener('click',e=>{if(address(pageUrl.value)===null){e.stopImme
   if(still||manual||!seen||document.hidden){draw(selected);return}
   sweep(selected,true);
  }
- buttons.forEach((b,i)=>b.onclick=()=>{manual=true;labels();sweep(i)});
+ buttons.forEach((b,i)=>{b.disabled=false;b.onclick=()=>{manual=true;labels();sweep(i)}});
  control.onclick=()=>{manual=!manual;labels();sweep(manual?selected:1-selected,manual)};
  document.addEventListener('wd:motion',syncDial);
  document.addEventListener('visibilitychange',syncDial);
@@ -555,8 +560,8 @@ attach.addEventListener('click',e=>{if(address(pageUrl.value)===null){e.stopImme
    if(pending!==version)return;
    paint(output,result,w,h);
    const diff=photo.originalBytes-data.size;
-   const saving=Math.min(99,Math.round(Math.abs(diff)*100/photo.originalBytes));
-   $('#photoSaving').textContent=diff>0?(saving?saving+'% smaller':'Under 1% smaller'):diff<0?'Original is smaller':'Same file size';
+   const saving=Math.round(Math.abs(diff)*100/photo.originalBytes);
+   $('#photoSaving').textContent=diff>0?(saving>=100?'Over 99% smaller':saving?saving+'% smaller':'Under 1% smaller'):diff<0?'Original is smaller':'Same file size';
    $('#newBytes').textContent=sizeText(data.size);$('#newSize').textContent=w+' × '+h;
    download.href=URL.createObjectURL(data);download.hidden=false;
    status(diff>0?'':'This WebP offers no size saving. Try a smaller width or keep your original.');
@@ -564,12 +569,13 @@ attach.addEventListener('click',e=>{if(address(pageUrl.value)===null){e.stopImme
  }
  // Verify a raster signature before decoding. Reject animated pictures and oversized canvases.
  async function isPhoto(item){
-  const bytes=new Uint8Array(await item.slice(0,65536).arrayBuffer());
+  const bytes=new Uint8Array(await (item.type==='image/png'?item:item.slice(0,256)).arrayBuffer());
   const tag=i=>String.fromCharCode(...bytes.slice(i,i+4));
   if(item.type==='image/jpeg')return bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
   if(item.type==='image/webp')return tag(0)==='RIFF'&&tag(8)==='WEBP'&&!(tag(12)==='VP8X'&&(bytes[20]&2));
   if(item.type!=='image/png'||tag(1)!=='PNG\r'||bytes[0]!==137)return false;
   const data=new DataView(bytes.buffer);
+  if(bytes.length<24||data.getUint32(16)*data.getUint32(20)>20000000)return false;
   for(let i=8;i+8<=bytes.length;i+=12+data.getUint32(i)){
    if(tag(i+4)==='acTL')return false;
    if(tag(i+4)==='IDAT')return true;

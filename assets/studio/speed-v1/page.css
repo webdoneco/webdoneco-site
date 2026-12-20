@@ -906,3 +906,12 @@ main>section:not(.running) :is(.lightArc b,.dialNote,.vitalViz *,.slab,.slab>div
  .offerList .ticks{margin:16px 0 20px;padding-top:17px}
  .offerList .btn{min-height:49px;font-size:15px}
 }
+
+@supports(grid-template-rows:subgrid){
+ @media(min-width:801px){
+  .offerList{row-gap:0}
+  .offerList article{grid-template-columns:1fr;display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .offerList .ticks{grid-area:auto;align-content:start}
+  .offerList .btn{justify-self:stretch}
+ }
+}
