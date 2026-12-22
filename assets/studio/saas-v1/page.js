@@ -210,14 +210,58 @@ function include(on){
   outdoor:[['Trail launch','shopify-v1/first-light-sm','Outdoor gear','First light.','A bottle and cup in an alpine landscape'],['Running','speed-v1/trainer','Running shoes','Find your pace.','An orange running shoe'],['Travel kit','shopify-v1/bottle-ember','Hydration','Take it outside.','An orange reusable bottle']]
  };
  const people=['Alex','Sam','Jamie','Jules','Rowan','Quinn','Noor','Morgan','Casey','Ash','Sky','Reese'];
+ const groups={review:['Reviews','#ff8652'],team:['Team','#61e3c1'],billing:['Billing','#b7a0ff']};
  function starter(outdoor){
-  return {selected:0,plan:outdoor?0:1,count:outdoor?2:3,states:outdoor?[0,0,0]:[0,0,1],versions:[2,1,1],history:outdoor?['Submitted three designs for review.']:['Published Poolside v2.','Approved Courtyard v1.','Created the design workspace.']};
+  const start=outdoor?[['Submitted three designs for review.','review',0,6],['Joined the outdoor workspace.','team',1,15],['Selected Starter.','billing',0,17]]:[['Published Poolside v2.','review',0,3],['Approved Courtyard v1.','review',1,12],['Selected Studio monthly.','billing',0,18],['Joined the design workspace.','team',2,21],['Uploaded Living space v1.','review',0,28],['Created the design workspace.','team',0,31]];
+  return {selected:0,plan:outdoor?0:1,cycle:'month',users:outdoor?[0,1]:[0,1,2],feedback:['','',''],states:outdoor?[0,0,0]:[0,0,1],versions:[2,1,1],history:start.map(([text,group,actor,age])=>({text,group,actor,ts:Date.now()-age*60000}))};
  }
- let spaces,view,access;
  const current=()=>spaces[space.value],owner=()=>access==='owner';
  const set=(sel,val)=>{$(sel).textContent=val};
- const create=(tag,title)=>{const el=document.createElement(tag);el.textContent=title;return el};
- function record(text){current().history.unshift(text);current().history.length=Math.min(current().history.length,40)}
+ const create=(tag,title='')=>{const el=document.createElement(tag);el.textContent=title;return el};
+ function portrait(i){
+  const el=create('i');el.className='sampleFace';el.setAttribute('aria-hidden','true');
+  el.style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*50)+'%';return el
+ }
+ function record(text,group){
+  const history=current().history;
+  history.unshift({text,group,actor:owner()?0:1,ts:Date.now()});history.length=Math.min(history.length,50)
+ }
+ function renderLog(a){
+  const data=a.history.filter(e=>owner()||e.group==='review'),list=$('#activityLog'),legend=$('#logLegend'),parts=[];
+  if(!owner())filter='all';
+  $('#eventsView .smallTabs').hidden=!owner();
+  setPressed('log',filter);list.replaceChildren();legend.replaceChildren();
+  let start=0;
+  for(const [group,[title,tint]] of Object.entries(groups)){
+   if(!owner()&&group!=='review')continue;
+   const count=data.filter(e=>e.group===group).length,end=start+count/data.length*100;
+   if(count)parts.push(tint+' '+start+'% '+end+'%');start=end;
+   const item=create('div',title);item.style.setProperty('--tint',tint);item.append(create('strong',count));legend.append(item)
+  }
+  set('#eventCount',data.length);
+  $('#logChart').style.background=parts.length?'conic-gradient('+parts.join(',')+')':'#35435b';
+  for(const {text,group,actor,ts} of data){
+   if(filter!=='all'&&filter!==group)continue;
+   const row=create('li'),body=create('div'),mins=Math.floor((Date.now()-ts)/60000);
+   body.append(create('strong',people[actor]),create('span',text));
+   row.style.setProperty('--tint',groups[group][1]);
+   const time=create('time',mins<1?'Just now':mins+'m ago');time.dateTime=new Date(ts).toISOString();
+   row.append(portrait(actor),body,time);list.append(row)
+  }
+  if(!list.childElementCount)list.append(create('li','No matching activity yet.'));
+  list.scrollTop=0;
+ }
+ function cost(index,period){
+  return '$'+prices[index][1]*(period==='month'?1:10)
+ }
+ function removeUser(idx){
+  const a=current();
+  if(!owner()||idx<2||!a.users.includes(idx))return;
+  a.users=a.users.filter(n=>n!==idx);
+  const line='Removed '+people[idx]+' from this workspace.';
+  record(line,'team');redraw(line);$('#memberAdd').focus({preventScroll:true})
+ }
+
  function redraw(message=''){
   const a=current(),assets=pictures[space.value],idx=a.selected,state=a.states[idx],tier=prices[a.plan],isOwner=owner();
   const approved=a.states.filter(x=>x===1).length,waiting=a.states.filter(x=>x===0).length;
@@ -230,9 +274,10 @@ function include(on){
   setPressed('as',access);setPressed('panel',view);
   set('#viewName',labels[tabs.indexOf(view)]);
   set('#viewTag',isOwner?'Owner access':'Review access');
-  set('#tierLabel',tier[0]+' plan');set('#seatLabel',a.count+' of '+tier[2]+' seats');
-  $('.seatTrack i').style.width=a.count/tier[2]*100+'%';
+  set('#tierLabel',tier[0]+' plan');set('#seatLabel',a.users.length+' of '+tier[2]+' seats');
+  $('.seatTrack i').style.width=a.users.length/tier[2]*100+'%';
   $('.railPlan').hidden=!isOwner;
+  set('#pending',waiting);$('#pending').hidden=!waiting;
   set('#approvedQty',approved+'/3');
   $('.pie').style.setProperty('--done',approved*100/3+'%');
   set('#waiting',approved===3?'All approved':waiting+' to review · '+(3-approved-waiting)+' to revise');
@@ -250,70 +295,89 @@ function include(on){
   set('#reviewState',names[state]);$('#reviewState').dataset.status=state;
   buttonApprove.hidden=buttonChanges.hidden=state!==0;
   revision.hidden=state!==2||!isOwner;reopen.hidden=state===0;
-  const log=$('#activityLog');log.replaceChildren();
-  for(const line of a.history)log.append(create('li',line));
+  $('.selfPortrait').replaceChildren(portrait(isOwner?0:1));
+  $('#noteRow').hidden=state!==2;
+  $('#changeType').value=a.feedback[idx];
+  renderLog(a);
+  const n=a.users.length,full=n>=tier[2];
   const memberBox=$('#members');memberBox.replaceChildren();
   if(isOwner&&view==='team'){
-   for(let i=0;i<a.count;i++){
-    const item=create('div','');
-    item.append(create('i',people[i][0]),create('strong',people[i]),create('span',i===0?'Owner':'Reviewer'));
-    if(i===a.count-1&&i>=2){
-     const rm=create('button','Remove');rm.type='button';rm.setAttribute('aria-label','Remove '+people[i]);
-     rm.onclick=()=>{if(!owner()||current()!==a||a.count!==i+1)return;a.count--;const s='Removed '+people[i]+' from this workspace.';record(s);redraw(s);$('#memberAdd').focus({preventScroll:true})};
-     item.append(rm);
-    }
+   for(const id of a.users){
+    const item=create('div'),person=create('strong',people[id]),role=create('span',id===0?'Owner':'Reviewer');
+    item.append(portrait(id),person,role);
+    if(id>=2){
+     const rm=create('button','Remove');rm.type='button';rm.setAttribute('aria-label','Remove '+people[id]);
+     rm.onclick=()=>removeUser(id);item.append(rm);
+    }else item.append(create('em',id===0?'Full access':'Design access'));
     memberBox.append(item);
    }
   }
-  const full=a.count>=tier[2];
-  const hint=!full?'Add a sample reviewer to see your seat count change.':a.plan===0?'Choose Studio or Pro to add a reviewer.':a.plan===2?'Remove a sample reviewer to free a seat.':'Choose Pro or remove a sample reviewer to free a seat.';
-  set('#seatInfo',a.count+' of '+tier[2]+' seats used. '+hint);
+  const hint=!full?(tier[2]-n)+' available. Add a reviewer to the demo.':a.plan===0?'Choose Studio or Pro to add a reviewer.':a.plan===2?'Remove a reviewer to free a seat.':'Choose Pro or remove a reviewer.';
+  set('#seatTitle',tier[0]+' plan · '+n+' of '+tier[2]+' seats used');set('#seatInfo',hint);
+  $('#seatMap').replaceChildren(...Array.from({length:tier[2]},(_,i)=>create(i<n?'b':'i')));
   $('#memberAdd').disabled=full||!isOwner;
+  setPressed('cycle',cycle);
   all('[data-tier]').forEach((button,i)=>{
-   const on=a.plan===i,over=a.count>prices[i][2];
+   const on=a.plan===i&&(i===0||cycle===a.cycle),over=n>prices[i][2],card=button.parentElement;
    button.disabled=on||over||!isOwner;
-   button.textContent=on?'Current plan':over?'Too many seats':'Choose '+prices[i][0];
-   button.parentElement.classList.toggle('chosen',on);
+   button.textContent=on?'Current plan':over?'Too many seats':a.plan===i?'Switch to '+(cycle==='month'?'monthly':'yearly'):'Choose '+prices[i][0];
+   const fee=card.querySelector('.fee');fee.textContent=cost(i,cycle);
+   fee.append(create('span',cycle==='month'?' / mo':' / yr'));
+   card.classList.toggle('chosen',on);
   });
-  set('#billingNote',tier[0]+' plan · $'+tier[1]+' per month for up to '+tier[2]+' people. '+(a.count>2?'Remove extra reviewers to fit a smaller plan.':'Change the plan to update the seat limit.'));
+  set('#cost',tier[0]+' · '+(a.plan===0?'Free':a.cycle==='month'?'Monthly':'Yearly'));
+  set('#billAmount',cost(a.plan,a.cycle)+(a.plan===0?'':a.cycle==='month'?' / mo':' / yr'));
+  set('#billingNote',n+' seats in use. '+(cycle==='year'?'Yearly plans include two free months.':n>2?'Remove extra reviewers to fit a smaller plan.':'Choose a plan to change the seat limit.'));
+
   const reviewHint=state===2?(isOwner?'Add a revision to send this design back for review.':'Switch to Owner to publish a revision.'):state===1?(approved===3?'All three designs are approved. See Activity for the full review history.':'This version is approved. Choose another design or reopen this one.'):'Choose a design and approve it or ask for changes.';
   notice.textContent=message||(view==='reviews'?reviewHint:!isOwner?'Reviewers can make decisions and see activity. Only owners can manage the team and billing.':'');
  }
  function navigate(name){
+  if(name==='events')filter='all';
   view=name;redraw();animateItem($('#'+view+'View'));
  }
  function review(result){
   const a=current(),i=a.selected;
+  if(result===2)a.feedback[i]='Adjust the crop';
   if(result===3){if(!owner()||a.states[i]!==2)return;a.versions[i]++}
   const title=pictures[space.value][i][0]+' v'+a.versions[i];
   const msg=['Reopened '+title+'.','Approved '+title+'.','Requested changes to '+title+'.','Published '+title+' for review.'][result];
   a.states[i]=result===3?0:result;
-  record((owner()?'Owner':'Reviewer')+' · '+msg);
+  record(result===2?msg+' '+a.feedback[i]+'.':msg,'review');
   redraw(msg+(result===2&&!owner()?' Switch to Owner to publish a revision.':''));
   const visible=$('.reviewOps button:not([hidden])');if(visible)visible.focus({preventScroll:true});
  }
  function reset(initial){
-  spaces={design:starter(false),outdoor:starter(true)};view='reviews';access='owner';space.value='design';
+  filter='all';cycle='month';spaces={design:starter(false),outdoor:starter(true)};view='reviews';access='owner';space.value='design';
   redraw(initial?'':'Demo reset. Both workspaces are back to their starting state.');
  }
  connect('size',mode=>{app.dataset.layout=mode;animateItem(app)});
  connect('panel',navigate);
  connect('asset',index=>{current().selected=Number(index);redraw();animateItem($('.visualPhoto'))});
- connect('as',role=>{access=role;redraw()});
+ connect('as',role=>{access=role;filter='all';redraw()});
+ connect('cycle',key=>{cycle=key;redraw();animateItem($('#tiers'))});
+ connect('log',key=>{filter=key;renderLog(current());animateItem($('#activityLog'))});
+ for(const [id,d] of [['#prevDesign',2],['#nextDesign',1]])$(id).onclick=()=>queue[(current().selected+d)%3].click();
+ $('#changeType').onchange=e=>{
+  const a=current(),i=a.selected;if(a.states[i]!==2)return;
+  a.feedback[i]=e.target.value;record('Feedback for '+pictures[space.value][i][0]+ ' · '+e.target.value+'.','review');
+  redraw('Feedback saved to Activity.');
+ };
  buttonApprove.onclick=()=>review(1);buttonChanges.onclick=()=>review(2);
  revision.onclick=()=>review(3);reopen.onclick=()=>review(0);
- space.onchange=()=>{view='reviews';redraw('Switched to '+space.selectedOptions[0].textContent+'.');animateItem($('.panelInside'))};
+ space.onchange=()=>{view='reviews';filter='all';cycle=current().cycle;redraw('Switched to '+space.selectedOptions[0].textContent+'.');animateItem($('.panelInside'))};
  $('#memberAdd').onclick=()=>{
   const a=current();
-  if(!owner()||a.count>=prices[a.plan][2])return;
-  const line='Added '+people[a.count++]+' as a reviewer.';
-  record(line);redraw(line);$('#members').scrollTop=$('#members').scrollHeight;
+  if(!owner()||a.users.length>=prices[a.plan][2])return;
+  const idx=people.findIndex((_,i)=>!a.users.includes(i));if(idx<0)return;
+  a.users.push(idx);const line='Added '+people[idx]+' as a reviewer.';
+  record(line,'team');redraw(line);$('#members').scrollTop=$('#members').scrollHeight;
  };
  $('#goBilling').onclick=()=>{navigate('billing');$('[data-panel=billing]').focus({preventScroll:true})};
  all('[data-tier]').forEach((button,i)=>button.onclick=()=>{
-  const a=current();if(!owner()||a.count>prices[i][2])return;
-  const msg='Switched from '+prices[a.plan][0]+' to '+prices[i][0]+'.';
-  a.plan=i;record(msg);redraw(msg+' No charge was made.');$('#viewName').focus({preventScroll:true});
+  const a=current();if(!owner()||a.users.length>prices[i][2])return;
+  const msg='Selected '+prices[i][0]+(i===0?'':cycle==='month'?' monthly':' yearly')+'.';
+  a.plan=i;a.cycle=cycle;record(msg,'billing');redraw(msg+' No charge was made.');$('#viewName').focus({preventScroll:true});
  });
  $('#demoReset').onclick=()=>reset(false);
  reset(true);
