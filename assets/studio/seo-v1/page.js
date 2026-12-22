@@ -160,7 +160,7 @@ steps.forEach((b,i)=>b.onclick=()=>stepTo(i));
 control.onclick=()=>{userPaused=!userPaused;syncRoad()};
 document.addEventListener('wd:motion',syncRoad);
 document.addEventListener('visibilitychange',syncRoad);
-const motionAreas=all('.devHero,.tech,#demo,#delivery,.partnerLine,#focus,#audit,#diagnosis,#packages');
+const motionAreas=all('.devHero,.tech,#demo,#delivery,.partnerLine,#focus,#audit,#diagnosis,#packages,#visibility,#answers,#selfcheck,#buyers,#discover,#reporting');
 if('IntersectionObserver' in window){
  const monitor=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
   target.classList.toggle('running',isIntersecting);
@@ -235,7 +235,8 @@ connect('case',key=>all('[data-example]').forEach(el=>{el.hidden=el.dataset.exam
 // Local brief builder. Accept public page URLs only and remove queries and fragments.
 const brief=$('.includeBrief'),note=$('#agencyMessage'),chat=$('#openWhatsApp'),baseChat=chat.href,attach=$('#applyBrief');
 const plan=$('#packageType'),priority=$('#focusType'),addr=$('#pageUrl'),region=$('#area');
-let draft='';
+let draft='',attachedItems=[];
+const buyerQuery=$('#buyerQuery');
 const checks={
  unknown:'Identify the page with the clearest opportunity.',
  technical:'Check indexing, redirects, internal links and loading issues.',
@@ -243,27 +244,34 @@ const checks={
  local:'Check local pages, business details and service coverage.',
  shop:'Map product and collection pages to shopping searches.',
  content:'Find unanswered questions and overlapping topics.',
- ai:'Review direct answers, sourcing and consistency of brand facts.'
+ seo:'Map priority buyer searches to the right service pages.',
+ authority:'Review referral links, lost links and inaccurate brand references.',
+ aeo:'Map buying questions to short answers, conditions and next steps.',
+ geo:'Trace price and product claims to reliable sources and flag conflicts.',
+ ai:'Check sample AI answers for brand mentions, citations and accuracy.'
 };
 function cleanPage(){
  const raw=addr.value.trim();
  if(!raw)return '';
  try{
   const u=new URL(/^[a-z][a-z\d+.-]*:/i.test(raw)?raw:'https://'+raw);
-  if(!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')||u.hostname.startsWith('.')||u.hostname.endsWith('.')||u.username||u.password||/\s/.test(raw))return null;
+  if(u.href.length>450||!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')||u.hostname.startsWith('.')||u.hostname.endsWith('.')||u.username||u.password||/\s/.test(raw))return null;
   return u.origin+u.pathname;
  }catch{return null}
 }
 function recalc(){
  const chosen=plan.selectedOptions[0],service=chosen.dataset.title,price=chosen.dataset.price,site=cleanPage();
  const market=region.value.trim(),goal=$('[name=goal]:checked').value;
- const list=[checks[priority.value],plan.value==='deep'?'Prioritise technical fixes and content gaps in a 30-day plan.':plan.value==='basic'?'Summarise the first checks and next steps.':'Agree target pages, keywords and a monthly work plan.','Confirm how to measure '+goal.toLowerCase()+'.'];
- const items=[site?'Website — '+site:'',market?'Market — '+market:'','Focus — '+priority.selectedOptions[0].textContent,'Goal — '+goal].filter(Boolean);
+ const list=[checks[priority.value],plan.value==='review'?'Agree prompts, tools, markets and a review schedule for a separate quote.':plan.value==='deep'?'Prioritise technical fixes and content gaps in a 30-day plan.':plan.value==='basic'?'Summarise the first checks and next steps.':'Agree target pages, keywords and a monthly work plan.','Confirm how to measure '+goal.toLowerCase()+'.'];
+ const items=[site?'Website — '+site:'',market?'Market — '+market:'','Focus — '+priority.selectedOptions[0].textContent,'Goal — '+goal,buyerQuery.value.trim()?'Buyer question — '+buyerQuery.value.trim():''].filter(Boolean);
  addr.setAttribute('aria-invalid',String(site===null));
  $('#urlAlert').textContent=site===null?'Use a public address like example.com/services or leave it blank.':site&&/[?#]/.test(addr.value)?'Only the public path is included.':'';
  $('#planTitle').textContent=service;$('#planPrice').textContent=price;$('#planSummary').textContent=items.join('\n');
+ $('#attachedChecklist').hidden=!attachedItems.length;
+ $('#attachedChecklist b').textContent='Checklist attached';
  $('#prepItems').replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- draft=[service+' · '+price,...items,'','Review priorities',...list.map(t=>'• '+t)].join('\n');
+ if(attachedItems.length)$('#planSummary').textContent+='\n\nSelf-assessment\n'+attachedItems.join('\n');
+ draft=[service+' · '+price,...items,...(attachedItems.length?['','Self-assessment',...attachedItems]:[]),'','Review priorities',...list.map(t=>'• '+t)].join('\n');
  $('#copyStatus').textContent='';$('#manualCopy').hidden=true;
  if(!brief.hidden)include(site!==null);
  document.dispatchEvent(new Event('wd:plan'));
@@ -275,16 +283,128 @@ function validBrief(e){
 for(const b of [attach,$('#savePlan'),$('#copyPlan')])b.addEventListener('click',validBrief);
 for(const el of all('#wizard input,#wizard select'))el.addEventListener(el.type==='text'?'input':'change',recalc);
 for(const link of all('[data-pick]'))link.onclick=()=>{plan.value=link.dataset.pick;recalc()};
-for(const link of all('[data-focus]'))link.onclick=()=>{priority.value=link.dataset.focus;recalc()};
+for(const link of all('[data-focus],[data-interest]'))link.onclick=()=>{
+ const value=link.dataset.focus||link.dataset.interest;
+ priority.value=value;
+ if(['ai','aeo','geo'].includes(value))plan.value='review';
+ else if(plan.value==='review')plan.value='basic';
+ recalc()
+};
 function resetBrief(){
- plan.selectedIndex=priority.selectedIndex=0;region.value=addr.value='';$('[name=goal]').checked=true;
- include(false);recalc()
+ plan.selectedIndex=priority.selectedIndex=0;buyerQuery.value=region.value=addr.value='';attachedItems=[];$('[name=goal]').checked=true;
+ include(false);document.dispatchEvent(new Event('wd:reset-check'));recalc()
 }
 $('#savePlan').onclick=()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([['WebDone Co.',draft,'https://webdoneco.com/seo-services','hello@webdoneco.com'].join('\n\n')],{type:'text/plain;charset=utf-8'}));
  a.download='WebDone-Co-SEO-Brief.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
 };
+
+
+
+// An example prompt travels around the globe. Stop when offscreen or motion is reduced.
+{
+ const hero=$('.devHero'),ghost=$('#promptGhost'),marks=all('.orbitTag');
+ const prompts=['Where can I get an SEO audit?','What does a full audit cover?','Who can improve my store SEO?','How do I compare SEO plans?'];
+ let n=0,loop;
+ function step(){
+   ghost.textContent=prompts[n];
+   marks.forEach((el,i)=>el.classList.toggle('selected',n===i));
+   if(!still&&ghost.animate)ghost.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:1250,easing:'steps(32,end)',id:'entry'});
+   n=(n+1)%prompts.length;
+ }
+ function resume(){
+   clearInterval(loop);
+   if(!still&&!document.hidden&&hero.classList.contains('running'))loop=setInterval(step,4750);
+ }
+ marks[0].classList.add('selected');
+ if('MutationObserver' in window)new MutationObserver(resume).observe(hero,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',resume);
+ document.addEventListener('wd:motion',resume);resume()
+}
+function displaySection(selector,i){
+ all(selector).forEach((p,k)=>{p.hidden=k!==+i;if(!p.hidden)animateItem(p)});
+}
+let way=0;
+function displayWay(i){
+ way=Number(i);setPressed('way',way);displaySection('.wayPage',way);
+}
+connect('way',displayWay);
+$('#nextWay').onclick=()=>{
+ displayWay((way+1)%4);
+ const b=$('[data-way="'+way+'"]');
+ b.focus({preventScroll:true});
+ $('.ways').scrollIntoView({block:'start',behavior:still?'instant':'smooth'})
+};
+const followup=['Yes. For Shopify, start with one priority collection. A deep review can examine how filters and variants affect which URLs shoppers find.','Yes. Your developer can use the prioritised plan. You can also ask WebDone Co. to quote for the fixes separately.',$('#aiText').textContent];
+connect('ask',i=>{$('#aiText').textContent=followup[i];animateItem($('#aiText'))});
+connect('prompt',i=>displaySection('.entrySample',i));
+connect('buyer',i=>displaySection('.buyerPane',i));
+connect('copyview',i=>{
+ $('.oldText').hidden=i!=='0';$('.newText').hidden=i!=='1';
+ $('#reading').textContent=i==='0'?'The buyer cannot tell whether they should set aside a separate budget for fixes.':'The buyer can check the fee and share a complete answer with their team.';
+ animateItem($('.proofSheet'))
+});
+// The chart is a teaching example. All four weeks are included in the HTML table.
+{
+ const values=all('.figures tbody tr').map(tr=>Array.from(tr.querySelectorAll('td'),el=>parseFloat(el.textContent)));
+ const chart=$('.trendPlot'),points=all('.trendPlot i'),labels=[
+  ['Which page gained visits?','Visits jumped from 500 to 850 in week three. Look at the queries and landing pages behind that change.','Separate research visits from people looking to book.'],
+  ['Did the form still work?','Enquiries fell from 20 to 12 in week three despite higher traffic. Check contact events against the inbox and test the form on a phone.','Check for missing data before changing the page.'],
+  ['Did the offer fit the search?','Just 1.41% of week-three visits became enquiries. Break that rate down by query type, page and device before deciding why.','Check where visitors expected a guide but landed on a sales page.']
+ ];
+ function plot(k){
+  const series=values.map(row=>row[k]),max=Math.max(...series);
+  const line=series.map((x,i)=>{
+   const y=185-158*x/max;
+   points[i].style.top=(100*y/185)+'%';points[i].firstChild.textContent=x+(k==2?'%':'');
+   return (i?'L':'M')+i*200+' '+y.toFixed(2)
+  }).join(' ');
+  chart.style.color=['#ff8d54','#70e7ca','#8abfff'][k];
+  $('#trendArea').setAttribute('d',line+' V185 H0Z');
+  $('#trendStroke').setAttribute('d',line);
+  if(!still&&chart.animate)$('#trendStroke').animate([{strokeDasharray:'1',strokeDashoffset:'1'},{strokeDasharray:'1',strokeDashoffset:'0'}],{duration:500,id:'entry'});
+  ['whyTitle','whyBody','whyNext'].forEach((s,i)=>$('#'+s).textContent=labels[k][i]);
+  animateItem($('.reportStory'))
+ }
+ plot(0);connect('kpi',plot);
+}
+{
+ const questions=all('.checkStep'),add=$('#sendSteps'),answers=questions.map(()=>-1);
+ function flags(){return questions.filter((q,i)=>answers[i]>0)}
+ function show(){
+  const count=answers.filter(x=>x>=0).length,gaps=flags();
+  $('#dial').style.setProperty('--completed',(count*25)+'%');
+  $('#stepsDone').textContent=count+'/4';
+  $('#stepLabel').textContent=!count?'Ready to start':count!==4?'In progress':gaps.length===1?'1 priority to check':gaps.length?gaps.length+' priorities to check':'All four confirmed by you';
+  $('#tasks').replaceChildren(...gaps.map(q=>{
+    const li=document.createElement('li');li.textContent=q.dataset.task;return li
+  }));
+  $('#checkHelp').textContent=!count?'Choose Yes, No or Unsure. Any gaps will appear here in order, starting with access to the page.':count<4?'Finish all four questions to add your checklist.':gaps.length?'Your first step is at the top. Take this list to your developer or add it to your brief.':'Keep a dated copy of the page and compare it with the next set of buyer questions.';
+  add.disabled=count!==4;
+  add.textContent=attachedItems.length?'Update brief':'Add checklist to brief';
+ }
+ questions.forEach((q,i)=>{
+  const options=Array.from(q.querySelectorAll('button'));
+  options.forEach((b,j)=>b.onclick=()=>{answers[i]=j;press(options,b);show()});
+ });
+ function attachAnswers(){
+  attachedItems=questions.map((q,i)=>q.dataset.area+' — '+['Yes','No','Unsure'][answers[i]]);
+  const gaps=flags();
+  if(gaps.length)attachedItems.push('First check — '+gaps[0].dataset.task);
+  if(priority.value==='unknown'&&gaps.length)priority.value=gaps[0].dataset.id;
+  recalc();show();
+  $('#packageType').focus({preventScroll:true});$('#planner').scrollIntoView({block:'start',behavior:still?'instant':'smooth'})
+ }
+ function detach(){attachedItems=[];recalc();show()}
+ $('#resetCheck').onclick=()=>{
+  answers.fill(-1);press(all('[data-grade]'),null);detach()
+ };
+ $('#clearItems').onclick=()=>{detach();$('#applyBrief').focus({preventScroll:true})};
+ add.onclick=attachAnswers;
+ document.addEventListener('wd:reset-check',()=>$('#resetCheck').click());
+ show()
+}
 
 
 $('#resetPlan').onclick=resetBrief;
