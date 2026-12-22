@@ -210,6 +210,7 @@ function include(on){
   outdoor:[['Trail launch','shopify-v1/first-light-sm','Outdoor gear','First light.','A bottle and cup in an alpine landscape'],['Running','speed-v1/trainer','Running shoes','Find your pace.','An orange running shoe'],['Travel kit','shopify-v1/bottle-ember','Hydration','Take it outside.','An orange reusable bottle']]
  };
  const people=['Alex','Sam','Jamie','Jules','Rowan','Quinn','Noor','Morgan','Casey','Ash','Sky','Reese'];
+ let spaces,view,access,filter,cycle;
  const groups={review:['Reviews','#ff8652'],team:['Team','#61e3c1'],billing:['Billing','#b7a0ff']};
  function starter(outdoor){
   const start=outdoor?[['Submitted three designs for review.','review',0,6],['Joined the outdoor workspace.','team',1,15],['Selected Starter.','billing',0,17]]:[['Published Poolside v2.','review',0,3],['Approved Courtyard v1.','review',1,12],['Selected Studio monthly.','billing',0,18],['Joined the design workspace.','team',2,21],['Uploaded Living space v1.','review',0,28],['Created the design workspace.','team',0,31]];
@@ -234,7 +235,7 @@ function include(on){
   let start=0;
   for(const [group,[title,tint]] of Object.entries(groups)){
    if(!owner()&&group!=='review')continue;
-   const count=data.filter(e=>e.group===group).length,end=start+count/data.length*100;
+   const count=data.filter(e=>e.group===group).length,end=start+count/Math.max(1,data.length)*100;
    if(count)parts.push(tint+' '+start+'% '+end+'%');start=end;
    const item=create('div',title);item.style.setProperty('--tint',tint);item.append(create('strong',count));legend.append(item)
   }
@@ -375,7 +376,7 @@ function include(on){
  };
  $('#goBilling').onclick=()=>{navigate('billing');$('[data-panel=billing]').focus({preventScroll:true})};
  all('[data-tier]').forEach((button,i)=>button.onclick=()=>{
-  const a=current();if(!owner()||a.users.length>prices[i][2])return;
+  const a=current();if(!owner()||a.users.length>prices[i][2]||(i===a.plan&&(i===0||cycle===a.cycle)))return;
   const msg='Selected '+prices[i][0]+(i===0?'':cycle==='month'?' monthly':' yearly')+'.';
   a.plan=i;a.cycle=cycle;record(msg,'billing');redraw(msg+' No charge was made.');$('#viewName').focus({preventScroll:true});
  });
