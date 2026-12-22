@@ -266,7 +266,8 @@ function include(on){
    }
   }
   const full=a.count>=tier[2];
-  set('#seatInfo',a.count+' of '+tier[2]+' seats used. '+(full?'Choose a larger plan or remove a sample reviewer.':'Add a sample reviewer to see your seat count change.'));
+  const hint=!full?'Add a sample reviewer to see your seat count change.':a.plan===0?'Choose Studio or Pro to add a reviewer.':a.plan===2?'Remove a sample reviewer to free a seat.':'Choose Pro or remove a sample reviewer to free a seat.';
+  set('#seatInfo',a.count+' of '+tier[2]+' seats used. '+hint);
   $('#memberAdd').disabled=full||!isOwner;
   all('[data-tier]').forEach((button,i)=>{
    const on=a.plan===i,over=a.count>prices[i][2];
@@ -275,7 +276,8 @@ function include(on){
    button.parentElement.classList.toggle('chosen',on);
   });
   set('#billingNote',tier[0]+' plan · $'+tier[1]+' per month for up to '+tier[2]+' people. '+(a.count>2?'Remove extra reviewers to fit a smaller plan.':'Change the plan to update the seat limit.'));
-  notice.textContent=message||(!isOwner?'Reviewers can make decisions and see activity. Only owners can manage the team and billing.':view==='reviews'?'Choose a design and approve it or ask for changes.':'');
+  const reviewHint=state===2?(isOwner?'Add a revision to send this design back for review.':'Switch to Owner to publish a revision.'):state===1?(approved===3?'All three designs are approved. See Activity for the full review history.':'This version is approved. Choose another design or reopen this one.'):'Choose a design and approve it or ask for changes.';
+  notice.textContent=message||(view==='reviews'?reviewHint:!isOwner?'Reviewers can make decisions and see activity. Only owners can manage the team and billing.':'');
  }
  function navigate(name){
   view=name;redraw();animateItem($('#'+view+'View'));
@@ -332,14 +334,17 @@ const model=$('#businessModel'),stagePick=$('#currentStage'),freeGoal=$('#goalTe
   const inputs=perSeat?[amount,accounts,seats]:[amount,accounts];
   for(const input of inputs)input.setAttribute('aria-invalid',String(!input.value||!input.validity.valid));
   const bad=inputs.find(i=>i.getAttribute('aria-invalid')==='true');
-  const x=$('#barGroup');x.replaceChildren();
+  const x=$('#barGroup'),result=$('#mrr');x.replaceChildren();
+  result.classList.remove('longTotal');
   if(bad){
    $('#mrr').textContent=$('#arr').textContent='—';
    $('#formula').textContent=bad===amount?'Enter a price from $1 to $10,000 with up to two decimal places.':'Enter a whole number of '+(bad===accounts?'accounts':'seats')+' from 1 to '+number(Number(bad.max))+'.';
    return;
   }
   const n=accounts.valueAsNumber,u=perSeat?seats.valueAsNumber:1,cents=Math.round(amount.valueAsNumber*100),monthly=cents*n*u/100;
-  $('#mrr').textContent=money(monthly);$('#arr').textContent=money(monthly*12);
+  result.textContent=money(monthly);
+  result.classList.toggle('longTotal',result.textContent.length>12);
+  $('#arr').textContent=money(monthly*12);
   $('#formula').textContent=number(n)+(n===1?' account':' accounts')+(perSeat?' × '+number(u)+(u===1?' seat':' seats'):'')+' × '+money(cents/100);
   for(const mos of [1,3,6,12]){
    const row=document.createElement('div'),period=document.createElement('span'),fill=document.createElement('i'),total=document.createElement('b');

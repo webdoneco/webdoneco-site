@@ -645,15 +645,17 @@ main>section:not(.running) :is(.traceCube,.signal i,.cloudOrbit b,.appFloat,.min
 .forecast{display:flex;flex-direction:column;justify-content:center;container-type:inline-size;gap:21px}
 .forecast small,.outlinePlan small,.scopeDeck small{font-size:12px;letter-spacing:.14em}
 #mrr{display:block;font:700 clamp(32px,13cqw,76px)/1.12 var(--heading);letter-spacing:-.06em;margin:11px 0 4px;overflow-wrap:anywhere}
+#mrr.longTotal{font-size:clamp(20px,9.2cqw,56px)}
 .forecast p{font-size:13px;color:#b0bfd5;line-height:1.6}
 #formula{font-size:16px;color:#e5e9f4}
 .calcLine{border-top:1px solid var(--border);padding-top:18px;font-size:15px;flex-wrap:wrap;gap:5px}
 .calcLine strong{font:700 clamp(21px,2vw,29px)/1.2 var(--heading);letter-spacing:-.04em;color:var(--teal);overflow-wrap:anywhere}
-#barGroup{display:grid;gap:10px}
-#barGroup>div{display:flex;align-items:center;gap:12px;font-size:13px;color:#cbd6ef}
+#barGroup{display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px}
+#barGroup>div{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;font-size:13px;color:#cbd6ef}
+@supports not (grid-template-columns:subgrid){#barGroup>div{grid-template-columns:auto 1fr auto;gap:8px}}
 #barGroup span{width:42px}
-#barGroup b{min-width:78px;text-align:right}
-#barGroup i{flex:1;border-radius:4px;background:#202e46}
+#barGroup b{min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
+#barGroup i{border-radius:4px;background:#202e46}
 #barGroup i:before{content:"";display:block;height:8px;border-radius:4px;width:var(--length);background:linear-gradient(to right,#ff632a,#ffab71)}
 /* Workflows and scope */
 .flowSelect{width:fit-content;margin-inline:auto}
