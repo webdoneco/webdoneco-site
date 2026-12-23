@@ -745,7 +745,7 @@ section:not(.running) :is(.sweep i,.tray,.haloSymbol i){animation-play-state:pau
 #appHero .kicker{line-height:1.5}
 .launchArt{aspect-ratio:1.15;container-type:inline-size}
 .orbFrame{position:absolute;width:114%;aspect-ratio:1;left:-6%;top:51%;transform:translateY(-50%);pointer-events:none}
-.orbFrame picture{mask-image:radial-gradient(ellipse closest-side at 50% 49%,#000 80%,transparent 108%);mix-blend-mode:lighten}
+.orbFrame picture{mask-image:radial-gradient(ellipse closest-side at 50% 49%,#000 77%,transparent 101%);mix-blend-mode:normal}
 .flight{position:absolute;inset:0;width:100%;overflow:visible}
 .flight path{stroke:#ffeeb3;stroke-width:3;stroke-dasharray:8 112;stroke-dashoffset:10;animation:orbitRay 4s infinite linear;filter:drop-shadow(0 0 5px #ff5f16)}
 .flight path+path{stroke-width:1.5px;animation-duration:3s;animation-delay:-1.6s}
@@ -1196,7 +1196,7 @@ main details[open]>summary .icon{transform:rotate(45deg)}
  .buyerSwitch{display:flex;flex-wrap:wrap;justify-content:center}
  .buyerSwitch button{flex:1 0 28%;border-radius:12px;padding:13px 8px;gap:7px}
  .auditHeading{grid-template-columns:1fr;position:relative}
- .auditHeading picture{width:105px;position:absolute;top:-14px;right:-9px;aspect-ratio:1}
+ .auditHeading picture{width:105px;position:absolute;top:-14px;right:0;aspect-ratio:1}
  .auditHeading h2{max-width:67%;font-size:clamp(35px,8.8vw,44px)}
  .auditHeading p{max-width:95%}
  .auditHeading .kicker{letter-spacing:.12em}
@@ -1321,3 +1321,10 @@ main details[open]>summary .icon{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){html:not(.motion-ok) :is(.workArt *,.city:before,.city:after,.flight path,.orbitTag,#promptGhost:after,.auditHeading img){animation:none!important}}
 @media(forced-colors:active){#appHero em{color:CanvasText}.flight{display:none}.ways button[aria-pressed=true]{outline:2px solid Highlight}}
 
+.miniGuide{display:none}
+@media(max-width:900px){
+ .miniGuide{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:5px 0;border-bottom:1px solid var(--border)}
+ .miniGuide a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#dae5fc;font-size:clamp(12px,3.3vw,15px);font-weight:700;letter-spacing:-.025em}
+ .miniGuide a:is(:hover,:focus-visible){color:var(--lit)}
+}
+@media(max-width:350px){.miniGuide a{font-size:11px}}
