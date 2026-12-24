@@ -513,7 +513,11 @@ main .btn.primary:hover{background:linear-gradient(110deg,#dc4e10,#c13904)}
 .editInputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .letterBox .editInputs{grid-template-columns:1.3fr 1fr}
 .editInputs>*,.inputs>*,.outlinePlan,.reportNote,.copy{min-width:0}
-:is(.letterBox,#wizard) :is(label,legend){font-size:14px;font-weight:700;display:block}
+:where(.letterBox,#wizard) :is(label,legend){font-size:14px;font-weight:700;display:block}
+.letterBox .linkField{margin-top:16px}
+.linkField span{font-weight:400;color:#c0cee7}
+#reviewLink[aria-invalid=true]{border-color:#ff9e6e}
+#linkNotice:not(:empty){display:block;margin-top:7px;color:#ffb692;font-size:14px}
 :is(.letterBox,#wizard) :is(input[type=text],select,textarea){margin-top:7px;background:#0b1426;border:1px solid #c5d8ff45;border-radius:11px;padding:13px 15px;font:400 16px/1.35 Inter,sans-serif;min-height:51px;width:100%;color:white}
 :is(.letterBox,#wizard) input::placeholder{color:#93a6c6}
 :is(.letterBox,#wizard) textarea{min-height:148px}

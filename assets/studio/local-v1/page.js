@@ -205,7 +205,7 @@ const guidance=[
 ];
 let term=0,point=12;
 const regionFor=i=>towns[i%5<2?0:i%5===2?1:2];
-const rowName=i=>streets[Math.floor(i/5)]+[' west',' north','',' south',' east'][i%5];
+const rowName=i=>streets[Math.floor(i/5)]+[' west end',' west','',' east',' east end'][i%5];
 const mapPoints=positions[0].map((_,i)=>{
  const el=document.createElement('button');
  el.type='button';
@@ -282,24 +282,38 @@ function renderPath(n){
  $('#reportP').textContent=p;animateItem($('.reportNote'))
 }
 connect('path',renderPath);renderPath(0);
+const reviewLink=$('#reviewLink');
 function review(){
  const brand=$('#bizName').value.trim()||'us',channel=$('#channel').value;
+ const raw=reviewLink.value.trim();
+ let valid=!raw;
+ if(raw){
+  try{
+   const url=new URL(raw);
+   valid=/^https:\/\//i.test(raw)&&!/[\s\\]/.test(raw)&&!url.username&&!url.password&&url.hostname.includes('.');
+  }catch{valid=false}
+ }
+ reviewLink.setAttribute('aria-invalid',String(!valid));
+ $('#linkNotice').textContent=valid?'':'Paste the full public link starting with https:// or leave this field blank.';
+ const link=raw&&valid?raw:'[Review link]';
  const versions={
-  sms:'Thanks for choosing '+brand+'. How was your experience? You can leave an honest Google review here: [Review link]',
-  msg:'Thanks for choosing '+brand+'. Would you share your experience in a Google review? Your feedback helps us improve.\n\n[Review link]',
-  email:'Subject: How was your experience with '+brand+'?\n\nHello,\n\nThank you for choosing '+brand+'. If you have a moment, we’d love to hear what went well and what we could improve. Share your experience in a Google review here:\n\n[Review link]\n\nThank you for your time.'
+  sms:'Thanks for choosing '+brand+'. How was your experience? You can leave an honest Google review here: '+link,
+  msg:'Thanks for choosing '+brand+'. Would you share your experience in a Google review? Your feedback helps us improve.\n\n'+link,
+  email:'Subject: How was your experience with '+brand+'?\n\nHello,\n\nThank you for choosing '+brand+'. If you have a moment, we’d love to hear what went well and what we could improve. Share your experience in a Google review here:\n\n'+link+'\n\nThank you for your time.'
  };
  $('#reviewText').textContent=versions[channel];
  $('#noteStatus').textContent='';$('#noteFallback').hidden=true
 }
 $('#bizName').oninput=review;
+reviewLink.oninput=review;
 $('#channel').onchange=review;
-$('#resetNote').onclick=()=>{$('#channel').selectedIndex=0;$('#bizName').value='';review()};
+$('#resetNote').onclick=()=>{$('#channel').selectedIndex=0;$('#bizName').value=reviewLink.value=$('#noteFallback').value='';review()};
 $('#copyNote').onclick=async()=>{
+ if(reviewLink.getAttribute('aria-invalid')==='true'){reviewLink.focus();return}
  const text=$('#reviewText').textContent;
  try{
   await navigator.clipboard.writeText(text);
-  if(text===$('#reviewText').textContent)$('#noteStatus').textContent='Copied. Replace [Review link] before sending.'
+  if(text===$('#reviewText').textContent)$('#noteStatus').textContent=reviewLink.value.trim()?'Copied with your review link.':'Copied. Replace [Review link] before sending.'
  }catch{
   const area=$('#noteFallback');area.value=text;area.hidden=false;area.select();
   $('#noteStatus').textContent='Select and copy the text below.'
