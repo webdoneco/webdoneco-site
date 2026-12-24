@@ -187,6 +187,7 @@ function include(on){
  brief.hidden=!on;note.required=!on;note.setCustomValidity('');
  $('#messageTitle').textContent=on?'Anything else? (optional)':'What do you need?';
  $('#included').textContent=on?draft:'';
+ note.placeholder=on?'Website URL, priority page or questions (optional)':'For example, our service page gets clicks but few enquiries.';
  $('#howChat').hidden=!on;
  chat.href=on?baseChat+'?text='+encodeURIComponent('Hello WebDone Co., I’d like to discuss this project.\n\n'+draft):baseChat;
  chat.querySelector('span').textContent=on?'Review brief in WhatsApp':'Chat on WhatsApp';
@@ -272,6 +273,9 @@ function recalc(){
  $('#prepItems').replaceChildren(...list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  if(attachedItems.length)$('#planSummary').textContent+='\n\nSelf-assessment\n'+attachedItems.join('\n');
  draft=[service+' · '+price,...items,...(attachedItems.length?['','Self-assessment',...attachedItems]:[]),'','Review priorities',...list.map(t=>'• '+t)].join('\n');
+ if(['basic','deep'].includes(plan.value)&&!site&&!market&&!buyerQuery.value.trim()&&!attachedItems.length&&priority.value==='unknown'&&goal==='Enquiries'){
+  draft=service+' · '+price+'\n'+(plan.value==='deep'?'Technical review, keyword and competitor research and a 30-day action plan. Fixes quoted separately.':'Homepage and one priority page, indexing checks and next steps.');
+ }
  $('#copyStatus').textContent='';$('#manualCopy').hidden=true;
  if(!brief.hidden)include(site!==null);
  document.dispatchEvent(new Event('wd:plan'));
@@ -282,7 +286,25 @@ function validBrief(e){
 }
 for(const b of [attach,$('#savePlan'),$('#copyPlan')])b.addEventListener('click',validBrief);
 for(const el of all('#wizard input,#wizard select'))el.addEventListener(el.type==='text'?'input':'change',recalc);
-for(const link of all('[data-pick]'))link.onclick=()=>{plan.value=link.dataset.pick;recalc()};
+// Audit links work both from the overview and within this page.
+function selectAudit(hash){
+ const kind=hash==='#request-deep-audit'?'deep':hash==='#request-basic-audit'?'basic':'';
+ if(!kind)return;
+ plan.value=kind;
+ recalc();
+ if(cleanPage()===null){addr.focus();return false}
+ include(true);
+ return true;
+}
+function followHash(){
+ if(location.hash==='#sample-plan')$('#sample-plan').open=true;
+ if(selectAudit(location.hash))$('#partnerForm').scrollIntoView({block:'start',behavior:'instant'});
+}
+window.addEventListener('hashchange',followHash);
+for(const link of all('[data-pick]'))link.onclick=e=>{
+ if(link.hash==='#planner'){plan.value=link.dataset.pick;recalc();return}
+ if(!selectAudit(link.hash))e.preventDefault()
+};
 for(const link of all('[data-focus],[data-interest]'))link.onclick=()=>{
  const value=link.dataset.focus||link.dataset.interest;
  priority.value=value;
@@ -525,6 +547,7 @@ form.addEventListener('submit',async e=>{
 // Validate cross-field rules and native email/required constraints together on each attempt.
 form.noValidate=true;
 form.hidden=false;
+followHash();
 if(!production)report('demo','Preview only. This form won’t send a message.');
 
 

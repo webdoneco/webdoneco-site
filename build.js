@@ -819,7 +819,7 @@ function build() {
     '- [Custom web app development](' + SITE_URL + '/custom-development) — client portals, internal dashboards and API integrations.',
     '- [SaaS development](' + SITE_URL + '/saas-development)',
     '- [Telegram bots](' + SITE_URL + '/#telegram)',
-    '- [SEO and AI search](' + SITE_URL + '/#searchH) — SEO, AEO and GEO.',
+    '- [SEO and AI search](' + SITE_URL + '/seo-services) — SEO, AEO, GEO and AI search services.',
     '- [Paid advertising](' + SITE_URL + '/#campaigns) — Google Ads and Meta Ads.',
     '- [AI and automation](' + SITE_URL + '/#automationH) — workflows, CRM integrations and follow-up.',
     '- [Website care](' + SITE_URL + '/website-maintenance)',
