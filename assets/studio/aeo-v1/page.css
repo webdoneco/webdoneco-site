@@ -887,3 +887,27 @@ main>section:not(.running) :is(.aeArt *,.motif *,.aeDisc *),main>section:not(.ru
 }
 html:not(.ready) :is(.aTabs,#nextBuyer,.queryPath,.choices,#explain,.checkBar){display:none}
 @media(forced-colors:active){.aTabs button[aria-pressed=true]{border-color:Highlight}}
+.motif:before{transform:scaleY(1.18)}
+.motif:after{margin:auto;inset:50% auto auto 50%;transform:translate(-50%,-50%) rotate(-18deg)}
+.devCopy p{text-wrap:pretty}
+
+#checks .choices{grid-template-columns:minmax(0,1fr);margin:0}
+#checks .choices button,#checks .choices button>span,.evidence>div,.checkBar,.composeFields,.targetCopy,#report .aTabs button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){.evidence{padding:14px 13px;gap:9px}.choices button{padding:12px 11px;gap:10px}.checkBar{flex-wrap:wrap}}
+
+#checks .choices button{justify-content:start;font:400 15px/1.5 Inter,sans-serif}
+#checks .choices button.correct{color:#c1ffee;background:#163539;border-color:#63eaca98}
+#checks .choices button.incorrect{color:#ffd5c2;background:#482925;border-color:#ff8755ab}
+@media(max-width:800px){
+ .aeDisc{right:11.75%}
+ .fromBuyer h3{max-width:74%}
+}
+@media(max-width:600px){#checks .choices button{font-size:14px}}
+@media(max-width:440px){.aeDisc{display:none}.fromBuyer h3{max-width:100%}}
+
+#liveRewrite .nextLine{width:auto;flex-wrap:wrap;gap:7px 12px}
+.nextLine .copyLabel{color:#b9c6da;font-size:13px;font-weight:400}
+.nextLine #nextCopy{quotes:'“' '”'}
+.devCopy p{max-width:480px}
+@media(max-width:800px){.devCopy p{text-wrap:balance}}
+
