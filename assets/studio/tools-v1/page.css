@@ -553,7 +553,7 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 .devHero .duo{grid-template-columns:1.12fr 1fr;gap:0;min-height:clamp(563px,47vw,745px);padding-block:18px 26px}
 .devHero:before{mask-image:radial-gradient(ellipse at 75% 48%,#000 38%,transparent 79%)}
 .toolArt{position:relative;isolation:isolate;width:100%;max-width:670px;aspect-ratio:1;container-type:inline-size;margin:auto}
-.toolArt:before{content:"";position:absolute;inset:4% -6%;background:radial-gradient(ellipse at 48% 42%,#2c67c942 15%,transparent 69%),radial-gradient(ellipse at 50% 68%,#ff662846,transparent 58%)}
+.toolArt:before{content:"";position:absolute;inset:0;mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%);background:radial-gradient(ellipse at 48% 42%,#2c67c942 15%,transparent 69%),radial-gradient(ellipse at 50% 68%,#ff662846,transparent 58%)}
 .toolArt picture,.btRings{position:absolute;inset:0;width:100%}
 .btRings{stroke-width:1.6;overflow:visible}
 .btRings>ellipse,.btRail i:before{filter:drop-shadow(0 0 5px #ff6b35)}
@@ -563,7 +563,7 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 .toolArt>span{position:absolute;display:flex;align-items:center;gap:1.7cqw;border-radius:2.5cqw;background:linear-gradient(130deg,#263752,#10192b 88%);border:1px solid #adc8ff54;box-shadow:0 15px 28px #060a156e,inset 1px 2px 1px #ffffff12;font:700 clamp(13px,3.2cqw,23px)/1.25 var(--heading);padding:2.25cqw 3cqw;letter-spacing:-.027em;animation:btHover 4s ease-in-out infinite alternate;text-align:left}
 .toolArt .icon{font-size:4.6cqw;color:#ff965e}
 .toolArt small{display:block;text-transform:none;letter-spacing:.01em;font:400 .72em/1.64 Inter,sans-serif;color:#cfdeed}
-.btEntry{left:0;top:20%;rotate:-4deg}
+.btEntry{left:1%;top:20%;rotate:-4deg}
 .toolArt .btCharge{bottom:16%;right:1%;animation-delay:-2s}
 .btCharge .icon{padding:.15em;background:#57e0c5;color:#0e1c29;border-radius:50%;height:1.1em;width:1.1em}
 .toolArt .btMini{right:5%;top:21%;rotate:7deg;animation-delay:-1.4s;padding:2.1cqw}
@@ -791,10 +791,12 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
  .btSearch .btField{margin-top:15px}
  .btSearch .btEditor>.softAction{margin-top:10px}
  .btEditor textarea{font-size:16px}
+ .btGlass .pills button{min-height:44px}
  .btGlass{gap:18px;padding:24px 0}
  .btLower{margin-top:21px}
  .demoTop>span{font-size:15px}
- .demoTop button span{display:none}
+ .demoTop button span,.demoTop>span>span,.demoTop>span>i{display:none}
+ .demoTop>span{gap:9px;white-space:nowrap}
  .demoTop button{font-size:13px}
  .demoTop img{width:23px;height:23px}
  .demoTop span{gap:6px}
@@ -845,7 +847,7 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 @media(max-width:369px){
  .demoTop i{margin-inline:3px}
  .demoTop>span{font-size:13px}
- .demoTop img{display:none}
+ .demoTop img{width:21px;height:21px}
  .colours>div{gap:6px}
  .demoTop{gap:5px}
  .btUses article{grid-template-columns:35px auto;gap:11px}

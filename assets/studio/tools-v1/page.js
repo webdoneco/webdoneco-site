@@ -208,7 +208,7 @@ function showInk(){
  const text=mark.value.trim();
  const imprint=$('#inkName');
  imprint.textContent=text;
- imprint.style.fontSize=Math.min(6.2,52/Math.max(1,Array.from(text).length))+'cqw';
+ imprint.style.fontSize=Math.min(6.2,42/Math.max(1,Array.from(text).length))+'cqw';
 }
 function printQuote(){
  const base=qty*rates[qty],back=second.checked?100*qty:0,fee=rush.checked?4000:0;
