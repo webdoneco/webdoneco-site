@@ -833,6 +833,7 @@ function build() {
     '- [Paid advertising](' + SITE_URL + '/google-meta-ads) — Google Ads and Meta Ads management, creative testing and conversion tracking.',
     '- [AI and automation](' + SITE_URL + '/ai-workflow-automation) — AI agents, n8n workflows, CRM integrations and follow-up.',
     '- [CRM setup and integrations](' + SITE_URL + '/crm-solutions) — sales pipelines, data migration, follow-up reminders and reporting.',
+    '- [Custom business tools](' + SITE_URL + '/online-tools) — price calculators, quote forms, booking requests and internal dashboards.',
     '- [Website care](' + SITE_URL + '/website-maintenance)',
     '- [Website fixes](' + SITE_URL + '/website-fixes)',
     '- [White-label agency partnerships](' + SITE_URL + '/white-label-partnerships) — web development, SEO, advertising and automation under your agency brand.',
