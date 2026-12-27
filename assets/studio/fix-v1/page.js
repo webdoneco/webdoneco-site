@@ -282,7 +282,11 @@ connect('example',loadExample);
 connect('version',key=>version(key));
 connect('color',key=>{paint(key);tested=false;result()});
 $('#resetDemo').onclick=()=>{setPressed('example','store');loadExample('store')};
-$('#changeVersion').onclick=()=>version(after?'before':'after');
+$('#changeVersion').onclick=()=>{
+ version(after?'before':'after');
+ const shouldReveal=statusBox.getBoundingClientRect().top<bar.getBoundingClientRect().bottom;
+ if(mobile.matches&&shouldReveal)statusBox.scrollIntoView({block:'center',behavior:still?'instant':'smooth'});
+};
 all('[data-test]').forEach(el=>el.onclick=()=>{tested=true;result()});
 loadExample('store');
 
@@ -311,7 +315,10 @@ function publicPage(){
 
 
 
+function needsDetail(){return (!job.value||job.value==='other')&&!idea.value.trim()}
 function recalc(){
+ put('detailAlert','');
+ put('desireHint',job.value==='other'?'(required for other issues)':'(optional)');
  const url=publicPage();
  const valid=url!==null;
  addr.setAttribute('aria-invalid',String(!valid));
@@ -322,13 +329,13 @@ function recalc(){
   impact.value==='sales'?'Is there another way for customers to order or get in touch?':job.value==='security'?'Has your hosting provider already contacted you?':impact.value==='everyone'?'Which hosting provider manages the site?':'What steps can we repeat to see the problem?',
   since.value==='repeat'?'What was different the last time it worked?':site.value==='wp'||site.value==='woo'?'Did a plugin, theme or hosting change recently?':site.value==='shop'?'Was a theme or app changed recently?':'When did it last work as expected?'
  ];
- const subject=job.value==='other'?'Other website issue':selected(job);
+ const subject=!job.value&&!idea.value.trim()?'Your repair brief':!job.value||job.value==='other'?'Other website issue':selected(job);
  put('planTitle',subject);
- put('planSummary',summary.join('\n'));
+ put('planSummary',needsDetail()?'Choose a problem above or describe what your visitors see. We’ll build the request here.':summary.join('\n'));
  $('#prepItems').replaceChildren(...questions.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));
  draft=['Website repair · '+subject,...summary].join('\n');
  $('#manualCopy').hidden=true;put('copyStatus','');
- if(!brief.hidden)include(valid);
+ if(!brief.hidden)include(valid&&!needsDetail());
  document.dispatchEvent(new Event('wd:plan'));
 }
 for(const el of all('#wizard input,#wizard select,#desired'))el.addEventListener(el.tagName==='SELECT'?'change':'input',recalc);
@@ -340,8 +347,12 @@ function useIssue(key){
 for(const el of all('[data-pick]'))el.onclick=()=>useIssue(el.dataset.pick);
 $('#sameIssue').onclick=()=>useIssue(example);
 for(const el of [attach,$('#copyPlan'),$('#savePlan')])el.addEventListener('click',e=>{
- if(publicPage()!==null)return;
- e.preventDefault();e.stopImmediatePropagation();addr.focus();
+ const valid=publicPage()!==null;
+ if(valid&&!needsDetail())return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!valid){addr.focus();return}
+ put('detailAlert',job.value==='other'?'Please describe the issue in a few words.':'Choose an issue or add a short description first.');
+ (job.value==='other'?idea:job).focus();
 },true);
 function resetBrief(){
  job.selectedIndex=site.selectedIndex=impact.selectedIndex=since.selectedIndex=0;

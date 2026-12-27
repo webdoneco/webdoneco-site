@@ -553,7 +553,7 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 .devHero{background:radial-gradient(ellipse at 78% 53%,#1d3556,transparent 53%),linear-gradient(130deg,#0d1526,#090f1d 85%)}
 .devHero:before{mask-image:radial-gradient(ellipse at 75% 50%,#000 25%,transparent 74%)}
 .devHero .duo{min-height:clamp(548px,46vw,705px);grid-template-columns:1fr 1.06fr;gap:0;padding-block:15px 18px}
-.devCopy p{max-width:485px}
+.devCopy p{max-width:485px;text-wrap:pretty}
 .devCopy a.heroNote{color:#d3dded;font-size:clamp(13px,1.04vw,16px)}
 .devCopy a.heroNote:hover{color:var(--lit)}
 .fxArt{position:relative;aspect-ratio:660/640;width:100%;max-width:700px;margin:auto;container-type:inline-size}
@@ -655,8 +655,8 @@ html:not(.ready) .fxCards article{display:block!important;grid-area:auto;border-
 .fxResult{padding:15px 5%;gap:14px;border-top:1px solid #c5d4e8;min-height:max(94px,19cqw);background:#f2f6fd}
 .fxResult[data-result=fault]{background:#fff0e8}
 .fxResult[data-result=ok]{background:#e0fbf3}
-.fxStamp{height:clamp(42px,12cqw,60px);width:clamp(42px,12cqw,60px);flex-shrink:0;background:white;color:#275b9f;border:1px solid #c9d6e6;border-radius:25%}
-#fxCart{display:block;max-width:90%;height:100%;object-fit:contain}
+.fxStamp{grid-template: minmax(0,1fr) / minmax(0,1fr);overflow:hidden;height:clamp(42px,12cqw,60px);width:clamp(42px,12cqw,60px);flex-shrink:0;background:white;color:#275b9f;border:1px solid #c9d6e6;border-radius:25%}
+#fxCart{display:block;min-width:0;min-height:0;width:91%;height:91%;object-fit:contain}
 #fxDot{display:flex;font-size:19px}
 [data-result=fault] #fxDot{color:#b83206}
 [data-result=ok] #fxDot{color:#057454}
@@ -720,6 +720,8 @@ html:not(.ready) .fxCards article{display:block!important;grid-area:auto;border-
 .fxReceipt dd{margin:0;color:#d6e1f0}
 #saveRecord{margin-top:18px}
 .planHead{justify-content:space-between;gap:12px;flex-wrap:wrap}
+#detailAlert:empty{display:none}
+#detailAlert{color:#ffb68c;font-size:14px;line-height:1.5;margin-top:-12px}
 #desired{resize:vertical;min-height:92px}
 #fxPrivacy{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.55}
 #fxPrivacy .icon{color:var(--mint);margin-top:2px}
@@ -751,7 +753,7 @@ html:not(.ready) .fxCards article{display:block!important;grid-area:auto;border-
  .fxReadout .fxProof{gap:10px}
  .fxProof>span{width:36px;height:36px}
  .fxTypes article>span{font-size:10px}
- .fxCard dl{margin-top:14px}
+ .fxCards dl{margin-top:14px}
 }
 @media(max-width:950px){
  .fxModes .icon{display:none}
