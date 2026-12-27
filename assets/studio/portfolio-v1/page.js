@@ -167,10 +167,10 @@ const reel=$('.pfReel'),play=$('#pfPlay'),showroom=$('#showroom');
 let current=0,playing=!still,inSight=true,advance,pointerOver=false,hasFocus=false;
 function schedule(){
  clearTimeout(advance);
- const go=playing&&!still&&inSight&&!pointerOver&&!hasFocus&&!document.hidden&&!showroom.open;
- play.setAttribute('aria-label',playing&&!still?'Pause slideshow':'Play slideshow');
+ const go=playing&&inSight&&!pointerOver&&!hasFocus&&!document.hidden&&!showroom.open;
+ play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
  play.title=play.getAttribute('aria-label');
- play.querySelector('use').setAttribute('href',playing&&!still?'#wd5-pause':'#wd5-play');
+ play.querySelector('use').setAttribute('href',playing?'#wd5-pause':'#wd5-play');
  reel.classList.remove('pfRunning');
  if(go){
   void reel.offsetHeight;
@@ -199,7 +199,7 @@ $('.pfNow').onclick=()=>slides[current].querySelector('button').click();
 $('#pfPrev').onclick=()=>rotateTo(current-1,true);
 $('#pfNext').onclick=()=>rotateTo(current+1,true);
 play.onclick=()=>{
- if(still){pause.click();playing=true}else playing=!playing;
+ playing=!playing;
  hasFocus=false;pointerOver=false;schedule();
 };
 reel.addEventListener('keydown',e=>{

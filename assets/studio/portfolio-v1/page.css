@@ -30,7 +30,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--pfLight)}
 .pfReel{position:relative;text-align:center;isolation:isolate}
 .pfDeck{width:100%;aspect-ratio:1.62;position:relative;display:grid;place-items:center;touch-action:pan-y pinch-zoom;isolation:isolate}
 .pfDeck:before,.pfDeck:after{content:"";position:absolute;z-index:-1;pointer-events:none}
-.pfDeck:before{inset:-27% -23%;background:radial-gradient(ellipse at 75% 60%,#ff793447,transparent 44%),radial-gradient(ellipse at 24% 48%,#3b7eff44,transparent 47%)}
+.pfDeck:before{inset:-27% -23%;mask-image:radial-gradient(ellipse closest-side,#000 52%,transparent 100%);background:radial-gradient(ellipse at 75% 60%,#ff793447,transparent 44%),radial-gradient(ellipse at 24% 48%,#3b7eff44,transparent 47%)}
 .pfDeck:after{inset:89% 0 -5%;background:radial-gradient(ellipse at center,#fe662d82,transparent 63%);filter:blur(15px)}
 .pfOrbit{inset:-26% 4%;position:absolute;pointer-events:none;z-index:-1;mask-image:linear-gradient(transparent 0%,#000 23%,#000 80%,transparent)}
 .pfOrbit i{position:absolute;inset:0;aspect-ratio:1;margin:auto;border-radius:100%;border:1px solid #94b8ff40}
@@ -50,7 +50,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--pfLight)}
 .pfChrome i{width:7px;height:7px;border-radius:50%;background:#ff8049;box-shadow:12px 0 #f9c870,24px 0 #62dfc4}
 .pfChrome .icon{width:15px;height:15px}
 .pfChrome b{font-weight:400;letter-spacing:.008em}
-.pfScreen{position:relative;aspect-ratio:1.55;overflow:hidden;background:#0c172d;border-radius:0 0 10px 10px}
+.pfScreen{display:block;position:relative;aspect-ratio:1.55;overflow:hidden;background:#0c172d;border-radius:0 0 10px 10px}
 .pfScreen img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .pfScreen.framed img{max-width:none;position:absolute;inset:0;width:840px;height:473px;transform-origin:0 0;transform:var(--projection);object-fit:fill}
 .pfPlayer{justify-content:center;gap:12px;margin:clamp(26px,3.4vw,52px) auto 0;width:fit-content;position:relative}
@@ -70,6 +70,8 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--pfLight)}
 .motion-ok .pfInView .pfOrbit i{animation:pfRotate 60s linear infinite}
 .motion-ok .pfInView .pfOrbit i:nth-child(2){animation-duration:33s;animation-direction:reverse}
 .motion-ok .pfInView .pfOrbit i:nth-child(3){animation-duration:44s}
+
+.pfReel:not(.pfRunning) .pfOrbit i{animation-play-state:paused}
 
 /* Project gallery */
 .pfTools{justify-content:space-between;gap:18px;margin-bottom:30px;border-bottom:var(--pfLine)}
