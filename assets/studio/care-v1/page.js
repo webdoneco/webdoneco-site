@@ -196,7 +196,7 @@ const put=(key,text)=>{$('#'+key).textContent=text};
 const selected=el=>el.selectedOptions[0].textContent;
 const tests={
  store:{
-  mock:['Your order','Delivery','Standard','Place order','Order accepted','Confirmation received'],
+  mock:['Your order','Delivery','Standard','Try checkout','Order accepted','Confirmation received'],
   run:[
    ['Can a shopper pay?','The basket loads. Try placing a sample order to check whether delivery and payment still work together.','Page loaded. No test order yet.'],
    ['Delivery is missing','An updated shipping rule excluded the test address. A shopper can add the bag but cannot place the order.','No delivery method available.'],
@@ -205,7 +205,7 @@ const tests={
   ],failure:1
  },
  form:{
-  mock:['Contact us','Send to','Sales team','Send enquiry','Entry saved','Inbox receives email'],
+  mock:['Contact us','Send to','Sales team','Test enquiry','Entry saved','Inbox receives email'],
   run:[
    ['Does sales get the lead?','A visitor can see the form. Submit a sample enquiry and check the saved entry and the notification.','Contact form loaded.'],
    ['The inbox is empty','The form showed a thank-you message and saved an entry. The notification still points to an old inbox.','Message saved. Email missing.'],
@@ -214,7 +214,7 @@ const tests={
   ],failure:2
  },
  book:{
-  mock:['Book a time','Calendar','Consultations','Book this slot','Slot reserved','Calendar matches'],
+  mock:['Book a time','Calendar','Consultations','Test booking','Slot reserved','Calendar matches'],
   run:[
    ['Is the slot reserved?','Try a sample booking and check whether the calendar shows the same appointment time as the booking page.','Available times loaded.'],
    ['Two different times','The booking screen showed 10 am, but the calendar recorded 11 am. The calendar connection used a different time zone.','Calendar shows 11 am, not 10 am.'],
@@ -237,11 +237,12 @@ function drawCheck(){
   li.dataset.check=state;li.setAttribute('aria-label',li.textContent+' — '+state);
  });
  run.querySelector('span').textContent=['Run sample test','Try the fix','Run test again','Restart test'][step];
+ if(step)put('mockStep',run.querySelector('span').textContent);
  animateItem($('.maOutcome'));animateItem($('#testTitle'));
 }
 function resetCheck(){step=0;drawCheck()}
 connect('scene',key=>{scene=key;resetCheck()});
-run.onclick=()=>{step=(step+1)%4;drawCheck()};
+$('.maPreviewAction').onclick=run.onclick=()=>{step=(step+1)%4;drawCheck()};
 $('#resetCheck').onclick=resetCheck;
 drawCheck();
 

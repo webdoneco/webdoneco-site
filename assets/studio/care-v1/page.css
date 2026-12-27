@@ -601,7 +601,9 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 .mockCard strong{font:700 clamp(17px,1.37vw,21px)/1.3 var(--heading);letter-spacing:-.03em}
 .mockPair{border-top:1px solid #25384e24;padding:16px 0;color:#425372}
 .mockPair strong{color:#15253f}
-.maPreviewAction{border-radius:10px;justify-content:center;padding:14px;color:#fff;background:#172e52;font-weight:700;font-size:15px}
+.planHead{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.maPreviewAction{width:100%;cursor:pointer;border-radius:10px;justify-content:center;padding:14px;color:#fff;background:#172e52;font-weight:700;font-size:15px}
+.maPreviewAction:hover,.maPreviewAction:focus-visible{background:#21497e;outline-color:#26558f}
 .maPreviewAction .icon{order:2;width:16px}
 .maOutcome{justify-content:center;text-align:center;line-height:1.5;margin-top:18px;font-size:13px;color:#314a6b;gap:9px;min-height:38px;background:#e2edf9;border-radius:10px;padding:10px}
 #statusDot{width:7px;height:7px;flex-shrink:0;border-radius:50%;background:currentColor}
