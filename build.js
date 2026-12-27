@@ -845,6 +845,7 @@ function build() {
     '',
     '## Work and planning',
     '',
+    '- [About WebDone Co.](' + SITE_URL + '/about) — how we work with businesses and agency partners, selected projects and our website launch checklist.',
     '- [Portfolio](' + SITE_URL + '/portfolio)',
     '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — estimate the enquiries needed for a monthly client goal.',
     '- [Project planner](' + SITE_URL + '/#planner) — prepare a brief before requesting a quote.',
