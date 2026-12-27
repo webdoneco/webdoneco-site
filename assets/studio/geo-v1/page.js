@@ -283,7 +283,11 @@ function checkText(){
  put('geLinkValue',count?count+' distinct '+(count===1?'page':'pages')+' on '+host+' or its subdomains.':'No matching URL starting with https://, http:// or www.');
  addResult.hidden=false;truth.disabled=false;animateItem($('#geOutcome'));
 }
-$('#geRun').onclick=checkText;
+$('#geRun').onclick=()=>{
+ checkText();
+ if(checked&&matchMedia('(max-width:800px)').matches&&$('#geLinkRow').getBoundingClientRect().bottom>innerHeight)
+  $('#geOutcome').scrollIntoView({block:'start',behavior:still?'instant':'smooth'});
+};
 for(const field of [brand,domain,answer])field.addEventListener('input',clearResult);
 $('#geReset').onclick=()=>{brand.value=domain.value=answer.value='';clearResult();brand.focus()};
 $('#geFill').onclick=()=>{

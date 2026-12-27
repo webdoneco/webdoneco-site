@@ -889,3 +889,14 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
  .geEntry .geToolHead{flex-direction:column;align-items:flex-start;gap:0}
  .geTypes article>span{font-size:9px}
 }
+
+/* Keep accordion controls inside their rows, including when open. */
+.geEngines summary{padding-right:14px}
+.geRows summary{padding-right:10px}
+.geEngines summary>.icon,.geRows summary>.icon{flex:none}
+.geEngines details summary span .icon:last-child{margin:0;width:1em;height:1em;transform:none;color:inherit}
+#wizard .planHead{justify-content:space-between;gap:10px;flex-wrap:wrap}
+#wizard .inputs textarea::placeholder{color:#93a6c6}
+#geOutcome{scroll-margin-top:95px}
+@media(max-width:400px){#wizard .planHead h3{font-size:20px}}
+
