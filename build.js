@@ -93,6 +93,7 @@ function getPageSeoMeta(fileName) {
     'crm-solutions.html',
     'pos-software.html',
     'online-tools.html',
+    'telegram-bots.html',
     'portfolio.html',
   ].includes(fileName)) {
     return { loc: `/${fileName}`, priority: '0.8', changefreq: 'monthly' };
@@ -167,6 +168,7 @@ const ACTIVE_SERVICES_PAGES = [
   'crm-solutions.html',
   'pos-software.html',
   'online-tools.html',
+    'telegram-bots.html',
 ];
 
 function log(msg) {
@@ -826,7 +828,7 @@ function build() {
     '- [Website speed optimization](' + SITE_URL + '/speed-optimization) — site performance audits, Core Web Vitals and implementation.',
     '- [Custom web app development](' + SITE_URL + '/custom-development) — client portals, internal dashboards and API integrations.',
     '- [SaaS development](' + SITE_URL + '/saas-development)',
-    '- [Telegram bots](' + SITE_URL + '/#telegram)',
+    '- [Telegram bot development](' + SITE_URL + '/telegram-bots) — lead intake, support, order updates and team approvals.',
     '- [SEO and AI search](' + SITE_URL + '/seo-services) — SEO, AEO, GEO and AI search services.',
     '- [Local SEO](' + SITE_URL + '/local-seo) — Google Business Profile, local listings, location pages and reporting.',
     '- [Answer engine optimization](' + SITE_URL + '/aeo-services) — customer question research, answer writing and verification.',
