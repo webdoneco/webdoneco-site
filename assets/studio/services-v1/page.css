@@ -327,8 +327,8 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--svText)}
  .svReports .actions,.svReports article>a{margin-top:auto}
  .svAuditHead>span{display:none}
  .svTwin{position:relative}
- .svTwin .svCopy{z-index:1;max-width:62%}
- .svRings{position:absolute;right:-5%;width:45%;align-self:center}
+ .svTwin .svCopy{z-index:1;max-width:58%}
+ .svRings{position:absolute;right:2%;width:38%;align-self:center}
  .svFields{grid-template-columns:1fr 1fr}
  .svShort{margin-top:22px}
 }
