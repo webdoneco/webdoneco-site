@@ -143,6 +143,7 @@ let busy=false;
 
 function dirty(){
  if(busy)return;
+ for(const field of form.querySelectorAll('input,textarea'))field.setCustomValidity('');
  send.innerHTML=original;
  send.disabled=false;
  status.textContent=production?'':preview;
@@ -161,6 +162,7 @@ function render(){
  const count=selected.size;
  all('[data-save]').forEach(buttonState);
  tray.hidden=!count;
+ $('#svReview').hidden=!count;
  $('.svTotal').textContent=count+' service'+(count===1?'':'s');
  empty.hidden=!count;
  $('#svEmptyHint').hidden=!!count;
@@ -257,6 +259,7 @@ function showResults(){
   count+=tally;
  }
  $('.svIndex').classList.toggle('svSingle',all('.svGroup:not([hidden])').length===1);
+ $('.svIndex').classList.toggle('svSearching',words.length>0);
  $('#svMatch').textContent=count+' service'+(count===1?'':'s');
  $('#svNone').hidden=count!==0;
  clear.hidden=!query.value;

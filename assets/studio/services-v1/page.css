@@ -77,6 +77,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--svText)}
 .svAdvice .actions{margin-top:19px;gap:23px}
 .svCollect{justify-content:center;gap:7px;background:#0c1629a3;color:#dbe9ff;border:1px solid #8196b669;border-radius:10px;min-height:42px;min-width:42px;font-size:14px;font-weight:700}
 .svAdvice .svCollect{padding:0 15px}
+#svReview{align-self:flex-start;margin-top:8px;min-height:44px;color:var(--svMint)}
 .svCollect:hover{border-color:#ff965f;color:#ff965f}
 .svCollect[aria-pressed=true]{border-color:#72e8cf92;color:var(--svMint);background:#113135}
 .svControls{flex-wrap:wrap;justify-content:space-between;gap:15px}
@@ -204,7 +205,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--svText)}
 .svQs details:last-child{border-bottom:var(--svLine)}
 .svQs summary{list-style:none;justify-content:space-between;gap:22px;padding:25px 0;cursor:pointer;font:700 clamp(19px,1.6vw,24px)/1.25 var(--heading);letter-spacing:-.032em}
 .svQs summary::-webkit-details-marker{display:none}
-.svQs summary .icon{color:#ff8857;width:1.05em;height:1.05em;transition:.3s}
+.svQs summary .icon{color:#ff8857;width:1.05em;height:1.05em;transition:.3s;margin-right:7px;flex:none}
 .svQs summary:hover,.svQs details[open] summary{color:var(--svHot)}
 .svQs details[open] summary .icon{transform:rotate(45deg)}
 .svQs p{font-size:16px;margin:-7px 5% 10px 0}
@@ -254,6 +255,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--svText)}
 
 @media(min-width:951px){
  .svIndex{align-items:stretch}
+ .svIndex.svSearching{align-items:start}
  .svGroup{display:flex;flex-direction:column}
  .svGroup ul{display:grid;flex:1;grid-auto-rows:1fr}
 }
