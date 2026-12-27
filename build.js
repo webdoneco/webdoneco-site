@@ -60,6 +60,7 @@ const ASSETS_DIST_DIR = path.join(DIST_DIR, 'assets');
 const TOOLS_SRC_DIR = path.join(__dirname, 'tools');
 const TOOLS_DIST_DIR = path.join(DIST_DIR, 'tools');
 
+const guides = require('./src/templates/guides.js');
 const SITE_URL = 'https://webdoneco.com';
 
 function xmlEscape(str) {
@@ -128,8 +129,8 @@ function generateSitemap(pageFiles, blogPosts) {
     urls.push({
       loc: `/blog/${post.slug}.html`,
       priority: '0.6',
-      changefreq: 'never',
-      lastmod: post.date,
+      changefreq: 'monthly',
+      lastmod: post.meta.updated || post.date,
     });
   }
 
@@ -481,6 +482,7 @@ function readAllBlogPosts() {
 
     posts.push({
       sourceFile: fileName,
+      meta: data,
       title: data.title,
       slug: data.slug,
       date: data.date, // YYYY-MM-DD
@@ -488,14 +490,14 @@ function readAllBlogPosts() {
       category: data.category || 'General',
       excerpt: data.excerpt || '',
       image: (data.image || 'assets/images/blog-default.jpg').replace(/^\/+/, ''),
-      readTime: data.readTime || '5 min read',
+      readTime: data.readTime || Math.max(1, Math.ceil(body.trim().split(/\s+/).length / 225)) + ' min read',
       contentHtml,
       toc,
     });
   }
 
   // Newest first
-  posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+  posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
   return posts;
 }
 
@@ -524,50 +526,10 @@ function build() {
     log(`✔ Found ${blogPosts.length} blog post(s) in content/blog/`);
   }
 
-  // Build the HTML for blog post cards used on the blog.html listing page.
-  function buildBlogCardsHtml(posts) {
-    if (posts.length === 0) {
-      return '      <div class="blog-empty">No blog posts yet — check back soon.</div>';
-    }
-    return posts
-      .map((post, index) => {
-        const isFeatured = index === 0;
-        const categorySlug = post.category.toLowerCase().replace(/\s+/g, '-');
-        const featuredTagHtml = isFeatured
-          ? `<div class="blog-featured-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Latest Post</div>`
-          : '';
-        return `      <a href="/blog/${post.slug}.html" class="blog-card${isFeatured ? ' featured' : ''}" data-category="${escapeHtml(categorySlug)}">
-        <div class="blog-thumb">
-          <img src="/${post.image}" alt="${escapeHtml(post.title)}" loading="lazy"/>
-          <span class="blog-cat-tag">${escapeHtml(post.category)}</span>
-        </div>
-        <div class="blog-info">
-          ${featuredTagHtml}
-          <div class="blog-meta-row">
-            <span>${formatDisplayDate(post.date)}</span>
-            <span class="blog-meta-dot"></span>
-            <span>${escapeHtml(post.readTime)}</span>
-          </div>
-          <h3>${escapeHtml(post.title)}</h3>
-          <p>${escapeHtml(post.excerpt)}</p>
-          <span class="blog-read-more">Read Article <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>`;
-      })
-      .join('\n');
-  }
-
-  // Build the category filter pill buttons from the unique categories in use.
-  function buildBlogCategoriesHtml(posts) {
-    const categories = [...new Set(posts.map((p) => p.category))];
-    return categories
-      .map((cat) => {
-        const slug = cat.toLowerCase().replace(/\s+/g, '-');
-        return `      <button class="blog-filter-pill" data-filter="${escapeHtml(slug)}">${escapeHtml(cat)}</button>`;
-      })
-      .join('\n');
-  }
-
+  const guideLayout = fs.readFileSync(path.join(TEMPLATES_DIR, 'guide-layout.html'), 'utf8');
+  const renderGuide = guides({layout: guideLayout, posts: blogPosts, origin: SITE_URL,
+    escapeHtml, formatDate: formatDisplayDate});
+  
   // 4. Process every .html page in src/pages/
   const pageFiles = fs
     .readdirSync(SRC_PAGES_DIR)
@@ -613,7 +575,7 @@ function build() {
       if (!home && (key === 'header' || key === 'footer')) {
         part = part.replace(' aria-current="page"', '')
           .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
-          .replaceAll('href="/contact.html#quote"', 'href="#enquire"')
+          .replaceAll('href="/contact.html#quote"', fileName === 'blog.html' ? 'href="/contact#quote"' : 'href="#enquire"')
           .replaceAll('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"')
           .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
       }
@@ -641,6 +603,7 @@ function build() {
     // back to a single newline so the build output matches hand-written spacing.
     const footer = footerTemplate.replace(/\s+$/, '\n');
 
+    if (fileName === 'blog.html') html = renderGuide(html);
     const studio = html.includes('<!--#include studio-header-->');
     html = studioLayout(html, fileName);
     if (studio && html.includes('<!--#include form-routing-->')) html = studioRouting(html);
@@ -657,12 +620,6 @@ function build() {
     html = html.replace('<!--#include footer-->', footer);
     html = html.replace('<!--#include favicon-->', faviconTemplate.replace(/\s+$/, ''));
 
-    // blog.html gets its post grid and category filters auto-injected here.
-    if (fileName === 'blog.html') {
-      html = html.replace('<!--#include blog-posts-->', buildBlogCardsHtml(blogPosts));
-      html = html.replace('<!--#include blog-categories-->', buildBlogCategoriesHtml(blogPosts));
-    }
-
     if (!beforeHeader) log(`  ⚠ ${fileName}: no <!--#include header--> marker found`);
     if (!beforeFooter) log(`  ⚠ ${fileName}: no <!--#include footer--> marker found`);
     if (!beforeFavicon) log(`  ⚠ ${fileName}: no <!--#include favicon--> marker found`);
@@ -676,73 +633,16 @@ function build() {
   // 5. Build individual blog post pages from content/blog/*.md
   let blogBuiltCount = 0;
 
-  if (blogPosts.length > 0) {
-    const blogPostTemplatePath = path.join(TEMPLATES_DIR, 'blog-post.html');
-    if (!fs.existsSync(blogPostTemplatePath)) {
-      log(`⚠ Found ${blogPosts.length} blog post(s) but src/templates/blog-post.html is missing — skipping blog build.`);
-    } else {
-      const postTemplate = fs.readFileSync(blogPostTemplatePath, 'utf8');
-      fs.mkdirSync(DIST_BLOG_DIR, { recursive: true });
-
-      const footerCss = ''; // footer styling lives in the shared <style> already; placeholder kept for future use
-
-      for (const post of blogPosts) {
-        const servicesActive = ''; // blog is not a "Services" page
-        const header = headerTemplate.replace(/{{SERVICES_ACTIVE}}/g, servicesActive);
-        const footer = footerTemplate.replace(/\s+$/, '\n');
-
-        // Related posts: up to 3 other posts, preferring same category
-        const others = blogPosts.filter((p) => p.slug !== post.slug);
-        const sameCategory = others.filter((p) => p.category === post.category);
-        const relatedPool = sameCategory.length >= 3 ? sameCategory : others;
-        const related = relatedPool.slice(0, 3);
-
-        const relatedHtml = related
-          .map(
-            (r) => `      <a href="/blog/${r.slug}.html" class="related-card">
-        <div class="related-thumb"><img src="/${r.image}" alt="${escapeHtml(r.title)}" loading="lazy"/></div>
-        <div class="related-info">
-          <div class="related-cat">${escapeHtml(r.category)}</div>
-          <h4>${escapeHtml(r.title)}</h4>
-        </div>
-      </a>`
-          )
-          .join('\n');
-
-        const tocHtml = post.toc.length
-          ? post.toc.map((t) => `            <a href="#${t.id}">${escapeHtml(t.text)}</a>`).join('\n')
-          : '            <a href="#postH">Introduction</a>';
-
-        let html = postTemplate;
-        html = html.replace(/{{TITLE}}/g, escapeHtml(post.title));
-        html = html.replace(/{{SLUG}}/g, post.slug);
-        html = html.replace(/{{EXCERPT}}/g, escapeHtml(post.excerpt));
-        html = html.replace(/{{AUTHOR}}/g, escapeHtml(post.author));
-        html = html.replace(/{{AUTHOR_INITIALS}}/g, getInitials(post.author));
-        html = html.replace(/{{CATEGORY}}/g, escapeHtml(post.category));
-        html = html.replace(/{{IMAGE}}/g, post.image);
-        html = html.replace(/{{IMAGE_PATH}}/g, '/' + post.image);
-        html = html.replace(/{{DATE_ISO}}/g, post.date);
-        html = html.replace(/{{DATE_DISPLAY}}/g, formatDisplayDate(post.date));
-        html = html.replace(/{{READ_TIME}}/g, escapeHtml(post.readTime));
-        html = html.replace(/{{SHARE_TITLE_ENCODED}}/g, encodeURIComponent(post.title));
-        html = html.replace('{{CONTENT_HTML}}', post.contentHtml);
-        html = html.replace('{{TOC_HTML}}', tocHtml);
-        html = html.replace('{{RELATED_POSTS_HTML}}', relatedHtml);
-        html = html.replace('{{FOOTER_CSS}}', footerCss);
-
-        html = html.replace('<!--#include header-->', header);
-        html = html.replace('<!--#include footer-->', footer);
-        html = html.replace('<!--#include favicon-->', faviconTemplate.replace(/\s+$/, ''));
-
-        const outPath = path.join(DIST_BLOG_DIR, `${post.slug}.html`);
-        fs.writeFileSync(outPath, finishPage(html), 'utf8');
-        log(`✔ Built blog/${post.slug}.html`);
-        blogBuiltCount++;
-      }
+  if (blogPosts.length) {
+    const template = fs.readFileSync(path.join(TEMPLATES_DIR, 'blog-post.html'), 'utf8');
+    fs.mkdirSync(DIST_BLOG_DIR, { recursive: true });
+    for (const post of blogPosts) {
+      const html = studioLayout(renderGuide(template, post), 'blog.html');
+      const postPage = html.replace('<!--#include favicon-->', faviconTemplate.trim());
+      fs.writeFileSync(path.join(DIST_BLOG_DIR, post.slug + '.html'), finishPage(postPage), 'utf8');
+      log('✔ Built blog/' + post.slug + '.html');
+      blogBuiltCount++;
     }
-  } else {
-    log('  (no blog posts found in content/blog/ — skipping blog post generation)');
   }
 
   // 6. Copy assets/ as-is
@@ -850,6 +750,8 @@ function build() {
     '',
     '- [About WebDone Co.](' + SITE_URL + '/about) — how we work with businesses and agency partners, selected projects and our website launch checklist.',
     '- [Portfolio](' + SITE_URL + '/portfolio)',
+    '- [WebDone Co. blog](' + SITE_URL + '/blog)',
+    ...blogPosts.map(post => '- [' + post.title + '](' + SITE_URL + '/blog/' + post.slug + ')'),
     '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — estimate the enquiries needed for a monthly client goal.',
     '- [Project planner](' + SITE_URL + '/#planner) — prepare a brief before requesting a quote.',
     '- [Contact WebDone Co.](' + SITE_URL + '/contact) — hello@webdoneco.com',
