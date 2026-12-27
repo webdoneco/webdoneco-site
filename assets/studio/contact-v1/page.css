@@ -15,7 +15,7 @@ main .kicker{color:#ff8753}
 .ctWash{background:radial-gradient(ellipse at 85% 10%,#3546653b,transparent 54%),linear-gradient(110deg,#0e182a,#0b1324);border-block:1px solid var(--line)}
 .ctHero,.ctIntro,.ctSplit,.ctDesk,.ctRow,.ctSteps{display:grid}
 :is(.ctHero,.ctIntro,.ctSplit,.ctDesk,.ctRow,.ctSteps)>*{min-width:0}
-.ctMail,.ctMail button,.ctFly,.ctSubmit,.ctSubmit>span,.ctSideActions,.ctSideActions>*,.ctSheetHead,.ctSheetHead div,.ctSheet dl div,.ctSheet dt,.ctDialogHead,.ctDialogFoot,.ctContactList a,.ctClockHead,.ctSlots div,.ctStage,.ctAgency,.ctAgency>span,#ctReview,#ctSlots div,#ctBrief{display:flex;gap:12px;align-items:center}
+.ctMail,.ctMail button,.ctFly,.ctSubmit,.ctSubmit>span,.ctSideActions,.ctSideActions>*,.ctSheetHead,.ctSheetHead div,.ctSheet dl div,.ctSheet dt,.ctDialogHead,.ctDialogFoot,.ctContactList a,.ctStage,.ctAgency,.ctAgency>span,#ctReview,#ctBrief{display:flex;gap:12px;align-items:center}
 .ctIntro,.ctSplit{grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}
 .ctIntro{margin-bottom:clamp(32px,3.2vw,49px);align-items:end}
 .ctIntro p{justify-self:end;max-width:470px;font-size:clamp(16px,1.21vw,18px)}
@@ -65,7 +65,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 #quote{scroll-margin-top:calc(-1 * clamp(37px,3.6vw,62px))}
 #enquire{scroll-margin-top:45px}
 .ctDesk{grid-template-columns:1.23fr 1fr;align-items:start;gap:clamp(25px,4.15vw,70px)}
-#quoteForm,.ctAside,.ctHours{border-radius:25px;border:var(--ctLine);background:var(--ctSurface);padding:clamp(26px,2.85vw,45px);box-shadow:0 20px 50px #02081c22}
+#quoteForm,.ctAside,.ctExamples{border-radius:25px;border:var(--ctLine);background:var(--ctSurface);padding:clamp(26px,2.85vw,45px);box-shadow:0 20px 50px #02081c22}
 #quoteForm{background:linear-gradient(142deg,#192742,#101a2e 76%)}
 #quoteForm fieldset{border:0;min-width:0;padding:0;margin:0}
 .ctRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
@@ -80,7 +80,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 #ctMessage.wd-filled{min-height:238px}
 #ctMessage{scroll-margin-top:40px}
 #ctBrief{background:#113536;color:#acffec;font-size:14px;border:1px solid #5defd856;padding:12px 15px;border-radius:12px;margin-bottom:18px}
-#ctIntro,#channelHelp,#ctCode,#ctCopyNote,#ctDialog p,.ctHours #ctZoneNote{font:400 13px/1.56 Inter,sans-serif;color:var(--ctMuted);letter-spacing:0;margin-top:7px;display:block}
+#ctIntro,#channelHelp,#ctCode,#ctCopyNote,#ctDialog p{font:400 13px/1.56 Inter,sans-serif;color:var(--ctMuted);letter-spacing:0;margin-top:7px;display:block}
 #ctCode{font-size:12px}
 #channelHelp{margin:3px 0 15px}
 #quoteForm legend{font-size:17px;font-family:var(--heading);letter-spacing:-.025em}
@@ -111,7 +111,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 .ctSheet{position:relative;background:linear-gradient(135deg,#fff,#f1f5fc);color:#0f1b31;padding:clamp(22px,2.3vw,36px);border-radius:18px;box-shadow:0 20px 30px #040d2266}
 .ctSheet:before,.ctSheet:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#bdcde4;transform:rotate(3deg) translateY(4px)}
 .ctSheet:before{background:#e09269;transform:rotate(-2.9deg)}
-.ctSheetHead,.ctSheet dl div,.ctDialogHead,.ctSideActions,.ctStage,.ctAgency,#ctSlots div{justify-content:space-between}
+.ctSheetHead,.ctSheet dl div,.ctDialogHead,.ctSideActions,.ctStage,.ctAgency{justify-content:space-between}
 .ctSheetHead{border-bottom:1px solid #15274426;padding-bottom:17px}
 .ctSheetHead div{font:700 16px/1.35 var(--heading);letter-spacing:-.02em;gap:10px}
 .ctSheetHead img{border-radius:7px}
@@ -125,10 +125,10 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 #ctExtract{white-space:pre-line;overflow-wrap:anywhere;color:#334665;font-size:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #ctReview{font-weight:700;color:#a33c0f;font-size:14px;margin-top:7px;gap:7px;min-height:36px}
 #ctReview:hover{color:#111f35}
-.ctSheet dl,.ctHours dl{padding:0;margin:25px 0 0}
+.ctSheet dl{padding:0;margin:25px 0 0}
 .ctSheet dl div{border-top:1px dashed #15274448;padding-top:13px;margin-top:13px;font-size:14px;line-height:1.45}
 .ctSheet dt{gap:8px;color:#46556b}
-.ctSheet dd,#ctSlots dd{margin:0;font-weight:700;text-align:right}
+.ctSheet dd{margin:0;font-weight:700;text-align:right}
 .ctSideActions{margin-top:33px;gap:14px}
 .ctSideActions>*{font-weight:700;font-size:15px;gap:9px;min-height:40px}
 .ctSideActions a{color:#ffa67e}
@@ -143,7 +143,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 .ctDialogFoot{margin-top:20px;flex-wrap:wrap}
 #ctCopyFeedback{font-size:14px;color:var(--ctTeal)}
 
-/* Local reply hours */
+/* Direct contact */
 .ctContactList a{gap:18px;padding:20px 12px 20px 0;border-top:var(--ctLine);color:var(--ctMuted);font-size:14px}
 .ctContactList a:last-child{border-bottom:var(--ctLine)}
 .ctContactList a span,.ctStage span{display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#303f59,#172742);width:56px;height:56px;border-radius:16px;color:var(--ctAccent);font-size:22px;border:1px solid #b6daff45;box-shadow:inset 0 1px 0 #d4edff26,0 6px 12px #0307134d}
@@ -152,24 +152,34 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 .ctContactList a>.icon{margin-left:auto;transition:transform .23s;font-size:19px}
 .ctContactList a:hover>.icon{transform:translate(3px,-3px)}
 .ctContactList a:hover b,.ctContactList a:hover>.icon{color:var(--ctAccent)}
-.ctHours{background:radial-gradient(ellipse at 100% 0,#315c9366,transparent 62%),var(--ctSurface)}
-.ctClockHead{gap:17px}
-.ctClockHead small{font-size:11px;letter-spacing:.15em}
-.ctClockHead h3{font-size:clamp(21px,1.9vw,32px);margin-top:6px;overflow-wrap:anywhere}
-#ctNow{margin-left:auto;flex:none;font:700 clamp(17px,1.52vw,24px)/1.4 var(--heading);color:var(--ctTeal);font-variant-numeric:tabular-nums}
-.ctClock{position:relative;flex:none;width:68px;height:68px;border-radius:50%;border:2px solid #829cbe;background:repeating-conic-gradient(#b8ddff 0 2deg,transparent 2deg 30deg),#15233a;box-shadow:0 6px 20px #0003,0 0 0 4px #19223c,0 0 0 5px #93bfff47}
-.ctClock:before{position:absolute;content:"";inset:5px;background:linear-gradient(145deg,#334362,#101d32);border-radius:50%}
-.ctClock:after{position:absolute;content:"";inset:44%;border-radius:50%;background:var(--ctAccent)}
-.ctClock span,.ctClock i{position:absolute;bottom:50%;height:23%;width:4px;left:calc(50% - 2px);background:white;border-radius:3px;transform:rotate(var(--hour,37deg));transform-origin:bottom;transition:transform .33s}
-.ctClock i{height:34%;width:2px;left:calc(50% - 1px);background:var(--ctAccent);transform:rotate(var(--minute,120deg))}
-.ctZones{margin-top:29px;background:#0c1526;border-radius:14px;border:var(--ctLine);padding:5px;display:flex;flex-wrap:wrap;gap:4px}
-.ctZones button{flex:1 1 auto;white-space:nowrap;padding:10px 7px;min-height:43px;line-height:1.35;border:1px solid transparent;font-size:14px;color:#bfcee6;font-weight:700;border-radius:9px}
-.ctZones button:hover{background:#182942}
-.ctZones button[aria-pressed=true]{border-color:#fa7e4d;background:linear-gradient(140deg,#532b20,#2b202a);color:white}
-#ctSlots{margin-top:15px}
-#ctSlots div{border-bottom:var(--ctLine);padding:17px 0;color:#cbd7eb;line-height:1.45;font-size:15px}
-#ctSlots dd{color:#f8fbff}
-.ctHours #ctZoneNote{margin-top:20px;max-width:52ch}
+/* A sample can be copied or used to start a real brief. */
+.ctExamples{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0,#bf653338,transparent 55%),linear-gradient(137deg,#203551,#101b32 80%);box-shadow:0 24px 70px #01050d46,inset 0 1px #eef8ff0d}
+.ctExamples:before{content:"";inset:0;position:absolute;z-index:-1;background:radial-gradient(#ffb58861 .9px,transparent 1px) 100% 0/14px 14px;mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 60%)}
+.ctExTitle,.ctSwitch,.ctExampleActions,.ctExampleActions button,.ctPrompt,#ctHelp{display:flex;align-items:center;gap:11px}
+.ctExTitle{gap:17px}
+.ctExTitle>span{flex:none;display:grid;place-items:center;color:white;width:50px;height:50px;background:linear-gradient(125deg,#ff8c42,#cc410a);box-shadow:0 9px 26px #f3541f30,inset 0 0 0 1px #ffdf9e96;border-radius:16px;font-size:24px;transform:rotate(-7deg)}
+.ctExTitle small{display:block;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#ffa983}
+.ctExTitle h3{font:700 clamp(22px,2.15vw,33px)/1.16 var(--heading);letter-spacing:-.048em;margin-top:4px}
+.ctSwitch{margin-top:26px;padding:5px;background:#0c1424aa;border:var(--ctLine);border-radius:14px;gap:3px}
+.ctSwitch button{flex:1 1 auto;min-height:43px;line-height:1.3;font-weight:700;font-size:14px;color:#c5d6f0;border-radius:10px;border:1px solid transparent;padding:8px 6px}
+.ctSwitch button:hover{background:#1f324e;color:#fff}
+.ctSwitch button[aria-pressed=true]{border-color:#fa7e4d;background:linear-gradient(140deg,#532b20,#302330);color:white}
+.ctChat{position:relative;margin-block:20px 25px;border-radius:18px 18px 18px 3px;background:linear-gradient(129deg,#e8f2ff,#fff);padding:clamp(19px,2vw,28px);box-shadow:0 11px 26px #05091738}
+.ctChat:after{content:"";position:absolute;top:calc(100% - 3px);left:0;width:17px;height:14px;background:#edf5ff;clip-path:polygon(0 0,100% 0,0 100%)}
+#ctSample{color:#112541;font:400 clamp(16px,1.19vw,18px)/1.62 Inter,sans-serif;min-height:4.86em;user-select:text}
+.ctExampleActions{gap:22px;flex-wrap:wrap}
+.ctExampleActions button{font-size:14px;min-height:45px;font-weight:700;gap:8px}
+#ctUse{padding:12px 19px}
+#ctExampleCopy{color:#d4e7ff}
+#ctExampleCopy:hover{color:white}
+#ctSampleStatus:not(:empty){display:block;color:#ffe0be;margin-top:15px}
+.ctPrompt{justify-content:space-between;flex-wrap:wrap;gap:3px 12px}
+#ctHelp{font-weight:700;font-size:13px;color:#ffa878;gap:6px;min-height:27px}
+#ctHelp:hover,.ctPrivacy a:hover{color:white}
+#ctFirst{margin-top:14px}
+.ctPrivacy{color:var(--ctMuted);font-size:13px;line-height:1.6;margin-top:16px}
+.ctPrivacy a{text-underline-offset:3px;text-decoration:underline;color:#ffb08a}
+#ctFirst select{max-width:100%}
 .ctSteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ctSteps article{position:relative;background:radial-gradient(ellipse at 2% 0,color-mix(in srgb,var(--tone) 14%,transparent),transparent 64%),#111b30;border:var(--ctLine);padding:clamp(24px,2.65vw,42px);border-radius:22px;--tone:#ffa06c}
 .ctSteps article:nth-child(2){--tone:#99c7ff}
@@ -189,7 +199,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
 .ctFaq summary{padding-right:9px;font:700 clamp(18px,1.39vw,22px)/1.34 var(--heading)}
 .ctFaq details[open]>div{animation:none}
 @media(prefers-reduced-motion:reduce){html:not(.motion-ok){scroll-behavior:auto}}
-.still :is(.ctStage span,.ctClock i,.ctClock span){transition:none}
+.still :is(.ctStage span){transition:none}
 
 
 @media(max-width:1180px){
@@ -198,8 +208,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  .ctLead .btn{font-size:14px;padding-inline:17px;min-height:51px}
  .ctAside{padding:30px 26px 22px}
  .ctSideActions>*{font-size:14px;gap:6px}
- .ctHours{padding:28px 24px}
- .ctZones button{font-size:13px;padding-inline:5px}
+ .ctExamples{padding:28px 24px}
  .ctRow{gap:14px}
  .ctSteps{gap:14px}
 }
@@ -220,10 +229,6 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  .ctInput>.icon{display:none}
  #quoteForm .ctInput input:not([type=hidden],[type=checkbox]){padding-left:13px}
  #quoteForm label,#quoteForm legend{font-size:14px}
- .ctClockHead{gap:12px}
- .ctClock{width:55px;height:55px}
- .ctZones button{font-size:12px;padding-inline:4px}
- #ctSlots div{font-size:14px}
 }
 @media(max-width:900px){
  .ctSection{padding-block:66px}
@@ -262,12 +267,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  .ctContactList a{border-bottom:var(--ctLine);gap:10px;padding-right:0}
  .ctContactList a span{width:42px;height:42px;font-size:19px;border-radius:13px}
  .ctContactList a b{font-size:clamp(17px,2.43vw,20px)}
- .ctHours{padding:32px}
- .ctClockHead{gap:16px}
- .ctClock{width:64px;height:64px}
- .ctZones button{font-size:14px}
- #ctSlots div{font-size:15px}
- .ctHours #ctZoneNote{max-width:100%}
+ .ctExamples{padding:32px}
  .ctSteps{grid-template-columns:1fr}
  .ctSteps article{display:grid;grid-template-columns:74px auto;gap:7px 17px;padding:24px}
  .ctSteps h3{margin:0}
@@ -297,7 +297,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  .ctMail button{width:42px;height:42px}
  #ctHero .kicker,.ctSection .kicker{font-size:11px;gap:10px}
  .ctRow{grid-template-columns:1fr;gap:17px}
- #quoteForm,.ctAside,.ctHours{border-radius:20px}
+ #quoteForm,.ctAside,.ctExamples{border-radius:20px}
  .ctDesk,.ctSplit,#faq .ctSplit{gap:22px}
  .ctIntro p,.ctSplit>div>p{font-size:15px}
  #quoteForm{padding:22px 19px}
@@ -317,16 +317,7 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  #ctDialog{padding:21px 17px}
  #ctDialog .btn{min-height:46px}
  #ctDraft{font-size:16px}
- .ctHours{padding:25px 20px}
- .ctClock{width:47px;height:47px}
- .ctClockHead{gap:13px;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
- .ctClockHead small{font-size:10px}
- .ctClockHead h3{font-size:19px;margin-top:2px}
- #ctNow{font-size:16px}
- .ctZones{margin-top:23px;display:grid;grid-template-columns:repeat(6,1fr)}
- .ctZones button{grid-column:span 2;font-size:13px}
- .ctZones button:nth-child(4),.ctZones button:nth-child(5){grid-column:span 3}
- #ctSlots div{font-size:14px;padding-block:14px}
+ .ctExamples{padding:25px 20px}
  .ctSteps article{grid-template-columns:auto 1fr;padding:22px;border-radius:18px;align-items:center;gap:15px}
  .ctStage{grid-row:auto;gap:0;display:block}
  .ctStage small{display:none}
@@ -346,21 +337,47 @@ html:not(.motion-ok) .ctArt *,.still .ctArt *,.devHero:not(.running) .ctArt *{an
  .ctSheet dl div{flex-wrap:wrap;font-size:12px}
  .ctContactList a b{font-size:18px}
  .ctContactList a{gap:11px}
- #ctSlots div{font-size:13px;gap:7px}
  #ctMore summary>svg:first-child{display:none}
- .ctHours{padding:23px 16px}
- .ctZones button{font-size:12px}
- .ctClockHead h3{font-size:17px}
- .ctClockHead{gap:10px}
- #ctNow{font-size:14px}
+ .ctExamples{padding:23px 16px}
  #quoteForm{padding:20px 15px}
 }
 @media(max-width:350px){
  .ctHero .primary .icon{display:none}
  .ctSideActions .icon{display:none}
- .ctClock{display:none}
- .ctClockHead{grid-template-columns:1fr auto}
  .ctSheetHead div{font-size:14px}
  .ctSheetHead img{width:22px}
 }
 
+@media(max-width:1050px){
+ .ctSwitch button{font-size:13px;padding-inline:4px}
+ .ctExamples{padding:24px 20px}
+ #ctSample{font-size:15px}
+}
+@media(max-width:900px){
+ .ctExamples{padding:clamp(23px,5vw,36px)}
+ #ctSample{min-height:0;font-size:16px}
+ .ctSwitch button{font-size:14px}
+}
+@media(max-width:530px){
+ .ctExamples{padding:23px 18px}
+ .ctExTitle{gap:13px}
+ .ctExTitle>span{width:42px;height:42px;font-size:19px;border-radius:13px}
+ .ctExTitle h3{font-size:21px}
+ .ctExTitle small{font-size:10px}
+ .ctSwitch{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}
+ .ctExampleActions{gap:13px}
+ .ctExampleActions button{font-size:13px}
+ #ctUse{padding-inline:13px}
+ #ctSample{font-size:15px;line-height:1.55}
+ .ctChat{padding:17px}
+ .ctPrivacy{text-align:center}
+ .ctPrompt{gap:2px 10px}
+ #ctHelp{min-height:32px}
+ #ctSubmitBtn{scroll-margin-bottom:170px}
+}
+@media(max-width:380px){
+ .ctExampleActions{gap:9px}
+ .ctExampleActions button{font-size:12px}
+ #ctUse{padding-inline:10px}
+ #ctUse svg{display:none}
+}

@@ -131,7 +131,29 @@ const form=$('#quoteForm'),fields=$('#ctEdit'),send=$('#ctSubmitBtn'),status=$('
 const message=$('#ctMessage'),email=$('#ctEmail'),phone=$('#ctPhone'),topic=$('#ctServiceArea');
 const timeline=$('#ctTimeline'),more=$('#ctMore'),panels=all('[data-service-panel]');
 const side=$('.ctAside'),dialog=$('#ctDialog'),draft=$('#ctDraft'),copy=$('#ctCopy');
-const byId=id=>document.getElementById(id);
+const preference=$('#ctPreferred'),use=$('#ctUse'),sample=$('#ctSample'),feedback=$('#ctSampleStatus');
+const samples={
+ 'web-development':sample.textContent,
+ 'seo-services':'I’d like more enquiries from search. Could you review my website and suggest which service pages or technical issues to focus on first?',
+ fix:'Something on my website has stopped working. Can you check the affected page and let me know what a repair would involve?',
+ 'white-label':'We need a delivery partner for an agency project. Can we discuss the scope, private reviews and a handover under our brand?'
+};
+let example='web-development',beforePlatform=null;
+function updateSampleAction(){
+ const existing=message.value.trim();
+ const append=existing&&!existing.includes(sample.textContent);
+ const long=append&&message.value.length+2+sample.textContent.length>message.maxLength;
+ use.querySelector('span').textContent=long||existing&&!append?'Return to form':append?'Add to draft':'Use in form';
+ use.disabled=fields.disabled;
+ feedback.textContent=long?'Your draft is close to the limit. Shorten it before adding more.':'';
+}
+function chooseExample(key){
+ example=key;
+ sample.textContent=samples[key];
+ for(const btn of all('[data-example]'))btn.setAttribute('aria-pressed',String(btn.dataset.example===key));
+ $('#ctExampleCopy span').textContent='Copy text';
+ updateSampleAction();
+}
 const production=['webdoneco.com','www.webdoneco.com'].includes(location.hostname);
 const labels={
  'web-development':['Who is the site for?','What should a visitor be able to do?'],
@@ -166,7 +188,11 @@ function showProject(){
   for(const input of panel.querySelectorAll('input,select,textarea'))input.disabled=panel.hidden;
  }
  const platform=$('#ctWebPlatform');
- if(platformFor[choice])platform.value=platformFor[choice];
+ if(platformFor[choice]){
+  if(beforePlatform===null)beforePlatform=platform.value;
+  platform.value=platformFor[choice];
+ }else if(beforePlatform!==null){platform.value=beforePlatform;beforePlatform=null}
+ if(Object.hasOwn(samples,choice)||Object.hasOwn(samples,area))chooseExample(Object.hasOwn(samples,choice)?choice:area);
  platform.disabled=area!=='web-development'||!!platformFor[choice];
  if(!$('#ctBrief').hidden&&topic.value!==imported)$('#ctBrief').hidden=true;
  const hints=labels[choice]||labels[area];
@@ -186,7 +212,12 @@ function preview(){
  $('#ctWritten').hidden=!written;
  $('#ctExtract').textContent=brief.slice(0,185)+(brief.length>185?'…':'');
  $('#ctWhen').textContent=timeline.value||'Open';
- $('#ctHow').textContent=channel()||'Your choice';
+ const both=!!email.value.trim()&&!!phone.value.trim();
+ $('#ctFirst').hidden=!both;
+ preference.disabled=!both;
+ if(!both)preference.value='';
+ $('#ctHow').textContent=preference.value?preference.value+' first':channel()||'Your choice';
+ updateSampleAction();
  $('#ctCopyNote').textContent=firstNote;
  copy.disabled=!written||fields.disabled;
  if(!brief){
@@ -248,6 +279,31 @@ for(const btn of all('[data-copy-email]')){
   btn.nextElementSibling.textContent='Select and copy';
  });
 }
+for(const btn of all('[data-example]'))btn.onclick=()=>chooseExample(btn.dataset.example);
+$('.ctSwitch').hidden=false;
+$('.ctExampleActions').hidden=false;
+$('#ctExampleCopy').onclick=()=>copyText(sample.textContent,$('#ctExampleCopy span'),()=>{
+ const selection=getSelection(),range=document.createRange();
+ range.selectNodeContents(sample);selection.removeAllRanges();selection.addRange(range);
+ feedback.textContent='Select and copy the message.';
+});
+use.onclick=()=>{
+ if(fields.disabled)return;
+ const prior=message.value,addition=sample.textContent;
+ const merged=prior.trim()?prior+'\n\n'+addition:addition;
+ // Preserve an existing service selection and any work already typed or imported.
+ if(!prior.includes(addition)&&merged.length<=message.maxLength){
+  if(!topic.value){
+   topic.value=example;
+   topic.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  message.value=merged;
+  message.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ message.focus({preventScroll:true});
+ message.setSelectionRange(message.value.length,message.value.length);
+ message.scrollIntoView({block:'center',behavior:'instant'});
+};
 function international(raw){
  const s=raw.trim().replace(/[\s().-]/g,'').replace(/^00/,'+');
  return /^\+[1-9]\d{6,14}$/.test(s)?s:'';
@@ -286,7 +342,7 @@ form.addEventListener('submit',async e=>{
   return;
  }
  const caption=$('#ctBtnText');
- fields.disabled=true;copy.disabled=true;
+ fields.disabled=true;copy.disabled=true;use.disabled=true;
  form.setAttribute('aria-busy','true');
  caption.textContent='Sending…';report('pending','Sending your enquiry…');
  const ctl=new AbortController(),limit=setTimeout(()=>ctl.abort(),18000);
@@ -297,77 +353,22 @@ form.addEventListener('submit',async e=>{
   showProject();preview();
   send.disabled=true;
   caption.textContent='Enquiry sent';$('#ctState').textContent='Sent';
-  report('success','Thank you. We received your enquiry and will reply '+(data.email&&data.phone?'by email or WhatsApp':data.email?'by email':'on WhatsApp')+'.');
+  report('success','Thank you. We received your enquiry and will reply '+(data.reply_first?'by '+data.reply_first+' first':data.email&&data.phone?'by email or WhatsApp':data.email?'by email':'on WhatsApp')+'.');
   document.dispatchEvent(new Event('wd:lead'));
  }catch{
   caption.textContent='Send enquiry';
   report('error','We couldn’t confirm delivery. Your draft is still here. Please retry or use email or WhatsApp below.');
  }finally{
   clearTimeout(limit);
-  fields.disabled=false;copy.disabled=!message.value.trim();
+  fields.disabled=false;use.disabled=false;copy.disabled=!message.value.trim();
   form.removeAttribute('aria-busy');
  }
 });
+form.addEventListener('reset',()=>{beforePlatform=null;chooseExample('web-development')});
 form.noValidate=true;
 showProject();preview();
 form.hidden=false;side.hidden=false;
 if(!production)report('demo','Preview only. This form won’t send a message.');
 window.addEventListener('pageshow',()=>{showProject();preview()});
-
-
-// Convert the hours on our existing contact page. The date is anchored to the team's work day in Pakistan.
-const zones=$('.ctZones'),clock=$('.ctClock');
-const slotTime=(date,zone)=>new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:zone}).format(date).replace(/\s+/g,' ').toLowerCase();
-const slotDate=(date,zone)=>new Intl.DateTimeFormat('en-GB',{weekday:'short',month:'short',day:'numeric',timeZone:zone}).format(date);
-const shortZone={'Europe/London':'London','America/New_York':'New York','Asia/Dubai':'Dubai','Asia/Karachi':'Pakistan'};
-let choice='local',zone='Asia/Karachi',hoursTimer;
-function workingDays(now,tz){
- const today=new Date(now.getTime()+5*3600000);
- const rows=[];
- for(let offset=0;rows.length<3&&offset<7;offset++){
-  const day=Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),today.getUTCDate()+offset);
-  const weekday=new Date(day).getUTCDay();
-  if(weekday===0)continue;
-  const start=new Date(day+(weekday===6?5:4)*3600000);
-  const end=new Date(day+(weekday===6?11:14)*3600000);
-  if(end<=now)continue;
-  const first=slotDate(start,tz),last=slotDate(end,tz);
-  rows.push({day:first===last?first:first+' – '+last,hours:slotTime(start,tz)+' – '+slotTime(end,tz)});
- }
- return rows;
-}
-function renderHours(){
- clearTimeout(hoursTimer);
- const now=new Date();
- const today=workingDays(now,zone);
- const pairs=today.map(row=>{
-  const el=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
-  dt.textContent=row.day;dd.textContent=row.hours;el.append(dt,dd);return el;
- });
- const list=$('#ctSlots');
- if(pairs.map(el=>el.textContent).join('')!==list.textContent)list.replaceChildren(...pairs);
- const parts=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zone}).formatToParts(now);
- const part=t=>Number(parts.find(x=>x.type===t).value);
- clock.style.setProperty('--hour',(part('hour')*30+part('minute')/2)+'deg');
- clock.style.setProperty('--minute',part('minute')*6+'deg');
- $('#ctNow').textContent=slotTime(now,zone);
- const city=shortZone[zone]||zone.split('/').at(-1).replace(/_/g,' ');
- $('#ctZoneName').textContent=choice==='local'?'My time · '+city:city;
- $('#ctZoneNote').textContent='Next three working days in '+city+' time. On Sundays in Pakistan, please use WhatsApp.';
- hoursTimer=setTimeout(renderHours,60000-now.getSeconds()*1000);
-}
-function chooseZone(btn){
- choice=btn.dataset.zone;
- zone=choice==='local'?(new Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'):choice;
- renderHours();
- for(const button of zones.querySelectorAll('button'))button.setAttribute('aria-pressed',String(btn===button));
-}
-try{
- chooseZone(zones.firstElementChild);
- for(const btn of zones.querySelectorAll('button'))btn.onclick=()=>chooseZone(btn);
- zones.hidden=false;
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(hoursTimer);else renderHours()});
-}catch{clearTimeout(hoursTimer)}
-
 
 })();
