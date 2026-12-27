@@ -556,11 +556,11 @@ html:not(.ready) .kindShell,html:not(.ready) .roadText{margin-bottom:33px;grid-a
 .devCopy a.heroNote{color:#c9d6e7;font-size:clamp(13px,1.05vw,16px)}
 .devCopy a.heroNote:hover{color:var(--lit)}
 .maArt{position:relative;width:100%;max-width:664px;aspect-ratio:1;isolation:isolate;container-type:inline-size;margin:auto}
-.maArt:before{content:"";position:absolute;inset:5%;background:radial-gradient(ellipse at 39% 54%,#4582c755,transparent 63%),radial-gradient(ellipse at 55% 61%,#ff571942,transparent 56%);mask-image:radial-gradient(closest-side,#000 50%,transparent)}
-.maOrbit{position:absolute;inset:0;width:100%;height:100%}
+.maArt:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse closest-side at 51% 49%,#172743 10%,#233858 38%,#101e36 71%,#12213a00 100%)}
+.maOrbit{position:absolute;inset:0;width:100%;height:100%;mask-image:radial-gradient(circle closest-side,#0000 43%,#000 55%)}
 .maRadar{transform-origin:center;animation:maSpin 32s linear infinite}
-.maSignal{animation:maBeat 5s ease-in-out infinite;filter:drop-shadow(0 0 4px #76d8ff)}
-.maArt picture{display:block;position:absolute;inset:13%;mix-blend-mode:screen;animation:maHover 6s ease-in-out infinite}
+.maSignal{animation:maBeat 5s ease-in-out infinite;filter:drop-shadow(0 0 4px #76d8ff);stroke-dasharray:7 93}
+.maArt picture{display:block;position:absolute;inset:13%;mix-blend-mode:screen;animation:maHover 6s ease-in-out infinite;mask-image:radial-gradient(closest-side,#000 92%,#0000 100%)}
 .maArt img{display:block;width:100%;height:auto}
 .maArt>div{display:flex;align-items:center;gap:1.85cqw;position:absolute;font:700 2.92cqw/1.15 var(--heading);letter-spacing:-.033em;border-radius:2.4cqw;border:1px solid #96b4e34a;background:linear-gradient(122deg,#223755f7,#0f192af7);box-shadow:inset 0 1px 0 #fff1,0 3cqw 6cqw #0004;padding:1.8cqw 3.2cqw 1.8cqw 1.85cqw;animation:maHover 5.4s ease-in-out infinite}
 .maArt span{display:grid;place-items:center;color:#10213a;background:linear-gradient(125deg,#a0dfff,#4ea1f8);box-shadow:inset 1px 2px 2px #fff5;width:6.5cqw;height:6.5cqw;border-radius:1.7cqw;font-size:3.55cqw}
