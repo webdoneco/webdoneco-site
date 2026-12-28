@@ -157,8 +157,9 @@ const omit=new Set('a an do you your what whats are for is the of to my on does 
 const entries=rows.map(row=>({row,title:norm(qTitle(row)),alias:norm(row.dataset.keywords),answer:norm(row.querySelector('p').textContent)}));
 let topic=groups[0].id,shown=[],needle='';
 function lookup(q){
- const raw=norm(q).split(' '),words=raw.filter(x=>x&&!omit.has(x)).map(x=>({websites:'website',sites:'site',prices:'price',costs:'cost',audits:'audit',times:'time',building:'build',stores:'store',services:'service'}[x]||x));
- const has=(s,w)=>w.length<=2?(' '+s+' ').includes(' '+w+' '):s.includes(w);
+ const raw=norm(q).replace(/\bpoint of sale\b/g,'pos').replace(/\bnon disclosure agreement\b/g,'nda').split(' '),words=raw.filter(x=>x&&!omit.has(x)).map(x=>({websites:'website',sites:'site',prices:'price',pricing:'price',costs:'cost',audits:'audit',times:'time',building:'build',stores:'store',services:'service'}[x]||x));
+ const has=(s,w)=>w.length<=2||['pos','crm','nda','seo','aeo','geo','ads','wix','uk','usa','uae','ai'].includes(w)
+  ?(' '+s+' ').includes(' '+w+' '):s.includes(w);
  if(!words.length)return [];
  return entries.map(item=>{
   let score=0;
