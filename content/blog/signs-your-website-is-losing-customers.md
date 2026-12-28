@@ -12,6 +12,7 @@ cover: Lost leads
 line: Getting clicks.
 accent: Losing leads?
 theme: design
+previousIds: 1-it-takes-more-than-3-seconds-to-load | 2-its-not-actually-mobile-friendly | 3-theres-no-clear-call-to-action | 4-the-design-looks-like-its-from-2015 | 5-it-doesnt-show-up-in-google | 6-contact-information-is-hard-to-find | 7-it-hasnt-been-updated-in-years | the-bottom-line
 featured: 4
 topics: traffic conversion customers sales speed mobile form enquiries redesign
 prompt: Visitors leave without asking

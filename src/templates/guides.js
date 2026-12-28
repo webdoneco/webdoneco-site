@@ -86,7 +86,7 @@ ${Object.entries(tags).map(([key,v])=>`<meta ${key.startsWith('twitter')?'name':
     const data = {
       THEME:theme(featured[0]||{meta:{}}), TOTAL:pad(featured.length),
       VOLUMES:featured.map((p,i)=>book(p,i,true)).join('\n'),
-      PITCHES:featured.map((p,i)=>`<div class="gdPitch" data-colour="${theme(p)}" ${i?'hidden':''}>
+      PITCHES:featured.map((p,i)=>`<div class="gdPitch" data-colour="${theme(p)}" aria-hidden="${!!i}" ${i?'inert':''}>
        <h2>${esc(p.meta.line||p.title)} <em>${esc(p.meta.accent||'')}</em></h2>
        <p>${esc(p.excerpt)}</p>
        <div class="actions"><a class="btn primary" href="${url(p)}">Read guide @up@</a><a class="btn outline" href="#guides">All guides @down@</a></div>
@@ -106,6 +106,18 @@ ${Object.entries(tags).map(([key,v])=>`<meta ${key.startsWith('twitter')?'name':
     };
     return {data,jumps:[['guides','Browse guides'],['next-step','Choose a starting point'],['enquire','Talk to WebDone Co.']]};
   }
+  // Keep links to the original headings working when a guide is revised.
+  function withAliases(p) {
+    const ids=(p.meta.previousIds||'').split(' | ');
+    let body=p.contentHtml;
+    p.toc.forEach(({id},i)=>{
+      const old=ids[i];
+      if(old && old!==id && /^[a-z0-9-]+$/.test(old)) {
+        body=body.replace('<h2 id="'+id+'">','<h2 id="'+id+'"><span class="gdAnchor" id="'+old+'"></span>');
+      }
+    });
+    return body;
+  }
   function article(p) {
     const tasks=(p.meta.tasks||'').split(' | ').filter(Boolean);
     const checklist=tasks.length?`<section class="gdChecklist" id="checklist" aria-labelledby="taskTitle">
@@ -122,7 +134,7 @@ ${Object.entries(tags).map(([key,v])=>`<meta ${key.startsWith('twitter')?'name':
     const data={
       TITLE:esc(p.title),EXCERPT:esc(p.excerpt), SLUG:p.slug, THEME:theme(p), CATEGORY:esc(p.category),
       AUTHOR:esc(p.author), DATE:`<time datetime="${esc(date)}">${changed?'Updated ':''}${esc(formatDate(date))}</time>`,
-      LENGTH:esc(p.readTime), SAVE:save(p,true), BOOK:book(p), CONTENT:p.contentHtml,
+      LENGTH:esc(p.readTime), SAVE:save(p,true), BOOK:book(p), CONTENT:withAliases(p),
       TOC:p.toc.map(t=>`<a href="#${t.id}">${esc(t.text)}</a>`).join('\n')+(checklist?'<a href="#checklist">Your checklist</a>':''),
       CHECKLIST:checklist, DESTINATION:esc(p.meta.destination||'/services'), ACTION:esc(p.meta.action||'Explore services'),
       BRIEF:esc(p.meta.brief||'site'), RELATED:related.map(card).join('\n')

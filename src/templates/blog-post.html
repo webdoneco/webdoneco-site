@@ -15,8 +15,9 @@
  </section>
  <div class="wrap gdRead gdSpace" id="reading">
   <nav class="gdContents" aria-label="On this page">
-   <span class="kicker">In this guide</span>
-   <div class="gdOutline">{{TOC}}</div>
+   <span class="kicker gdTocTitle">In this guide</span>
+   <button id="gdToggle" aria-expanded="false" aria-controls="gdOutline" hidden>@book@ In this guide @down@</button>
+   <div class="gdOutline" id="gdOutline">{{TOC}}</div>
    <div class="gdReadingTools" hidden><span>Text size</span><button id="gdSmaller" aria-label="Decrease text size" type="button">A−</button><button id="gdLarger" aria-label="Increase text size" type="button">A+</button></div>
   </nav>
   <div class="gdBody">

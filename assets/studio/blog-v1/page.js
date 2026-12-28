@@ -229,7 +229,8 @@ if(scene){
   index=(n+count)%count;
   pitches.forEach((pitch,i)=>{
     const d=(i+count-index)%count;
-    pitch.hidden=d!==0;
+    pitch.setAttribute('aria-hidden', String(d!==0));
+    pitch.toggleAttribute('inert', d!==0);
     press(picks[i],!d);
     books[i].dataset.place=!d?'front':d===1?'right':d===count-1?'left':'back';
     books[i].tabIndex=d?-1:0;
@@ -246,7 +247,7 @@ if(scene){
  play.onclick=()=>{auto=!auto;hover=focused=false;schedule()};
  scene.addEventListener('focusin',()=>{focused=true;schedule()});
  scene.addEventListener('focusout',e=>{if(!scene.contains(e.relatedTarget)){focused=false;schedule()}});
- for(const el of [shelf,$('#gdPitches .actions')?.parentElement?.parentElement].filter(Boolean)){
+ for(const el of [shelf,$('#gdPitches')].filter(Boolean)){
   el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
   el.addEventListener('pointerleave',()=>{hover=false;schedule()});
  }
@@ -276,7 +277,20 @@ if($('#guide')){
  const share=$('#gdShare'),body=$('.gdProse'),scale=$('.gdReadingTools'),smaller=$('#gdSmaller'),larger=$('#gdLarger');
  const meter=$('.gdReading i'),links=all('.gdOutline a'),targets=links.map(a=>document.getElementById(a.hash.slice(1)));
  let font=0,queued=false,measured=-2;
- const url=$('link[rel=canonical]').href;
+ const url=location.hostname.endsWith('.pages.dev')?location.origin+location.pathname:$('link[rel=canonical]').href;
+ const outline=$('#gdOutline'),toggleGuide=$('#gdToggle'),compact=matchMedia('(max-width:820px)');
+ function contents(open){
+  toggleGuide.hidden=!compact.matches;
+  toggleGuide.setAttribute('aria-expanded',String(open));
+  outline.hidden=!open;
+  $('.gdContents').classList.toggle('gdCollapsed',!open);
+ }
+ toggleGuide.onclick=()=>contents(outline.hidden);
+ compact.addEventListener('change',()=>contents(!compact.matches));
+ contents(!compact.matches);
+ outline.addEventListener('click',event=>{
+  if(compact.matches && event.target.closest('a'))contents(false);
+ });
  share.hidden=false;share.onclick=()=>copyText(url,'Guide link copied.');
  scale.hidden=false;
  function update(){
