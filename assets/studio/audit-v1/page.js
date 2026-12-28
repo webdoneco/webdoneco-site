@@ -199,7 +199,18 @@ function choose(type){
  form.elements.audit.value=type;dirty();
  document.dispatchEvent(new Event('wd:plan'));
 }
-for(const a of all('a[data-pick]'))a.addEventListener('click',()=>choose(a.dataset.pick));
+const stacked=matchMedia('(max-width:960px)');
+function openRequest(fromURL=false){
+ if(location.hash!=='#enquire')history.pushState(null,'','#enquire');
+ const compact=stacked.matches;
+ (compact?form:$('#enquire')).scrollIntoView({behavior:still?'instant':'smooth',block:'start'});
+ (fromURL&&!compact?form.elements.name:form).focus({preventScroll:true});
+}
+for(const a of all('a[data-pick],#auUse'))a.addEventListener('click',e=>{
+ if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+ if(a.dataset.pick)choose(a.dataset.pick);
+ if(stacked.matches){e.preventDefault();openRequest()}
+});
 $('#auUse').onclick=()=>{
  if(busy)return;
  focus.selectedIndex=types.findIndex(b=>b.getAttribute('aria-pressed')==='true')+1;
@@ -217,10 +228,7 @@ $('#auStart').onsubmit=e=>{
  }
  entry.value=site.value=url;
  choose('basic');
- if(location.hash!=='#enquire')history.pushState(null,'','#enquire');
- const target=mobile.matches?form:$('#enquire');
- target.scrollIntoView({behavior:still?'instant':'smooth',block:'start'});
- form.elements.name.focus({preventScroll:true});
+ openRequest(true);
 };
 function lock(value){
  busy=value;
