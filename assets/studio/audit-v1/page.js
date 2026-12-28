@@ -258,8 +258,8 @@ form.onsubmit=async ev=>{
  data.subject=plan.name+' request · '+plan.cost+' | WebDone Co.';
  data.audit=plan.name+' · '+plan.cost;
  data.site=url;
- data.focus=focus.value||'Help me choose a page';
- data.message=[data.audit,url,data.focus,message].filter(Boolean).join('\n\n');
+ data.priority_page=focus.value||'Help me choose a page';
+ data.message=[data.audit,url,data.priority_page,message].filter(Boolean).join('\n\n');
  if(!production){
    status.textContent='Preview only. '+plan.name+' · '+channels+' included. Nothing was sent.';
    return;
