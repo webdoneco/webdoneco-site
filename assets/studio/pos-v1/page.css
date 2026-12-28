@@ -212,7 +212,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 #poProducts button{background:radial-gradient(ellipse at 50% 25%,#364967,#16243e 72%);border:1px solid #425776;display:grid;position:relative;grid-template-columns:1fr auto;text-align:left;border-radius:15px;padding:12px 18px 17px;align-items:center;gap:8px}
 #poProducts button:not(:disabled):hover{border-color:var(--poSun);transform:translateY(-3px)}
 #poProducts img{grid-column:1/-1;height:clamp(100px,10vw,155px);justify-self:center;width:100%;object-fit:contain;filter:drop-shadow(0 6px 5px #03091382)}
-#poProducts [data-sku="1"] img,#poProducts [data-sku="3"] img{object-position:50% 95%;transform:translateY(-8%) scale(1.18)}
+#poProducts [data-sku="1"] img,#poProducts [data-sku="3"] img{width:82%;object-position:50% 95%;transform:translateY(-8%) scale(1.18)}
 #poProducts b{font:700 clamp(16px,1.4vw,21px)/1.18 var(--heading);letter-spacing:-.035em}
 #poProducts strong{font-size:20px;color:#ffae7d}
 #poProducts small{display:block;font-size:13px;letter-spacing:0;text-transform:none;color:#c0d0e6;font-weight:400}
