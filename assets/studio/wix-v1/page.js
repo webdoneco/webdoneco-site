@@ -182,12 +182,12 @@ const original=send.innerHTML;
 const production=['webdoneco.com','www.webdoneco.com'].includes(location.hostname);
 const preview='Preview only. This form won’t send a message.';
 function pageCount(){return count.value==='13'?'13+':count.value}
-function recalc(){
+function recalc(manual=false){
+ if(manual)document.dispatchEvent(new Event('wd:estimate'));
  const n=Number(count.value);
  suggestion=Math.max(n>12?3:n>8?2:n>4?1:0,[0,1,2,2,3][goal.selectedIndex]);
  $('#wxCountLabel').textContent=pageCount();
  count.setAttribute('aria-valuetext',n>12?'13 or more pages':n+(n===1?' page':' pages'));
- count.style.setProperty('--pct',((n-1)/12*100)+'%');
  $('#wxPick').textContent=plans[suggestion][0];
  $('#wxPrice').textContent=(suggestion===3?'':'From ')+plans[suggestion][1];
  $('#wxWhy').textContent=[
@@ -197,7 +197,7 @@ function recalc(){
   goal.value==='shop'?'We’ll review your products, payments or account features first.':'We’ll map the pages and templates before we quote.'
  ][suggestion]+(build==='Redesign'?' We’ll also review your existing URLs.':'');
 }
-for(const b of buildBtns)b.onclick=()=>{build=b.dataset.build;choose(buildBtns,b);recalc()};
+for(const b of buildBtns)b.onclick=()=>{build=b.dataset.build;choose(buildBtns,b);recalc(true)};
 count.oninput=recalc;goal.onchange=recalc;recalc();
 function notes(){return [platform&&'Editor preference – '+platform,scopeDraft].filter(Boolean).join('\n')}
 function syncDraft(){
@@ -205,6 +205,7 @@ function syncDraft(){
 }
 function prepare(selected,scope='',editor=''){
  if(busy)return;
+ document.dispatchEvent(new Event('wd:plan'));
  pkg.value=selected;scopeDraft=scope;platform=editor;syncDraft();dirty();
 }
 $('#wxTake').onclick=()=>prepare(plans[suggestion][0],build+' · '+pageCount()+(count.value==='1'?' page':' pages')+' · '+goal.selectedOptions[0].textContent);
