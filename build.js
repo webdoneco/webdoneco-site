@@ -118,12 +118,18 @@ function publicPath(file) {
   return file === '/index.html' ? '/' : file.replace(/\.html$/, '');
 }
 
+// Only record a modification date for a substantive content change.
+const contentUpdates = {
+  'wix-development.html': '2026-12-28',
+  'pos-software.html': '2026-12-28',
+};
+
 function generateSitemap(pageFiles, blogPosts) {
   const urls = [];
   for (const fileName of pageFiles) {
     if (SITEMAP_EXCLUDE.includes(fileName)) continue;
     const meta = getPageSeoMeta(fileName);
-    urls.push({ ...meta });
+    urls.push({ ...meta, lastmod: contentUpdates[fileName] });
   }
   for (const post of blogPosts) {
     urls.push({
@@ -728,7 +734,7 @@ function build() {
     '- [Web development](' + SITE_URL + '/web-development) — websites, stores and custom builds.',
     '- [WordPress and WooCommerce](' + SITE_URL + '/wordpress-development)',
     '- [Shopify](' + SITE_URL + '/shopify-development)',
-    '- [Wix development](' + SITE_URL + '/wix-development) — Wix website design and redesign.',
+    '- [Wix development](' + SITE_URL + '/wix-development) — Wix and Wix Studio website design, redesigns, bookings and lead forms.',
     '- [Website speed optimization](' + SITE_URL + '/speed-optimization) — site performance audits, Core Web Vitals and implementation.',
     '- [Custom web app development](' + SITE_URL + '/custom-development) — client portals, internal dashboards and API integrations.',
     '- [SaaS development](' + SITE_URL + '/saas-development)',
@@ -741,7 +747,7 @@ function build() {
     '- [AI and automation](' + SITE_URL + '/ai-workflow-automation) — AI agents, n8n workflows, CRM integrations and follow-up.',
     '- [CRM setup and integrations](' + SITE_URL + '/crm-solutions) — sales pipelines, data migration, follow-up reminders and reporting.',
     '- [Custom business tools](' + SITE_URL + '/online-tools) — price calculators, quote forms, booking requests and internal dashboards.',
-    '- [Point of sale software](' + SITE_URL + '/pos-software) — checkout, inventory and reporting for stores and branches.',
+    '- [Point of sale software](' + SITE_URL + '/pos-software) — custom checkout, returns, stock control and reporting for retail shops, cafés and multiple branches.',
     '- [Website care](' + SITE_URL + '/website-maintenance)',
     '- [Website fixes](' + SITE_URL + '/website-fixes)',
     '- [White-label agency partnerships](' + SITE_URL + '/white-label-partnerships) — web development, SEO, advertising and automation under your agency brand.',
