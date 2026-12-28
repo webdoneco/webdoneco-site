@@ -31,33 +31,33 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 :root{--poEdge:#39516e;--poFaint:#0c1628;--poSun:#ff7c46}
 .poSec,.poHero{padding-block:clamp(74px,7.6vw,124px);position:relative}
 .poAlt{border-block:1px solid #a9d5ff19;background:linear-gradient(130deg,#10192c,#0c1424 70%)}
-.poSplit,.poHead,.poDuo,.poCards,.poSteps,.poWorkspace,.poFields{display:grid}
+.poSplit,.poHead,.poCards,.poSteps,.poFields{display:grid}
 .poSplit{grid-template-columns:.92fr 1.08fr;gap:6%;align-items:center}
-:is(.poSplit,.poHead,.poDuo,.poCards,.poSteps,.poWorkspace,.poFields)>*{min-width:0}
+:is(.poSplit,.poHead,.poCards,.poSteps,.poFields)>*{min-width:0}
 .poHead{grid-template-columns:1.25fr 1fr;gap:6%;align-items:end;margin-bottom:clamp(26px,3.6vw,54px)}
 .poHead p{max-width:515px;justify-self:end}
 .poSplit h2+p,.poIntro p{margin-top:24px;max-width:555px}
 .poSplit p+.text,.poSplit h2+.text{margin-top:24px}
 .poHero{padding-block:clamp(80px,8.2vw,139px);background:radial-gradient(ellipse at 85% 30%,#5c30284f,transparent 43%),radial-gradient(ellipse at 51% 65%,#20345961,transparent 55%)}
-.poHero:before,.poMat:before,.poDiagram:before,.poEnd:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#c2d5fb11 1px,transparent 1px),linear-gradient(90deg,#c2d5fb11 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(110deg,transparent 3%,black 90%)}
+.poHero:before,.poEnd:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#c2d5fb11 1px,transparent 1px),linear-gradient(90deg,#c2d5fb11 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(110deg,transparent 3%,black 90%)}
 .poHero .poSplit{grid-template-columns:1fr 1.11fr;gap:5%;position:relative}
 .poIntro h1{font-size:clamp(58px,6.38vw,98px);letter-spacing:-.074em;line-height:1.015;margin:25px 0 0}
 .poIntro h1 em{color:#ff7942}
 .poIntro p{font-size:clamp(17px,1.38vw,21px);max-width:515px}
 .poIntro .btn.outline{gap:10px}
-.poFacts,.poCaption,.poBar,.poChrome,.poRail,.poMast,.poDevice,.poTones,.poSwitch,.poBar>*{display:flex;align-items:center}
+.poFacts,.poCaption,.poBar,.poSwitch,.poBar>*{display:flex;align-items:center}
 .poFacts{margin-top:25px;color:#c0cee3;font-size:15px}
 .poFacts a{padding-right:18px;margin-right:18px;border-right:1px solid #46516a}
 .poFacts a:hover,.poFacts a:hover strong{color:var(--poHot)}
-.poRail button,.poDevice button,.poSwitch button,.poTones button{background:#141e33;border:1px solid #334057;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:8px 18px;border-radius:12px;color:#d9e1ee;font-size:14px;font-weight:700}
-.poRail :is(button:hover,[aria-pressed=true]),.poDevice :is(button:hover,[aria-pressed=true]),.poSwitch :is(button:hover,[aria-pressed=true]),.poTones :is(button:hover,[aria-pressed=true]){background:#40241f;border-color:#ff804a;color:#fff}
-.poTools fieldset,.poCalc fieldset{padding:0;border:0;margin:0;min-width:0}
-:is(.poTools,.poCalc) :is(legend,label){display:flex;justify-content:space-between;align-items:center;width:100%;padding:0;margin:23px 0 10px;font-weight:700;font-size:15px}
-.poTools fieldset,.poCalc fieldset{margin-top:22px}
-:is(.poTools,.poCalc) legend{margin-top:0}
-.poTools input,.poCalc select{border-radius:10px;border:1px solid #4a5972;min-height:50px;background:#091325;padding:12px;color:white;font:400 16px Inter;width:100%}
-.poTones,.poDevice,.poSwitch{gap:7px}
-.poTones button,.poSwitch button{flex:1;padding-inline:4px;font-size:13px}
+.poSwitch button{background:#141e33;border:1px solid #334057;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:8px 18px;border-radius:12px;color:#d9e1ee;font-size:14px;font-weight:700}
+.poSwitch :is(button:hover,[aria-pressed=true]){background:#40241f;border-color:#ff804a;color:#fff}
+.poCalc fieldset{padding:0;border:0;margin:0;min-width:0}
+:is(.poCalc) :is(legend,label){display:flex;justify-content:space-between;align-items:center;width:100%;padding:0;margin:23px 0 10px;font-weight:700;font-size:15px}
+.poCalc fieldset{margin-top:22px}
+:is(.poCalc) legend{margin-top:0}
+.poCalc select{border-radius:10px;border:1px solid #4a5972;min-height:50px;background:#091325;padding:12px;color:white;font:400 16px Inter;width:100%}
+.poSwitch{gap:7px}
+.poSwitch button{flex:1;padding-inline:4px;font-size:13px}
 .poCalc{padding:clamp(26px,2.7vw,42px);display:block;border:var(--poLine);border-radius:21px}
 .poCompare,.poFine{margin:23px auto 0;font-size:15px;max-width:920px;text-align:center}
 .poCompare a,.poQuestions a{color:#ffc39c;text-decoration:underline;text-underline-offset:4px}
@@ -141,9 +141,9 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 .poIntro .btn{gap:6px;min-height:50px;font-size:14px;padding-inline:4px}
 .poFacts{font-size:13px;margin-top:18px}
 .poFacts a{margin-right:12px;padding-right:12px}
-.poRail button{flex:1;padding-inline:3px;font-size:12px;border-radius:9px}
+
 .poSec{padding-block:55px}
-.poTools,.poCalc,.poCards article,.poDuo article,#poForm{padding:20px}
+.poCalc,.poCards article,#poForm{padding:20px}
 .poSteps{grid-template-columns:1fr;margin-top:32px;gap:28px}
 .poSteps li{padding-left:65px}
 .poSteps li span{position:absolute;left:0;top:0;flex-direction:column;padding:10px;gap:6px;font-size:13px}
@@ -154,9 +154,9 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 }
 @media(max-width:370px){
 .poIntro .actions{grid-template-columns:1fr}
-.poTools,.poCalc,.poCards article,.poDuo article,#poForm{padding:15px}
-.poFacts{font-size:12px}.poRail button{font-size:11px}
-.poSwitch,.poTones{gap:4px}
+.poCalc,.poCards article,#poForm{padding:15px}
+.poFacts{font-size:12px}
+.poSwitch{gap:4px}
 .poSwitch .icon{display:none}
 .poCalc .btn{padding-inline:10px}
 }
@@ -182,7 +182,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 .poScan:after{content:"";position:absolute;top:2px;left:0;width:100%;height:8cqw;background:linear-gradient(#ff76372c,transparent)}
 .motion-ok .poScan{animation:poScan 3.4s ease-in-out infinite alternate}
 @keyframes poScan{0%{top:8%;opacity:.45}55%{opacity:1}100%{top:88%;opacity:.6}}
-.poSlip{position:absolute;top:25%;right:1.7%;background:#faf5e9;color:#151929;width:36%;padding:3.75cqw 3.25cqw 3cqw;border-radius:2.25cqw 2.25cqw 0 0;text-align:center;font:700 2.55cqw var(--heading);transform:rotate(7deg);box-shadow:0 4cqw 5cqw #050a1687}
+.poSlip{position:absolute;top:22%;right:4.4%;background:#faf5e9;color:#151929;width:36%;padding:3.75cqw 3.25cqw 3cqw;border-radius:2.25cqw 2.25cqw 0 0;text-align:center;font:700 2.55cqw var(--heading);transform:rotate(7deg);box-shadow:0 4cqw 5cqw #050a1687}
 .poSlip:after{content:"";display:block;position:absolute;left:0;bottom:-1.06cqw;width:100%;height:1.16cqw;background:linear-gradient(135deg,#faf5e9 50%,transparent 50%) 0 0/2.25cqw 1.2cqw repeat-x,linear-gradient(225deg,#faf5e9 50%,transparent 50%) 0 0/2.25cqw 1.2cqw repeat-x}
 .poTick{width:6.5cqw;height:6.5cqw;justify-content:center;margin:0 auto 1.25cqw;background:#c9f2dd;border-radius:50%;font-size:3.6cqw;color:#0d6e54}
 .poSlip>strong{display:block;font:700 6.1cqw/1.15 var(--heading);letter-spacing:-.06em}
@@ -192,7 +192,7 @@ main p{font-size:clamp(16px,1.2vw,19px);color:var(--poLight)}
 .poSlip small{color:#41465a;letter-spacing:.13em;font-size:1.8cqw}
 .motion-ok .poSlip{animation:poReceipt 5.7s ease-in-out infinite alternate}
 @keyframes poReceipt{to{transform:translateY(-2cqw) rotate(4deg)}}
-.poTag{position:absolute;left:0;bottom:-3%;padding:2.15cqw 3cqw;background:#152239;border:1px solid #506580;border-radius:2cqw;box-shadow:0 2cqw 6cqw #01081777;gap:2cqw}
+.poTag{position:absolute;left:0;bottom:-6%;padding:2.15cqw 3cqw;background:#152239;border:1px solid #506580;border-radius:2cqw;box-shadow:0 2cqw 6cqw #01081777;gap:2cqw}
 .poTag>.icon{width:5.1cqw;height:5.1cqw}
 .poTag span{font-size:2.1cqw;color:#c4d3e5}
 .poTag b{color:white;gap:1cqw;font-size:2.6cqw}
