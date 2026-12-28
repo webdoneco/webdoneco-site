@@ -18,9 +18,9 @@ topics: traffic conversion customers sales speed mobile form enquiries redesign
 prompt: Visitors leave without asking
 step: Try the main enquiry form on a phone. Check for an on-screen confirmation and make sure one complete message reaches the right inbox.
 section: 6-the-form-doesnt-reach-you
-brief: fix
-action: Get help with a website issue
-destination: /website-fixes#enquire
+contact: /website-fixes#enquire
+action: Prepare a repair brief
+destination: /website-fixes#planner
 tasks: Open the landing page on mobile data | Check the main action with one thumb | Compare the page with the promise in the search result | Follow a marked test enquiry into the correct inbox | Record and retest the biggest obstacle
 ---
 Before spending more to bring people to your website, find out whether someone can finish the task they came for. Pick one service, one landing page and one phone. Walk through the journey as a first-time visitor.

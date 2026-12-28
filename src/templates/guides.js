@@ -3,6 +3,7 @@
 // All reading, navigation, search and structured data use the same Markdown posts.
 module.exports = function guides({ layout, posts, origin, escapeHtml: esc, formatDate }) {
   const url = p => '/blog/' + p.slug;
+  const contact = p => esc(p.meta.contact || '/contact?brief='+encodeURIComponent(p.meta.brief||'site')+'#quote');
   const pad = n => String(n).padStart(2,'0');
   const themes = ['agency','store','design','search'];
   const theme = p => themes.includes(p.meta.theme) ? p.meta.theme : 'search';
@@ -100,7 +101,7 @@ ${Object.entries(tags).map(([key,v])=>`<meta ${key.startsWith('twitter')?'name':
          <span>${esc(p.category)} &nbsp; / &nbsp; First check</span>
          <h3>${esc(p.toc.find(t=>t.id===p.meta.section).text.replace(/^\d+\.\s*/,''))}</h3>
          <p>${esc(p.meta.step)}</p>
-         <div class="actions"><a class="btn outline" href="${url(p)}#${p.meta.section}">Read this section @book@</a><a class="text" href="/contact?brief=${esc(p.meta.brief||'site')}#quote">Ask our team @up@</a></div>
+         <div class="actions"><a class="btn outline" href="${url(p)}#${p.meta.section}">Read this section @book@</a><a class="text" href="${contact(p)}">Ask our team @up@</a></div>
         </div>`;
       }).join('\n')
     };
@@ -137,7 +138,7 @@ ${Object.entries(tags).map(([key,v])=>`<meta ${key.startsWith('twitter')?'name':
       LENGTH:esc(p.readTime), SAVE:save(p,true), BOOK:book(p), CONTENT:withAliases(p),
       TOC:p.toc.map(t=>`<a href="#${t.id}">${esc(t.text)}</a>`).join('\n')+(checklist?'<a href="#checklist">Your checklist</a>':''),
       CHECKLIST:checklist, DESTINATION:esc(p.meta.destination||'/services'), ACTION:esc(p.meta.action||'Explore services'),
-      BRIEF:esc(p.meta.brief||'site'), RELATED:related.map(card).join('\n')
+      CONTACT:contact(p), RELATED:related.map(card).join('\n')
     };
     return {data,jumps};
   }
