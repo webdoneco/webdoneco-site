@@ -85,6 +85,7 @@ function getPageSeoMeta(fileName) {
     'speed-optimization.html',
     'saas-development.html',
     'seo-services.html',
+  'free-seo-audit.html',
   'local-seo.html',
     'google-meta-ads.html',
     'aeo-services.html',
@@ -123,6 +124,7 @@ const contentUpdates = {
   'wix-development.html': '2026-12-28',
   'pos-software.html': '2026-12-28',
   'faq.html': '2026-12-28',
+  'free-seo-audit.html': '2026-12-28',
 };
 
 function generateSitemap(pageFiles, blogPosts) {
@@ -168,6 +170,7 @@ const ACTIVE_SERVICES_PAGES = [
   'speed-optimization.html',
   'saas-development.html',
   'seo-services.html',
+  'free-seo-audit.html',
   'local-seo.html',
     'google-meta-ads.html',
     'aeo-services.html',
@@ -582,7 +585,7 @@ function build() {
       if (!home && (key === 'header' || key === 'footer')) {
         part = part.replace(' aria-current="page"', '')
           .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
-          .replaceAll('href="/contact.html#quote"', fileName === 'blog.html' ? 'href="/contact#quote"' : 'href="#enquire"')
+          .replaceAll('href="/contact.html#quote"', ['blog.html', 'free-seo-audit.html'].includes(fileName) ? 'href="/contact#quote"' : 'href="#enquire"')
           .replaceAll('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"')
           .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
       }
@@ -741,6 +744,7 @@ function build() {
     '- [SaaS development](' + SITE_URL + '/saas-development)',
     '- [Telegram bot development](' + SITE_URL + '/telegram-bots) — lead intake, support, order updates and team approvals.',
     '- [SEO and AI search](' + SITE_URL + '/seo-services) — SEO, AEO, GEO and AI search services.',
+    '- [Free SEO audit](' + SITE_URL + '/free-seo-audit) — a two-page review, interactive sample report and optional $99 deep audit.',
     '- [Local SEO](' + SITE_URL + '/local-seo) — Google Business Profile, local listings, location pages and reporting.',
     '- [Answer engine optimization](' + SITE_URL + '/aeo-services) — customer question research, answer writing and verification.',
     '- [Generative engine optimization](' + SITE_URL + '/geo-services) — AI search visibility, source reviews and citation analysis.',

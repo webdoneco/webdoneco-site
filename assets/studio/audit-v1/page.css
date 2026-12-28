@@ -1,0 +1,372 @@
+:root{--auEdge:1px solid #a4c6f333;--auGlow:#ff8750;--auSoft:#bdcde5;--auMint:#70e2c7;--auGlass:linear-gradient(126deg,#1d2e49,#121d32 80%)}
+.site-header .nav-links>.nav-item:first-child .nav-link{color:#c4ccdd;background:none}
+.site-header .nav-links>.nav-item:first-child .nav-link:hover,.site-header a[aria-current=page]{color:#fff;background:#ff6b351c}
+#motion{color:var(--soft)}
+#motion:hover{color:white}
+#jumpList a{min-height:42px}
+main{overflow-x:clip}
+main .kicker,main .text{color:#ff915d}
+main .text:hover{color:white}
+main p{font-size:clamp(16px,1.19vw,19px);color:var(--auSoft)}
+main h3{font:700 clamp(23px,2.04vw,32px)/1.2 var(--heading);letter-spacing:-.04em}
+.auSr{position:absolute;overflow:hidden;white-space:nowrap;width:1px;height:1px;clip-path:inset(50%)}
+.auSpace{padding-block:clamp(76px,7.1vw,112px);position:relative}
+.auHero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 74% 43%,#2c3b5b62,transparent 44%),linear-gradient(130deg,#0d1628,#090e1c 78%);border-bottom:var(--auEdge)}
+.auHero:before,.auEnd:before,.auMap:before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(#b7d4ff0e 1px,transparent 1px),linear-gradient(90deg,#b7d4ff0e 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(110deg,transparent 7%,black);z-index:-1}
+.auHeroGrid,.auEndGrid,.auFocusGrid,.auFaqGrid,.auPlans{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:4%}
+.auHeroGrid{padding-block:clamp(55px,5vw,92px)}
+:is(.auHeroGrid,.auEndGrid,.auFocusGrid,.auFaqGrid,.auPlans,.auHead,.auWork,.auSteps,.auFields,.auTypes,.auSelect)>*{min-width:0}
+.auLead{position:relative;z-index:1}
+.auLead h1{font:700 clamp(76px,7.42vw,114px)/.98 var(--heading);letter-spacing:-.077em;margin:25px 0}
+.auLead em{color:#ff783c;background:linear-gradient(115deg,#ff9960 5%,#ff6325 73%);background-clip:text;-webkit-text-fill-color:transparent}
+.auLead p,.auEndIntro>p,.auFocusGrid>div>p,.auCent p{font-size:clamp(17px,1.33vw,21px);max-width:555px;line-height:1.62}
+.auURL,.auURL>span,.auShort,#auUrlHint,.auNode,.auStrip .wrap>div,.auReportTop,.auReportTop>div,.auMode,.auReportFoot,.auPageNo,.auCap,.auMeta,.auPath,.auPath>span,.auTypes button,#auTabs button,.auQuery,.auFine,.auSteps article>div,.auPartner,.auPlans li,.auReceiptTop,#auReviewSites,.auSelect span{display:flex;align-items:center}
+#auStart{margin:32px 0 23px}
+.auURL{padding:8px 8px 8px 21px;gap:13px;border:1px solid #7389af8c;background:linear-gradient(120deg,#1b2941,#121a2b);border-radius:17px;box-shadow:0 12px 28px #05081459,inset 0 1px #ffffff0d}
+.auURL:focus-within{border-color:var(--auGlow);box-shadow:0 0 0 4px #ff682b20}
+.auURL>span{color:#a5bada;gap:12px;flex:1;min-width:0}
+.auURL input{padding:8px 0;border:none;background:none;width:100%;min-width:0;color:#fff;font:400 18px/1.5 Inter,sans-serif;outline:none}
+.auURL button{min-height:54px;gap:13px;padding:0 20px}
+main .btn.primary{background:linear-gradient(115deg,#dc490e,#c03205);border-color:#ff895f}
+#auUrlHint,#auError{font-size:14px;margin-top:13px;color:var(--auSoft);gap:8px}
+#auUrlHint .icon{color:var(--auMint);width:16px;height:16px}
+#auError:empty{display:none}
+#auError{color:#ffb590;font-weight:700}
+.auShort{gap:25px;flex-wrap:wrap}
+.auShort .text{min-height:40px}
+.auShort .text:last-child{color:#dbe3f3}
+.auShort .text:last-child:hover{color:#ff985d}
+.auArt{aspect-ratio:600/560;position:relative;container-type:inline-size;isolation:isolate}
+.auArt:before{content:"";position:absolute;inset:3% 7% 1% 0;background:radial-gradient(closest-side,#f3672524,#fb6e120f 66%,transparent);border-radius:50%;z-index:-1}
+.auArt picture{position:absolute;width:82%;left:5%;top:6%;mix-blend-mode:lighten;pointer-events:none}
+.auArt img{width:100%}
+.auOrbit{position:absolute;left:34%;top:36%;width:65%;aspect-ratio:1;border:1px dashed #faa67452;border-radius:50%;transform:translate(-50%,-50%);z-index:-1}
+.auOrbit:after,.auOrbit:before{position:absolute;inset:-15%;content:"";border-radius:50%;border:1px solid #ff9e5b26}
+.auOrbit:before{inset:-30%;border:0;background:repeating-conic-gradient(#96caff63 0 .26deg,transparent .26deg 3deg);mask-image:radial-gradient(closest-side,transparent 97%,black 97.5%)}
+.auOrbit i{position:absolute;width:1.7%;height:1.7%;border-radius:100%;background:#ffa55b;box-shadow:0 0 16px 4px #ff731988}
+.auOrbit i:first-child{left:49%;top:-16%}
+.auOrbit i:nth-child(2){left:10%;top:18%;background:#98dfff;box-shadow:0 0 15px 4px #68b7ff73}
+.auOrbit i:last-child{right:2%;bottom:5%}
+.auLines{position:absolute;inset:0;width:100%;height:100%;stroke:#ff9e5eb3}
+.auLines circle{fill:#ff8041;stroke:#ffdec5;filter:drop-shadow(0 0 6px #ff6d30)}
+.auNode{position:absolute;background:linear-gradient(125deg,#263852f5,#121b2fef);border:1px solid #89aada5e;box-shadow:0 10px 26px #03091952,inset 0 1px #ffffff15;padding:2.4% 3.4%;border-radius:clamp(11px,2.6cqw,18px);font:700 clamp(12px,3.05cqw,19px)/1.5 var(--heading);gap:.63em;letter-spacing:-.02em}
+.auNode .icon{color:#ff8f54}
+.auNode.a{left:65%;top:9.3%}
+.auNode.b{right:0;top:46.4%}
+.auNode.c{left:2%;top:71%}
+.motion-ok .auArt:not(.auOut) .auOrbit{animation:auSpin 52s linear infinite}
+.motion-ok .auArt:not(.auOut) picture{animation:auDrift 6s ease-in-out infinite alternate}
+.motion-ok .auArt:not(.auOut) .auNode{animation:auLit 9s ease-in-out infinite}
+.motion-ok .auArt .auNode.b{animation-delay:-6s}
+.motion-ok .auArt .auNode.c{animation-delay:-3s}
+@keyframes auSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes auDrift{to{transform:translateY(-1.5%) rotate(-1.7deg)}}
+@keyframes auLit{0%,33%,100%{transform:none}12%,22%{transform:translateY(-5%);border-color:#ff9c60b0;box-shadow:0 9px 30px #ff6b351f,inset 0 0 16px #ff932415}}
+.auStrip{background:#101a2c;border-bottom:var(--auEdge)}
+.auStrip .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-block:35px}
+.auStrip .wrap>div{gap:18px;padding-left:12%;border-left:var(--auEdge)}
+.auStrip .wrap>div:first-child{border:0;padding-left:0}
+.auStrip .icon{color:var(--auGlow);width:33px;height:33px}
+.auStrip strong,.auStrip span{display:block}
+.auStrip strong{font:700 clamp(18px,1.55vw,23px)/1.38 var(--heading);letter-spacing:-.035em}
+.auStrip span{color:var(--auSoft);font-size:clamp(14px,1.08vw,16px);margin-top:4px}
+.auHead{display:grid;grid-template-columns:1.4fr 1fr;gap:7%;align-items:end;margin-bottom:47px}
+.auHead p{max-width:460px;justify-self:end}
+.auReport{border:1px solid #6c81a277;border-radius:26px;overflow:hidden;background:var(--auGlass);box-shadow:0 22px 70px #0003}
+.auReportTop,.auReportFoot{justify-content:space-between;gap:16px;padding:24px 3.3%;flex-wrap:wrap}
+.auReportTop>div:first-child{gap:13px}
+.auReportTop b,.auReportTop span{display:block;line-height:1.2}
+.auReportTop b{letter-spacing:-.03em;font:700 21px var(--heading)}
+.auReportTop span{color:#c2d1e6;margin-top:2px;font-size:13px}
+.auMode{border:var(--auEdge);border-radius:13px;background:#0a1221;padding:5px;gap:4px}
+.auMode button{border:1px solid transparent;border-radius:9px;min-height:44px;font-size:15px;color:#c4d3e9;font-weight:700;padding:8px 22px}
+.auMode button[aria-pressed=true],.auTypes button[aria-pressed=true],#auTabs button[aria-pressed=true],.auSelect input:checked+span{background:linear-gradient(115deg,#4b2a21,#2f2225);color:white;border-color:#ff874e}
+.auWork{display:grid;grid-template-columns:minmax(265px,28%) 1fr;margin-inline:2.2%;background:#0c1526;border:var(--auEdge);border-radius:18px;overflow:hidden}
+.auRail{padding:clamp(22px,2.65vw,45px) 8%;display:flex;flex-direction:column}
+.auCap,.auMeta,.auPageNo,.auPaper small,.auQuery small{font:700 12px/1.45 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.auCap{gap:10px;color:#ff9964}
+#auTabs{display:grid;gap:10px;margin:30px 0}
+#auTabs button,.auTypes button{gap:12px;min-height:62px;padding:12px 16px;text-align:left;font-weight:700;line-height:1.3;color:#d4e1f4;letter-spacing:-.025em;border:1px solid #35455f;border-radius:12px;background:#142037}
+#auTabs button:hover,.auTypes button:hover{border-color:var(--auGlow)}
+#auTabs .icon:first-child,.auTypes .icon{color:var(--auGlow)}
+#auTabs button .icon:last-child{margin-left:auto;opacity:.45}
+#auTabs button[aria-pressed=true] .icon:last-child{opacity:1}
+.auPageNo{gap:18px;color:#b7c9e5;align-items:center;margin-top:auto}
+.auPageNo div{flex:1;background:#324760;border-radius:6px;height:4px}
+.auPageNo i{display:block;width:33%;height:100%;background:#ff7737;border-radius:6px}
+.motion-ok .auPageNo i{transition:width .32s ease}
+.auPaper{background:linear-gradient(120deg,#fff,#f1f5fb);color:#111f35;position:relative}
+.auPaper article{padding:clamp(27px,3.5vw,57px) 6%}
+.motion-ok .auPaper article:not([hidden]),.motion-ok #auRecommendations article:not([hidden]){animation:auEnter .32s ease-out}
+@keyframes auEnter{from{opacity:.45;transform:translateY(6px)}}
+.auMeta{justify-content:space-between;color:#a43a0c;gap:10px}
+.auMeta span:last-child{color:#506685}
+.auPaper h3{margin:17px 0 12px;font-size:clamp(27px,2.4vw,38px)}
+.auPaper p{font-size:clamp(16px,1.15vw,18px);color:#42536a;line-height:1.55}
+.auEvidence,.auTimeline,.auDiagram{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:20px 24px;border:1px solid #d5deeb;background:#edf2f9;border-radius:15px;margin:24px 0 28px}
+.auEvidence>div,.auTimeline>div{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.auPaper small{color:#586a83;font-size:11px}
+.auEvidence>div:last-child small{color:#0e6856}
+.auEvidence>div:first-child small{color:#9d3b12}
+.auEvidence .icon,.auDiagram>.icon{color:#c2430e}
+.auEvidence b,.auTimeline span{font:700 clamp(16px,1.31vw,20px)/1.3 var(--heading);letter-spacing:-.021em}
+.auTimeline{grid-template-columns:repeat(3,1fr)}
+.auTimeline>div{padding:0 0 12px;border-bottom:3px solid #fb7135}
+.auTimeline>div:nth-child(2){border-color:#598ad1}
+.auTimeline>div:last-child{border-color:#26856e}
+.auTimeline b{color:#45597b;font-size:14px}
+.auDiagram{grid-template-columns:1fr auto 1fr auto 1fr;text-align:center;gap:11px}
+.auDiagram span,.auDiagram strong{border:1px solid #c2d2e4;background:#fff;border-radius:9px;font-size:15px;font-weight:700;padding:10px 7px}
+.auDiagram strong{border-color:#75bcaa;color:#0e604f;background:#ebfff8}
+.auReco{display:flex;gap:13px;margin-top:18px}
+.auReco>.icon{border-radius:10px;background:#fbe5d9;color:#b13c08;padding:8px;width:35px;height:35px}
+.auReco:last-child>.icon{background:#d6f3e9;color:#116957}
+.auReco strong{display:block;margin-bottom:3px}
+#auPrint{color:#c4d5ed}
+.auReportFoot .text{min-height:40px}
+.auChoose,.auProcess{border-block:var(--auEdge);background:radial-gradient(ellipse at 90% 0,#20385d6b,transparent 65%),#0d1626}
+.auFocusGrid{gap:7%}
+.auFocusGrid>div>p,.auEndIntro>p,.auFaqGrid>div>p{margin-top:22px}
+.auTypes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.auMap{position:relative;background:radial-gradient(ellipse at top right,#81402561,transparent 55%),linear-gradient(138deg,#1c2f4c,#0e182b);border:var(--auEdge);border-radius:24px;padding:clamp(24px,3.2vw,55px);isolation:isolate;overflow:hidden}
+.auMap:before{mask-image:linear-gradient(145deg,transparent 16%,black);background-size:36px 36px}
+.auCap i{width:8px;height:8px;background:#6ce8c5;border-radius:50%;box-shadow:0 0 14px #56ffd876}
+.auPath{margin:23px 0 32px;color:#e6eefc}
+.auPath>span{gap:10px;background:#182842;padding:12px 18px;border-radius:11px;border:var(--auEdge);font-size:15px;font-weight:700;line-height:1.35}
+.auPath b{display:grid;place-items:center;position:relative;flex:1;min-width:36px}
+.auPath b:before{content:"";height:1px;background:#9e725b;width:100%;position:absolute;z-index:-1}
+.auPath b .icon{width:28px;height:28px;padding:4px;background:#362c34;border-radius:50%;color:#ffa46e}
+#auDestination{border-color:#f7864f9c;background:#492c25}
+.auMap h3{margin-bottom:12px}
+.auQuery{gap:14px;background:#09122188;border:var(--auEdge);border-radius:14px;padding:15px 19px;margin:21px 0;font-weight:700}
+.auQuery small{display:block;font-size:10px;color:#a5b9d6;margin-bottom:3px}
+.auQuery .icon{color:#a2caff}
+#auUse{min-height:40px}
+.auCent{text-align:center}
+.auCent .kicker{justify-content:center}
+.auCent .kicker:after{content:"";width:34px;height:2px;background:var(--orange)}
+.auCent p{margin:21px auto 0;max-width:670px}
+.auPlans{align-items:stretch;gap:23px;width:min(1100px,100%);margin:48px auto 25px}
+.auPlans article,.auPartner,#auForm{padding:clamp(26px,3.2vw,55px);border:var(--auEdge);border-radius:23px;background:var(--auGlass);position:relative}
+.auPlans article{display:flex;flex-direction:column}
+.auPlans article:first-child{background:radial-gradient(ellipse at 100% 0,#9142235e,transparent 58%),var(--auGlass);border-color:#ff763f87}
+.auMedal{position:absolute;top:40px;right:8%;border:var(--auEdge);border-radius:18px;padding:14px;background:linear-gradient(136deg,#2f425f,#131d31);box-shadow:0 5px #0b1324,0 13px 24px #040b1894,inset 0 1px #fff3;transform:rotate(7deg);color:#a9cbff;line-height:1}
+.auMedal .icon{width:32px;height:32px}
+.auPlans article:first-child .auMedal{color:#ffb488;background:linear-gradient(120deg,#a04018,#502316);border-color:#ff976791;box-shadow:0 5px #421e10,0 13px 32px #40170363,inset 0 1px #fff3}
+.auPlans h3{font-size:clamp(22px,2vw,28px);max-width:80%;margin-bottom:18px}
+.auCost{font:700 clamp(50px,4.9vw,72px)/1 var(--heading);letter-spacing:-.06em}
+.auCost span{font:400 15px/1.3 Inter,sans-serif;color:var(--auSoft);letter-spacing:0;white-space:nowrap}
+.auPlans p{font-size:16px;margin:18px 0 auto}
+.auPlans ul{display:grid;gap:15px;padding:25px 0 0;margin:22px 0 38px;border-top:var(--auEdge);list-style:none}
+.auPlans li{gap:11px;font-size:16px;line-height:1.5}
+.auPlans li .icon{color:var(--auMint);border-radius:100%;background:#67d7b41c;padding:4px;width:22px;height:22px;align-self:start}
+.auFine{gap:10px;justify-content:center;color:#c4d2e6;font-size:14px;text-align:center}
+.auSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:52px 0}
+.auSteps article>div{gap:15px;color:#839bbf;font:700 15px var(--heading)}
+.auSteps article>div:after{content:"";height:1px;background:linear-gradient(to right,#ff804aa8,#90a6c422);flex:1}
+.auSteps article>div .icon{color:#ff9967;width:48px;height:48px;padding:11px;border-radius:14px;background:#ff72341a;border:1px solid #ff78383d}
+.auSteps h3{margin:24px 0 13px}
+.auPartner{padding:27px 3%;gap:24px}
+.auPartner>.icon{width:43px;height:43px;color:var(--auGlow)}
+.auPartner h3{font-size:23px;margin-bottom:5px}
+.auPartner p{font-size:16px}
+.auPartner a{margin-left:auto;flex:none}
+.auFaqGrid{grid-template-columns:.8fr 1.3fr;align-items:start;gap:8%}
+.auFaqGrid a,.auEndIntro a{margin-top:20px}
+.auFaqGrid details:first-child{border-top:var(--auEdge)}
+.auFaqGrid summary{justify-content:space-between;line-height:1.3;padding:23px 0;font-size:clamp(18px,1.5vw,23px)}
+.auFaqGrid summary .icon{color:var(--auGlow)}
+.auFaqGrid summary:hover,.auFaqGrid [open] summary{color:#ffae83}
+.auFaqGrid [open] summary .icon{transform:rotate(45deg)}
+.auFaqGrid details p{max-width:690px;padding:0 6% 24px 0}
+.auEnd{background:radial-gradient(ellipse at 0 10%,#7237205c,transparent 55%),#0e1628;border-top:var(--auEdge);isolation:isolate}
+.auEndGrid{align-items:start;gap:7%;grid-template-columns:.94fr 1.06fr}
+.auReceipt{margin-top:34px;border-block:var(--auEdge);padding:25px 0;max-width:480px}
+.auReceiptTop{gap:12px;justify-content:space-between;font:700 clamp(18px,1.6vw,23px) var(--heading);letter-spacing:-.03em}
+.auReceiptTop strong{color:#ff996b;white-space:nowrap}
+.auReceipt p{margin-top:9px;font-size:16px}
+#auReviewSites{color:var(--auMint);gap:9px;font-size:15px;margin-top:16px;overflow-wrap:anywhere}
+#auForm{display:grid;gap:20px;box-shadow:0 23px 53px #0307133b}
+#auForm label,#auForm legend{font:700 15px/1.5 Inter,sans-serif}
+#auForm legend{margin:0;padding:0}
+#auForm fieldset{border:0;padding:0;margin:0;min-width:0}
+#auForm p{font-size:14px;line-height:1.55}
+#auForm label>span{font-weight:400;color:var(--auSoft)}
+.auFields,.auSelect{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
+.auSelect label{position:relative;cursor:pointer}
+.auSelect input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#auForm .auSelect span{min-height:52px;justify-content:center;gap:9px;border:1px solid #516581;background:#131c2f;border-radius:11px;font-size:15px;font-weight:700;padding:8px 6px;color:#deebff}
+#auForm .auSelect span .icon{color:var(--auGlow)}
+#auForm .auSelect input:checked+span{color:#fff;border-color:#ff8756;background:linear-gradient(120deg,#4b2a21,#2e2226)}
+#auForm .auSelect input:focus-visible+span{outline:2px solid #ffbb93;outline-offset:3px}
+#auForm :is(input:not([type=radio]),select,textarea){display:block;min-width:0;max-width:100%;width:100%;padding:13px 14px;margin-top:7px;font:400 16px/1.4 Inter,sans-serif;border-radius:11px;color:white;border:1px solid #6176959e;background:#0c1628;min-height:52px;resize:vertical}
+#auForm>*{min-width:0}
+#auForm select{cursor:pointer}
+#auForm ::placeholder,#auEntry::placeholder{opacity:1;color:#adbed6}
+#auForm :focus-visible{outline-offset:1px}
+#auHint{margin-top:3px}
+#auSafety{margin-top:-13px}
+#auStatus:empty{display:none}
+#auStatus{color:#e5edfe}
+#auStatus[data-state=success]{color:var(--auMint)}
+#auStatus[data-state=error]{color:#ffaf8c}
+.auPrivacy a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#auSend:disabled{opacity:.76;cursor:default}
+@media(min-width:961px) and (min-height:765px){
+.auEndIntro{position:sticky;top:calc(var(--bar) + 39px)}
+}
+@media(max-width:1170px){
+.auStrip .wrap>div{padding-left:6%;gap:12px}
+.auURL button{padding-inline:13px;gap:8px}
+.auURL{gap:8px;padding-left:13px}
+.auURL>span{gap:8px}
+.auURL input{font-size:16px}
+.auTypes button{padding-inline:12px;font-size:15px;gap:8px}
+.auMedal{top:27px}
+.auWork{grid-template-columns:245px 1fr}
+#auTabs button{padding-inline:12px;font-size:15px;gap:9px}
+.auDiagram{gap:6px;padding-inline:11px}
+.auPath>span{padding-inline:11px}
+.auReport .auMode button{font-size:14px}
+.auEndGrid{gap:4%;grid-template-columns:.83fr 1.17fr}
+.auFields{grid-template-columns:1fr}
+}
+@media(max-width:960px){
+.auHeroGrid,.auEndGrid,.auFocusGrid,.auFaqGrid{grid-template-columns:1fr;gap:36px}
+.auLead h1{font-size:clamp(73px,11.7vw,96px)}
+.auHeroGrid{padding-block:59px 8px;gap:0}
+.auHero .auLead,.auArt,.auEndGrid,.auFocusGrid,.auFaqGrid{width:min(91%,680px);margin:auto}
+.auArt{width:min(100%,525px);margin-top:15px}
+.auLead p,.auEndIntro p,.auFocusGrid>div>p,.auReceipt{max-width:100%}
+.auHero .auLead{width:100%}
+.auStrip .wrap>div{padding-inline:6%;display:block}
+.auStrip .wrap>div:last-child{padding-right:0}
+.auStrip strong{margin-top:8px}
+.auHead{grid-template-columns:1fr;gap:18px;margin-bottom:29px}
+.auHead p{max-width:570px;justify-self:start}
+.auWork{grid-template-columns:1fr}
+.auRail{padding:18px}
+#auTabs{grid-template-columns:repeat(3,1fr);margin:0;gap:9px}
+#auTabs button{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center}
+#auTabs button .icon:last-child,.auPageNo,#auRailTitle{display:none}
+.auPaper article{padding:38px 5%}
+.auMedal{top:25px;right:6%;padding:11px}
+.auMedal .icon{width:24px;height:24px}
+.auPlans{gap:15px}
+.auPlans li{font-size:15px}
+.auPlans article{padding:23px}
+.auPlans h3{max-width:77%}
+.auPartner{flex-wrap:wrap;gap:13px;padding:24px}
+.auPartner>div{flex:1}
+.auPartner a{width:100%;margin:0 0 0 55px}
+.auSteps{gap:3%}
+.auFields{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+.auStrip .wrap{padding-block:20px;grid-template-columns:1fr}
+.auStrip .wrap>div,.auStrip .wrap>div:first-child{padding:14px 0;display:flex;gap:19px;border:none}
+.auStrip .wrap>div+div{border-top:var(--auEdge)}
+.auStrip .icon{width:27px;height:27px}
+.auStrip strong{margin-top:0}
+.auPlans,.auSteps{grid-template-columns:1fr;gap:20px;margin-block:32px 24px}
+.auPlans article{padding:32px}
+.auSteps h3{margin-top:15px}
+.auSteps{gap:32px;margin-bottom:36px}
+.auFine{align-items:start;text-align:left}
+.auFine .icon{margin-top:3px}
+.auReportTop,.auReportFoot{padding:20px 4%}
+.auMode button{padding-inline:15px}
+.auDiagram{display:flex;flex-direction:column;gap:6px}
+.auDiagram span,.auDiagram strong{width:100%}
+.auDiagram>.icon,.auEvidence>.icon{transform:rotate(90deg)}
+.auEvidence{grid-template-columns:1fr;gap:9px}
+.auTimeline{padding:18px 16px;grid-template-columns:1fr;gap:13px}
+.auTimeline>div{padding-bottom:7px;grid-template-columns:.8fr 1fr;gap:2px 10px}
+.auTimeline small{grid-column:2}
+#auTabs button{flex-direction:column;font-size:14px;padding-inline:4px}
+.auRail{padding:12px}
+.auShort{gap:13px 23px}
+}
+@media(max-width:585px){
+.auHeroGrid{padding-top:44px}
+.auLead h1{font-size:clamp(53px,14.8vw,78px);margin:20px 0}
+.auLead p,.auFocusGrid>div>p,.auEndIntro>p,.auCent p{font-size:16px}
+.auSpace{padding-block:58px}
+.auURL{flex-direction:column;align-items:stretch;gap:6px;padding:8px}
+.auURL>span{padding:3px 9px 3px 10px}
+.auURL button{min-height:49px}
+#auUrlHint{font-size:13px;align-items:start}
+#auUrlHint .icon{margin-top:2px}
+#auStart{margin:22px 0 14px}
+.auShort{gap:0 17px}
+.auShort .text{font-size:14px;gap:6px;letter-spacing:-.02em}
+.auArt{margin-block:16px 3px}
+.auReport{border-radius:17px}
+.auReportTop{gap:17px}
+.auReportTop b{font-size:18px}
+.auMode{display:grid;grid-template-columns:1fr 1.2fr;width:100%;gap:4px}
+.auReport .auMode button{padding:6px 4px;font-size:14px}
+.auWork{margin-inline:0;border-inline:0;border-radius:0}
+.auRail{padding:10px 9px}
+#auTabs{gap:5px}
+#auTabs button{min-height:75px;font-size:13px;border-radius:9px;gap:5px}
+.auPaper article{padding:23px 17px 28px}
+.auMeta{font-size:10px;letter-spacing:.08em}
+.auPaper h3{font-size:24px}
+.auPaper p{font-size:15px}
+.auEvidence{padding:16px 17px;margin:17px 0 22px}
+.auReco{gap:10px;margin-top:16px}
+.auReco>.icon{width:28px;height:28px;padding:6px}
+.auReportFoot{padding-block:12px;gap:7px}
+.auReportFoot .text{font-size:13px;gap:5px}
+.auMap{padding:23px 18px}
+.auPath>span{padding:10px 11px;font-size:14px;gap:7px}
+.auPath{margin-block:19px 25px}
+.auTypes{gap:9px;margin-top:23px}
+.auTypes button{padding:10px 9px;min-height:59px;font-size:14px}
+.auQuery{font-size:15px}
+.auPlans article,#auForm{padding:22px 18px}
+.auCost span{font-size:14px}
+.auCost{font-size:51px}
+.auPlans h3{font-size:21px}
+.auPlans ul{gap:12px;margin-bottom:25px}
+.auFaqGrid,.auFocusGrid,.auEndGrid{gap:25px}
+.auPartner{display:block}
+.auPartner h3{margin-top:13px}
+.auPartner a{margin:17px 0 0}
+.auFaqGrid summary{font-size:18px;padding:19px 0}
+.auFields{grid-template-columns:1fr}
+.auSelect{gap:8px}
+#auForm .auSelect span{min-height:56px;font-size:14px;gap:5px;text-align:center;line-height:1.3}
+#auForm{gap:17px}
+}
+@media(max-width:382px){
+.auURL input{font-size:16px}
+.auShort{gap:0 13px}
+.auShort .text{font-size:13px}
+.auShort .text:first-child .icon,.auPath>span .icon,.auTypes button .icon,#auForm .auSelect .icon{display:none}
+.auCap{font-size:11px}
+.auTypes button{justify-content:center;text-align:center}
+.auPath>span{text-align:center}
+.auPlans .btn{padding:0 14px}
+.auReportFoot .text{font-size:12px}
+.auMedal{display:none}
+.auPlans h3{max-width:100%}
+.auTimeline>div{grid-template-columns:1fr}
+.auTimeline small{grid-column:1}
+}
+@media print{
+:root{color-scheme:light}
+@page{margin:14mm}
+body,main,.auReport,.auWork,.auPaper,.auReportTop{color:#102038;background:white!important;box-shadow:none;border:0;border-radius:0}
+body>:not(main),main>section:not(#sample),.auStrip,.auHead,.auReportFoot,.auMode button[aria-pressed=false],.auRail,.auReportTop img{display:none!important}
+main,.auWork,.auReport,.auPaper{display:block;overflow:visible}
+.auReportTop{padding:0 0 10px;border-bottom:1px solid #333}
+.auMode{margin:0;width:max-content;display:block}
+.auMode,.auMode button[aria-pressed=true],.auReportTop span{color:#102038;border:0;background:white}
+.auSample,.auPaper article{padding:0;margin:0}
+.auPaper article[data-print]{display:block!important;break-inside:avoid;padding-block:24px;animation:none!important}
+.auPaper h3{font-size:22px;margin-top:12px}
+.auPaper p,.auReco strong{font-size:14px}
+.auEvidence,.auDiagram,.auTimeline{margin-block:12px;padding:12px}
+}
