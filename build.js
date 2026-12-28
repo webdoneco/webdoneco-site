@@ -122,6 +122,7 @@ function publicPath(file) {
 const contentUpdates = {
   'wix-development.html': '2026-12-28',
   'pos-software.html': '2026-12-28',
+  'faq.html': '2026-12-28',
 };
 
 function generateSitemap(pageFiles, blogPosts) {
@@ -756,6 +757,7 @@ function build() {
     '',
     '- [About WebDone Co.](' + SITE_URL + '/about) — how we work with businesses and agency partners, selected projects and our website launch checklist.',
     '- [Portfolio](' + SITE_URL + '/portfolio)',
+    '- [Project FAQs](' + SITE_URL + '/faq) — pricing, timelines, website platforms, search, business systems and support.',
     '- [WebDone Co. blog](' + SITE_URL + '/blog)',
     ...blogPosts.map(post => '- [' + post.title + '](' + SITE_URL + '/blog/' + post.slug + ')'),
     '- [Enquiry calculator](' + SITE_URL + '/#opportunity) — estimate the enquiries needed for a monthly client goal.',
