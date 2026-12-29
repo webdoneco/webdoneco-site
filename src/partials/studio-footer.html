@@ -41,7 +41,7 @@
     <nav class="wf-map" aria-label="Page directory">{{DIRECTORY}}</nav>
     <div class="wf-base">
       <div class="wf-contact">
-        <div class="wf-mail"><a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a><button id="wfCopy" type="button" aria-label="Copy email address" title="Copy email address" hidden>{{COPY}}</button><span role="status" id="wfNotice"></span></div>
+        <div class="wf-mail"><a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a><button id="wfCopy" type="button" aria-label="Copy email address" title="Copy email address" hidden>{{COPY}}</button><span role="status" id="wdMailStatus"></span></div>
         <a href="https://wa.me/923114005856" target="_blank" rel="noopener">{{CHAT}} WhatsApp {{UP}}</a>
       </div>
       <div class="wf-social">
@@ -54,7 +54,7 @@
       <div class="wf-controls"><button id="motion" type="button" hidden>Pause animations</button><a href="#main" class="wf-top">Back to top {{TOP}}</a></div>
     </div>
     <div class="wf-dock"></div>
-    <div class="wf-legal">
+    <div class="wf-legal" id="wdCopyright">
       <span class="wf-rights">© <span id="year">2026</span> <b>WebDone Co.</b> All rights reserved.</span>
       <a href="/privacy-policy">Privacy Policy</a>
       <a href="/terms">Terms &amp; Conditions</a>

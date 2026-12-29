@@ -5,7 +5,7 @@
 .wn-icon{height:1.3em;width:1.3em;flex:none;vertical-align:middle}
 /* Floating navigation. The outside of the bar stays clear of the page controls. */
 #siteHeader{--wn-shell:min(95%,1396px);--wn-top:10px;--wn-bottom:84px;--wn-tint:#ff8656;pointer-events:none;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#siteHeader:before{display:none}
+#siteHeader:before{content:"";display:block;pointer-events:none;position:absolute;top:0;inset-inline:0;height:var(--wn-bottom);background:linear-gradient(#0a0f1efa,#0a0f1e80 77%,transparent);opacity:1;z-index:-1}
 #siteHeader:after{bottom:0;left:50%;translate:-50% 0;width:min(89%,1320px);height:1px;background:linear-gradient(90deg,transparent,#ff743d 8%,#ff9952 92%,transparent)}
 #siteHeader .nav-wrap{pointer-events:auto;isolation:auto;position:relative;gap:clamp(11px,1.18vw,21px);width:var(--wn-shell);height:66px;margin:var(--wn-top) auto 0;padding:0 11px 0 clamp(16px,1.68vw,29px);background:linear-gradient(114deg,#19253afa,#0d1628f7 40%,#101a2dfc 85%,#392634fb);border-radius:21px;border:1px solid #a4c1ec36;box-shadow:0 8px 26px #01071843,inset 0 1px #fff1;transition:box-shadow .3s,border-color .3s}
 #siteHeader .nav-wrap:before{content:"";position:absolute;inset:-1px 0 auto 0;width:39%;margin-left:6%;height:1px;background:linear-gradient(90deg,transparent,#ff945eb3,transparent);pointer-events:none}
@@ -168,7 +168,7 @@ html:has(#mobileMenu.open){overflow:hidden}
 #siteHeader .nav-wrap{height:61px;width:var(--wn-shell);padding:0 8px 0 13px;gap:9px;border-radius:17px}
 #siteHeader .nav-cta{margin-left:auto;border-radius:12px}
 #siteHeader .hamburger{border-radius:12px;width:42px;min-height:42px}
-#siteHeader .mobile-menu{width:var(--wn-shell);margin:7px auto 0;border-radius:18px;pointer-events:auto;box-shadow:0 16px 25px #02071459;background:radial-gradient(ellipse at top left,#1b2a42,#0e1729 66%);scrollbar-width:thin}
+#siteHeader .mobile-menu{width:var(--wn-shell);margin:7px auto 0;border-radius:18px;pointer-events:auto;box-shadow:0 16px 25px #02071459;background:radial-gradient(ellipse at top left,#1b2a42,#0e1729 66%);scrollbar-width:thin;scrollbar-color:#e37948 #0c1425}
 #siteHeader .mobile-menu.open{border:1px solid #859fca4d;max-height:calc(100dvh - var(--wn-bottom) - 8px)}
 #siteHeader:has(.mobile-menu.open):after{display:none}
 #siteHeader .wn-mob-inner{width:92%;padding-block:14px 18px}
@@ -235,7 +235,7 @@ html:has(#wdFinder[open]){overflow:hidden}
 /* Brand signature, shortcuts and page directory */
 #wdFooter{--wf-tone:#ff945f;background:#090f1d;color:#e7edfa;border-top:1px solid #819cd338;scroll-margin-top:0}
 #wdFooter .wrap{width:min(89%,1340px);margin-inline:auto}
-.wf-opening{position:relative;isolation:isolate;border-bottom:1px solid var(--wn-line);background:radial-gradient(ellipse at 37% 150%,#b3492955,transparent 50%),linear-gradient(103deg,#101c30,#111727 46%,#0b1424 85%)}
+.wf-opening{overflow:hidden;overflow:clip;position:relative;isolation:isolate;border-bottom:1px solid var(--wn-line);background:radial-gradient(ellipse at 37% 150%,#b3492955,transparent 50%),linear-gradient(103deg,#101c30,#111727 46%,#0b1424 85%)}
 .wf-etch{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 9%,black 41%,#0005 89%)}
 .wf-etch:before{mask-image:radial-gradient(ellipse at 39% 40%,#0009 5%,transparent 58%);background-size:15px 15px}
 .wf-etch>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -278,7 +278,7 @@ html:has(#wdFinder[open]){overflow:hidden}
 .wf-mail button{display:grid;place-items:center;width:36px}
 .wf-mail button .wn-icon{width:16px;height:16px;color:#a7b8d1}
 .wf-mail button:hover .wn-icon{color:#ff9060}
-#wfNotice:not(:empty){position:absolute;right:0;bottom:100%;border:1px solid #34445d;border-radius:9px;background:#17243a;color:#eff6ff;padding:7px 11px;font-size:13px;box-shadow:0 4px 16px #0005}
+#wdMailStatus:not(:empty){position:absolute;right:0;bottom:100%;border:1px solid #34445d;border-radius:9px;background:#17243a;color:#eff6ff;padding:7px 11px;font-size:13px;box-shadow:0 4px 16px #0005}
 .wf-contact>a{border:1px solid #58e2ae38;padding:0 13px;background:#2fbe8911;border-radius:12px}
 #wdFooter .wf-contact>a:is(:hover,:focus-visible){background:#58e2ae21;color:#97f8d4}
 .wf-contact>a .wn-icon{color:#6ae4b3}
@@ -296,6 +296,7 @@ html.still #wdFooter #motion:before{width:0;height:0;border:6px solid transparen
 .wf-rights b{font-weight:700;color:#f8f9ff}
 #wdFooter #wd-settings{color:inherit;text-decoration:none}
 #wdFooter #wd-settings:hover{color:#ff9c6e}
+body:has(>#wd-metrics:not([hidden])) #wdFooter .wf-legal{padding-bottom:var(--wn-reserve)}
 /* At the page end, let the preference panel occupy its own row above the copyright. */
 body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(107px + env(safe-area-inset-bottom,0px))}
 body:has(#wd-metrics:not([hidden])) #siteHeader :is(.mobile-menu.open,.dd-menu,.wn-drop){max-height:max(120px,calc(100dvh - var(--wn-bottom) - var(--wn-reserve)))}
@@ -329,7 +330,6 @@ body:has(#wd-metrics:not([hidden])) #siteHeader :is(.mobile-menu.open,.dd-menu,.
 .wf-brand{display:flex;align-items:center;gap:32px}
 .wf-brand p{font-size:32px;margin:0}
 .wf-brand p br{display:none}
-.wf-brand p br:after{content:" "}
 .wf-etch{mask-image:linear-gradient(100deg,transparent 10%,black 89%);opacity:.8}
 #wdFooter .wf-paths a{padding:8px 15px 15px}
 #wdFooter .wf-paths strong{font-size:18px}

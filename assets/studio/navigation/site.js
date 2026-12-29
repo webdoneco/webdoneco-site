@@ -108,7 +108,7 @@
       e.target.classList.toggle('wf-visible',e.isIntersecting);
     }).observe(document.querySelector('.wf-opening'));
   }
-  const copy=by('wfCopy'),status=by('wfNotice');
+  const copy=by('wfCopy'),status=by('wdMailStatus');
   if(navigator.clipboard?.writeText){
     copy.hidden=false;
     let clear;
