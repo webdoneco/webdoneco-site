@@ -74,7 +74,9 @@
     const button=document.createElement('button');
     button.type='button';
     button.setAttribute('aria-controls',panel.id);
-    button.append(title.textContent,header.querySelector('.nav-chevron').cloneNode(true));
+    const arrow=header.querySelector('.nav-chevron').cloneNode(true);
+    arrow.setAttribute('class','wn-icon');
+    button.append(title.textContent,arrow);
     button.addEventListener('click',()=>{
       const show=panel.hidden;
       panel.hidden=!show;open(button,show);
@@ -107,6 +109,7 @@
     const list=q?pages.filter(p=>q.split(' ').every(w=>p.words.includes(w))).sort((a,b)=>score(a)-score(b)):featured.map(h=>pages.find(p=>p.href===h));
     by('wnCount').textContent=q?(list.length?list.length+' match'+(list.length===1?'':'es'):'No match. Try another word or ask us.'):'Popular pages';
     const targets=list.length?list:pages.filter(p=>p.href==='/contact');
+    results.dataset.matches=String(list.length);
     results.replaceChildren(...targets.map(p=>{
       const a=document.createElement('a'),hint=document.createElement('span');
       a.href=p.href;
@@ -127,6 +130,21 @@
   for(const b of header.querySelectorAll('[data-find]')){
     b.hidden=false;b.addEventListener('click',()=>search(b));
   }
+  // Direct links to the menu and finder in the review build only.
+  if(location.hostname.endsWith('.webdoneco-site.pages.dev')){
+    const preview=()=>{
+      if(location.hash==='#servicesMegaMenu'){
+        if(mobile.matches){
+          if(!isOpen(hamburger))hamburger.click();
+          drawer.querySelector('.wn-services').open=true;
+        }else open(trigger(services),true);
+      }else if(location.hash==='#wdFinder'&&!dialog.open){
+        search(mobile.matches?hamburger:header.querySelector('.wn-search'));
+      }
+    };
+    addEventListener('DOMContentLoaded',preview,{once:true});
+    addEventListener('hashchange',preview);
+  }
   input.addEventListener('input',fill);
   by('wnClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>returnTo?.focus({preventScroll:true}));
@@ -139,7 +157,7 @@
   });
   dialog.addEventListener('keydown',e=>{
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dialog.close();return}
-    if(e.key==='Enter'&&e.target===input){e.preventDefault();results.firstElementChild?.click();return}
+    if(e.key==='Enter'&&e.target===input){e.preventDefault();if(results.dataset.matches!=='0')results.firstElementChild?.click();return}
     if(!['ArrowDown','ArrowUp'].includes(e.key))return;
     e.preventDefault();
     const items=[input,...results.children];

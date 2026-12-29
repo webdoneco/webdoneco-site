@@ -29,7 +29,7 @@ const pages = {
   'white-label-partnerships': ['White-Label Partnerships', 'Development and SEO for agencies', 'agency partner outsourcing white label whitelabel', 'Agency Partnerships'],
   'portfolio': ['Portfolio', 'Browse our website designs', 'our work projects'],
   'case-studies': ['Case Studies', 'See the thinking behind each build', 'portfolio examples'],
-  'industries': ['Industries We Serve', 'Explore ideas for your sector', 'niche industries industries we work with', 'Industries'],
+  'industries': ['Industries We Serve', 'Explore ideas for your sector', 'niche sectors we work with', 'Industries'],
   'pricing': ['Pricing & Packages', 'Estimate one-off and monthly costs', 'cost calculator budget rates prices'],
   'free-tools': ['Free Tools', 'SEO and developer utilities', 'seo tools code generators development'],
   'blog': ['Blog', 'Practical guides for your website', 'articles insights news'],
@@ -48,7 +48,7 @@ const services = [
 const work = ['portfolio','case-studies','industries'];
 const resources = ['free-tools','free-seo-audit','blog','faq'];
 const directory = [
-  ['Web development', ['web-development',...services[0][1]]],
+  ['Websites & stores', ['web-development',...services[0][1]]],
   ['Search & ads', services[1][1]],
   ['AI & automation',services[2][1]],
   ['Care & support', [...services[3][1],'contact','faq']],
@@ -159,7 +159,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   const mobSet=(title,children,cls='')=>`<details class="mob-dd ${cls}"><summary class="mob-link">${esc(title)}${chevron}</summary><div class="mob-dd-items">${children}</div></details>`;
   const mobServices=services.map(([title,ids],i)=>{
     const list= i===0 ? ['web-development',...ids,'/web-development#studio'] : ids;
-    return mobSet(title,list.map(id=>link(id)).join(''),'wn-sub');
+    return mobSet(title,list.map(id=>id==='web-development'?'<a href="/web-development"'+here(id)+'>Compare website options</a>':link(id)).join(''),'wn-sub');
   }).join('');
   const mobile=[basic('',true),mobSet('Services',link('services')+mobServices,'wn-services'),mobSet('Work',work.map(id=>link(id)).join('')),
     basic('pricing',true),mobSet('Resources',resources.map(id=>link(id)).join('')),basic('about',true),basic('contact',true)].join('\n');
@@ -167,8 +167,8 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
     `<div class="wf-group"><strong>${esc(title)}</strong><div>${ids.map(id=>link(id,true)).join('')}</div></div>`).join('\n');
   const index=[
     ...Object.entries(pages).map(([id,[title,desc='',terms='']])=>['/'+id,title,spot[id]||directoryRows[id]||'WebDone Co.',(desc+' '+terms).trim()]),
-    ...Object.entries(extra).map(([url,title])=>[url,title,'Interactive','brief project planner demo']),
-    ...tools.map(([slug,title])=>['/free-tools#'+slug,title,'Free tool','developer tools seo']),
+    ...Object.entries(extra).map(([url,title])=>[url,title,'Interactive',url==='/#planner'?'brief project planner':'design studio responsive demo']),
+    ...tools.map(([slug,title])=>['/free-tools#'+slug,title,'Free tool',['seo-check','snippet','schema','speed'].includes(slug)?'seo tools developer':'developer tools']),
     ...blogPosts.map(p=>['/blog/'+p.slug,p.title,'Blog',p.category])
   ];
   const remoteQuote=['','pricing','about','terms','privacy-policy','free-tools','ai-agents','industries','case-studies','free-seo-audit','blog'];
