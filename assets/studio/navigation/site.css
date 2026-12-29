@@ -460,6 +460,10 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 html:not(.still) .wf-visible .wo-trace use{animation:woTrail 9s linear infinite}
 html:not(.still) .wf-visible .wo-trace use+use{animation-direction:reverse;animation-delay:-4.6s;animation-duration:12s}
 }
+@media(min-width:901px){
+#siteHeader .nav-item.has-dd{position:relative}
+#siteHeader .nav-item.has-dd:has(>[aria-expanded=true]):after{height:22px;left:-6%;width:112%}
+}
 @media(prefers-reduced-motion:reduce){
 #wdFooter *,#siteHeader *,#wdFinder *{transition:none!important;animation:none!important}
 }

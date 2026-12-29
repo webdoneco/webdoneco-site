@@ -587,8 +587,8 @@ function build() {
     const links = html.match(/<div id="jumpList" hidden>([\s\S]*?)<\/div>/);
     if (!links) throw new Error('Missing section links in ' + fileName);
     const mobile = links[1].trim().split('\n').filter(link => link.startsWith('<a href="#')).join('\n');
-    const assets = '<link rel="stylesheet" href="/assets/studio/navigation/site.css?v=orbit2">\n' +
-      '<script defer src="/assets/studio/navigation/site.js?v=orbit2"></script>\n';
+    const assets = '<link rel="stylesheet" href="/assets/studio/navigation/site.css?v=orbit3">\n' +
+      '<script defer src="/assets/studio/navigation/site.js?v=orbit3"></script>\n';
     return html.replace('</head>', assets + '</head>').replace(/<!--#include studio-(header|footer|viewer|platforms|work)-->/g, (_, key) => {
       const partial = readPartial('studio-' + key + '.html').trim();
       if (key !== 'header' && key !== 'footer') return partial;
