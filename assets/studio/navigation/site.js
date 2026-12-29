@@ -66,6 +66,51 @@
     if(isOpen(hamburger))drawer.scrollTop=0;
   });
 
+  // The short privacy template only loads the shared script.
+  {
+    const pause=by('motion');
+    if(pause && pause.hidden){
+      const pref=matchMedia('(prefers-reduced-motion:reduce)');
+      function setMotion(off){
+        document.documentElement.classList.toggle('still',off);
+        pause.hidden=false;
+        pause.textContent=off?'Play animations':'Pause animations';
+        document.dispatchEvent(new Event('wd:motion'));
+      }
+      setMotion(pref.matches);
+      pause.addEventListener('click',()=>setMotion(!document.documentElement.classList.contains('still')));
+      pref.addEventListener('change',e=>setMotion(e.matches));
+    }
+  }
+  // Jump to the component under review after fonts and the consent row settle.
+  if(location.hostname.endsWith('.webdoneco-site.pages.dev')){
+    const target=location.hash;
+    if(target==='#wdFooter'||target==='#wdCopyright'){
+      let interacted=false;
+      const cancel=()=>{interacted=true};
+      const events=['wheel','touchstart','pointerdown','keydown'];
+      events.forEach(name=>addEventListener(name,cancel,{passive:true}));
+      const pin=()=>{
+        if(!interacted && location.hash===target){
+          const node=by(target.slice(1));
+          if(node)window.scrollTo({top:scrollY+node.getBoundingClientRect().top-header.getBoundingClientRect().height-1,behavior:'instant'});
+        }
+      };
+      addEventListener('load',()=>requestAnimationFrame(()=>{
+        pin();
+        events.forEach(name=>removeEventListener(name,cancel));
+      }),{once:true});
+    }
+  }
+
+  // The same icons identify services in search and in the menu.
+  const catalogIcons=new Map();
+  services.querySelectorAll('a[href] .wd-mini').forEach(icon=>{
+    catalogIcons.set(icon.closest('a').getAttribute('href'),icon);
+  });
+  // Each result is still a normal link. Nothing typed into search is sent.
+
+
   // Footer columns are fully available when JavaScript is disabled.
   const compact=matchMedia('(max-width:720px)'),map=document.querySelector('.wf-map');
   const columns=Array.from(map.children,(item,i)=>{
@@ -149,7 +194,11 @@
       const a=document.createElement('a'),hint=document.createElement('span');
       a.href=p.href;
       hint.textContent=p.group;
-      a.append(p.title,hint,header.querySelector('.wn-agency svg').cloneNode(true));
+      if(catalogIcons.has(p.href)){
+        const art=catalogIcons.get(p.href).cloneNode(true);
+        a.append(art);
+      }
+      a.append(p.title,hint,header.querySelector('.nav-cta svg').cloneNode(true));
       return a;
     }));
     results.scrollTop=0;

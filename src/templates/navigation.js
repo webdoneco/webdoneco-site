@@ -132,43 +132,70 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
     if(extra[id])return `<a href="${id}">${extra[id]}</a>`;
     return `<a href="/${id}"${here(id)}>${esc(short&&pages[id][3]||pages[id][0])}</a>`;
   };
-  const iconLink = id => {
-    const [title,hint] = pages[id];
-    return `<a href="/${id}" class="dd-item"${here(id)}><span class="dd-item-ico">${svg(id)}</span><span><strong>${esc(title)}</strong><small>${esc(hint)}</small></span></a>`;
+  // Each slot addresses one illustration in the shared 6 × 4 WebP.
+  const positions = ["wordpress-development","shopify-development","wix-development","custom-development","speed-optimization","saas-development","seo-services","local-seo","aeo-services","geo-services","google-meta-ads","free-seo-audit","ai-workflow-automation","ai-agents","crm-solutions","online-tools","pos-software","telegram-bots","website-maintenance","website-fixes","white-label-partnerships","web-development","services","planner"];
+  const art = id => {
+    const i=positions.indexOf(id);
+    return i<0 ? svg(id) : `<i class="wd-mini" aria-hidden="true" style="--mx:${(i%6)*20}%;--my:${Math.floor(i/6)*100/3}%"></i>`;
   };
+  const iconLink = id => {
+    const [name,detail]=pages[id];
+    const title=id==='ai-agents'?'Voice & WhatsApp Agents':name;
+    const hint=({
+      'ai-agents':'AI for calls and messages',
+      'wordpress-development':'Business sites and stores',
+      'seo-services':'Technical and on-page SEO',
+      'speed-optimization':'Page speed and Core Web Vitals',
+      'geo-services':'Visibility in AI search',
+      'aeo-services':'Get found in direct answers'
+    })[id]||detail;
+    return `<a href="/${id}" class="dd-item"${here(id)}><span class="dd-item-ico">${art(id)}</span><span><strong>${esc(title)}</strong><small>${esc(hint)}</small></span></a>`;
+  };
+
   const group = (title,inside,active=false,mega=false) => {
     const id= mega ? 'servicesMegaMenu' : 'wn'+title;
     return `<li class="nav-item ${mega?'has-dd':'wn-group'}${active?' wn-current':''}">
       <button class="nav-link" type="button" aria-controls="${id}" aria-expanded="false">${title} ${chevron}</button>
       <div id="${id}" class="${mega?'dd-menu':'wn-drop'}">${inside}</div></li>`;
   };
-  const agency = `<a href="/white-label-partnerships" class="wn-agency"${here('white-label-partnerships')}>
-    <span>For agencies</span><strong>White-label partnerships ${svg('UP')}</strong>
+  const agency=`<a href="/white-label-partnerships" class="wn-agency"${here('white-label-partnerships')}>
+    <span>For agencies ${svg('UP')}</span>
+    <strong>White-label partnerships</strong>
     <small>Our team, your brand.</small>
     <i aria-hidden="true" class="wn-orbit"><i></i><i></i><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""></i>
   </a>`;
   const columns = services.map(([title,ids],i)=>{
-    const isWeb=i===0;
-    const head=isWeb?`<a class="dd-section-label" href="/web-development"${here('web-development')}>${esc(title)} ${svg('UP')}</a>`:`<span class="dd-section-label">${esc(title)}</span>`;
+    const head = i===0?`<a class="dd-section-label" href="/web-development"${here('web-development')}>${esc(title)} ${svg('UP')}</a>`:`<span class="dd-section-label">${esc(title)}</span>`;
     return `<div class="dd-col">${head}${ids.map(id=>id==='white-label-partnerships'?agency:iconLink(id)).join('\n')}</div>`;
   }).join('\n');
   const grid=`<div class="dd-inner wd-nav-service-grid">${columns}
     <div class="wd-nav-menu-bottom">
       <a href="/services"${here('services')}>${svg('GRID')} All services ${svg('ARROW')}</a>
       <a href="/web-development#studio">Design Studio ${svg('UP')}</a>
-      <a href="/#planner">Build a project brief ${svg('UP')}</a>
+      <a href="/#planner">Build a project brief ${svg('ARROW')}</a>
     </div></div>`;
+
   const primary=[
     basic(''),group('Services',grid, !!spot[current]||['web-development','services'].includes(current),true),
     group('Work',work.map(iconLink).join(''),work.includes(current)),basic('pricing'),
     group('Resources',resources.map(iconLink).join(''),(resources.includes(current)&&!spot[current])||current.startsWith('blog/')),
     basic('about'),basic('contact')
   ].join('\n');
-  const mobSet=(title,children,cls='')=>`<details class="mob-dd ${cls}"><summary class="mob-link">${svg(mobIcons[title])}${esc(title)}${chevron}</summary><div class="mob-dd-items">${children}</div></details>`;
+  const categoryArt=['web-development','seo-services','ai-workflow-automation','website-maintenance'];
+  const mobSet=(title,children,cls='')=>{
+    const icon=cls==='wn-sub'?art(categoryArt[services.findIndex(([t])=>t===title)]):svg(mobIcons[title]);
+    return `<details class="mob-dd ${cls}"><summary class="mob-link">${icon}${esc(title)}${chevron}</summary><div class="mob-dd-items">${children}</div></details>`;
+  };
   const mobServices=services.map(([title,ids],i)=>{
     const list= i===0 ? ['web-development',...ids,'/web-development#studio'] : ids;
-    return mobSet(title,list.map(id=>id==='web-development'?'<a href="/web-development"'+here(id)+'>Compare website options</a>':link(id)).join(''),'wn-sub');
+    const entry= id => {
+      if(id==='web-development')return `<a href="/web-development"${here(id)}>${svg('GRID')} Compare website options</a>`;
+      if(extra[id])return `<a href="${id}">${svg('UP')} ${extra[id]}</a>`;
+      return `<a href="/${id}"${here(id)}>${art(id)}${esc(pages[id][0])}</a>`;
+    };
+    return mobSet(title,list.map(entry).join(''),'wn-sub');
   }).join('');
+
   const mobile=[basic('',true),mobSet('Services',link('services')+mobServices,'wn-services'),mobSet('Work',work.map(id=>link(id)).join('')),
     basic('pricing',true),mobSet('Resources',resources.map(id=>link(id)).join('')),basic('about',true),basic('contact',true)].join('\n');
   const directoryHTML=directory.map(([title,ids])=>
