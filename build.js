@@ -61,6 +61,7 @@ const TOOLS_SRC_DIR = path.join(__dirname, 'tools');
 const TOOLS_DIST_DIR = path.join(DIST_DIR, 'tools');
 
 const guides = require('./src/templates/guides.js');
+const navigation = require('./src/templates/navigation.js');
 const SITE_URL = 'https://webdoneco.com';
 
 function xmlEscape(str) {
@@ -586,17 +587,12 @@ function build() {
     const links = html.match(/<div id="jumpList" hidden>([\s\S]*?)<\/div>/);
     if (!links) throw new Error('Missing section links in ' + fileName);
     const mobile = links[1].trim().split('\n').filter(link => link.startsWith('<a href="#')).join('\n');
-    const home = fileName === 'index.html';
-    return html.replace(/<!--#include studio-(header|footer|viewer|platforms|work)-->/g, (_, key) => {
-      let part = readPartial('studio-' + key + '.html').trim();
-      if (!home && (key === 'header' || key === 'footer')) {
-        part = part.replace(' aria-current="page"', '')
-          .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
-          .replaceAll('href="/contact.html#quote"', ['blog.html', 'free-seo-audit.html', 'pricing.html', 'ai-agents.html', 'case-studies.html', 'industries.html', 'terms.html', 'free-tools.html'].includes(fileName) ? 'href="/contact#quote"' : 'href="#enquire"')
-          .replaceAll('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"')
-          .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
-      }
-      return part.replace('{{SECTION_LINKS}}', mobile);
+    const assets = '<link rel="stylesheet" href="/assets/studio/navigation/site.css?v=nav1">\n' +
+      '<script defer src="/assets/studio/navigation/site.js?v=nav1"></script>\n';
+    return html.replace('</head>', assets + '</head>').replace(/<!--#include studio-(header|footer|viewer|platforms|work)-->/g, (_, key) => {
+      const partial = readPartial('studio-' + key + '.html').trim();
+      if (key !== 'header' && key !== 'footer') return partial;
+      return navigation({fileName, blogPosts, partial, sectionLinks: mobile, escapeHtml});
     });
   }
 
@@ -654,7 +650,7 @@ function build() {
     const template = fs.readFileSync(path.join(TEMPLATES_DIR, 'blog-post.html'), 'utf8');
     fs.mkdirSync(DIST_BLOG_DIR, { recursive: true });
     for (const post of blogPosts) {
-      const html = studioLayout(renderGuide(template, post), 'blog.html');
+      const html = studioLayout(renderGuide(template, post), 'blog/' + post.slug + '.html');
       const postPage = html.replace('<!--#include favicon-->', faviconTemplate.trim());
       fs.writeFileSync(path.join(DIST_BLOG_DIR, post.slug + '.html'), finishPage(postPage), 'utf8');
       log('✔ Built blog/' + post.slug + '.html');
