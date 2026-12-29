@@ -1,20 +1,49 @@
 <footer class="wd-footer" id="wdFooter">
-  <div class="wrap">
-    <nav class="wf-paths" aria-label="Popular links">
-      <a href="/free-seo-audit"><img src="/assets/studio/seo-v1/lens-sm.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Free SEO audit</strong><span>Get two pages reviewed</span></span>{{UP}}</a>
-      <a href="/pricing"><img src="/assets/studio/tools-v1/calculator-660.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Project pricing</strong><span>Estimate your costs</span></span>{{UP}}</a>
-      <a href="/white-label-partnerships"><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""><span><strong>Agency partnerships</strong><span>Deliver under your brand</span></span>{{UP}}</a>
-    </nav>
-    <div class="wf-brand">
-      <a class="foot-logo" href="/" aria-label="WebDone Co. home"><img src="/assets/images/webdone-logo.webp" alt="WebDone Co." width="182" height="47" loading="lazy"></a>
-      <span>We build websites that <b>work.</b></span>
-      <div class="wf-contact">
-        <a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a>
-        <a href="https://wa.me/923114005856" target="_blank" rel="noopener">{{CHAT}} Chat on WhatsApp</a>
-      </div>
+  <div class="wf-opening">
+    <div class="wf-etch" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="wfLight" x2="100%">
+            <stop stop-color="#5c719c" stop-opacity=".05"/>
+            <stop offset=".22" stop-color="#ba7869" stop-opacity=".22"/>
+            <stop offset=".42" stop-color="#ff6b35"/>
+            <stop offset=".52" stop-color="#ffad74"/>
+            <stop offset=".75" stop-color="#697fc0" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#7189b9" stop-opacity=".03"/>
+          </linearGradient>
+          <path id="wfSweep" d="M-25 225 C245 415 433 350 568 174 S735 -95 954 43 S1250 210 1490 -80"/>
+          <g id="wfFan"><use href="#wfSweep"/><use href="#wfSweep" transform="rotate(1.1 576 175) translate(0 6)"/><use href="#wfSweep" transform="rotate(2.2 576 175) translate(0 12)"/><use href="#wfSweep" transform="rotate(3.3 576 175) translate(0 18)"/></g>
+        </defs>
+        <g stroke="url(#wfLight)" opacity=".45" stroke-width=".85">
+          <use href="#wfFan"/><use href="#wfFan" transform="rotate(4.4 576 175) translate(0 24)"/>
+          <use href="#wfFan" transform="rotate(8.8 576 175) translate(0 48)"/><use href="#wfFan" transform="rotate(13.2 576 175) translate(0 72)"/>
+          <use href="#wfFan" transform="rotate(17.6 576 175) translate(0 96)"/><use href="#wfFan" transform="rotate(22 576 175) translate(0 120)"/>
+        </g>
+        <g class="wf-glints" stroke="url(#wfLight)" stroke-linecap="round" stroke-dasharray="4 34 1 360" stroke-width="3">
+          <use href="#wfSweep" transform="rotate(1.1 576 175) translate(0 6)"/>
+          <use href="#wfSweep" transform="rotate(9.9 576 175) translate(0 54)" stroke-dashoffset="224"/>
+        </g>
+      </svg>
     </div>
+    <div class="wrap">
+      <div class="wf-brand">
+        <a class="foot-logo" href="/" aria-label="WebDone Co. home"><img src="/assets/images/webdone-logo.webp" alt="WebDone Co." width="182" height="47" loading="lazy"></a>
+        <p>We build websites <br>that <strong>work.<svg aria-hidden="true" viewBox="0 0 164 14" fill="none"><path d="M3 11Q64 -1 161 6M37 11Q76 7 115 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></strong></p>
+      </div>
+      <nav class="wf-paths" aria-label="Popular links">
+        <a href="/free-seo-audit"><img src="/assets/studio/seo-v1/lens-sm.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Free SEO audit</strong><span>Get two pages reviewed</span></span>{{UP}}</a>
+        <a href="/pricing"><img src="/assets/studio/tools-v1/calculator-660.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Project pricing</strong><span>Estimate your costs</span></span>{{UP}}</a>
+        <a href="/white-label-partnerships"><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""><span><strong>Agency partners</strong><span>Work under your brand</span></span>{{UP}}</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap wf-directory">
     <nav class="wf-map" aria-label="Page directory">{{DIRECTORY}}</nav>
     <div class="wf-base">
+      <div class="wf-contact">
+        <div class="wf-mail"><a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a><button id="wfCopy" type="button" aria-label="Copy email address" title="Copy email address" hidden>{{COPY}}</button><span role="status" id="wfNotice"></span></div>
+        <a href="https://wa.me/923114005856" target="_blank" rel="noopener">{{CHAT}} WhatsApp {{UP}}</a>
+      </div>
       <div class="wf-social">
         <a href="https://linkedin.com/company/webdoneco" aria-label="LinkedIn" target="_blank" rel="noopener">{{LINKEDIN}}</a>
         <a href="https://facebook.com/webdoneco" aria-label="Facebook" target="_blank" rel="noopener">{{FACEBOOK}}</a>
@@ -24,8 +53,9 @@
       </div>
       <div class="wf-controls"><button id="motion" type="button" hidden>Pause animations</button><a href="#main" class="wf-top">Back to top {{TOP}}</a></div>
     </div>
+    <div class="wf-dock"></div>
     <div class="wf-legal">
-      <span>© <span id="year">2026</span> WebDone Co.</span>
+      <span class="wf-rights">© <span id="year">2026</span> <b>WebDone Co.</b> All rights reserved.</span>
       <a href="/privacy-policy">Privacy Policy</a>
       <a href="/terms">Terms &amp; Conditions</a>
       <a href="/sitemap.xml">Sitemap</a>

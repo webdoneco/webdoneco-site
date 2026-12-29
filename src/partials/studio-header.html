@@ -6,8 +6,8 @@
     <ul class="nav-links" role="list">
       {{PRIMARY}}
     </ul>
-    <button type="button" class="wn-search" data-find aria-label="Search the site" aria-haspopup="dialog" aria-controls="wdFinder" hidden>{{SEARCH}}</button>
-    <a href="{{QUOTE}}" class="btn btn-accent nav-cta"><span>Get Free Quote {{ARROW}}</span></a>
+    <button type="button" class="wn-search" data-find aria-label="Search the site" aria-haspopup="dialog" aria-controls="wdFinder" hidden>{{SEARCH}}<kbd aria-hidden="true">/</kbd></button>
+    <a href="{{QUOTE}}" class="btn btn-accent nav-cta"><span>Get a free quote <i aria-hidden="true">{{UP}}</i></span></a>
     <button class="hamburger" id="hamburger" aria-controls="mobileMenu" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <noscript><a class="wn-directory" href="#wdFooter">Menu</a></noscript>
   </nav>
@@ -16,7 +16,7 @@
       <button type="button" data-find aria-haspopup="dialog" aria-controls="wdFinder" class="wn-mob-search" hidden>{{SEARCH}} Find a service, tool or page</button>
       {{MOBILE}}
       <details class="mob-dd wn-sections">
-        <summary class="mob-link">On this page {{CHEVRON}}</summary>
+        <summary class="mob-link">{{LIST}} On this page {{CHEVRON}}</summary>
         <div class="mob-dd-items">{{SECTION_LINKS}}</div>
       </details>
       <div class="wn-mob-quick">

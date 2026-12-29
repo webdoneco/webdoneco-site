@@ -61,6 +61,12 @@ const tools = [
 ];
 
 const drawings = {
+  "HOME": '<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
+  "GRID": '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  "LIST": '<path d="M9 6h12M9 12h12M9 18h12M3 6h.6M3 12h.6M3 18h.6"/>',
+  "COPY": '<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
+  "TEAM": '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-7 14-7 14 0m0-16a4 4 0 0 1 0 8m2 3q4 1 4 5"/>',
+  "web-development": '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.1m3 0h.1M9 9v11"/>',
   "wordpress-development": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18\"/>",
   "shopify-development": "<path d=\"M4 8h16l-1 13H5L4 8zM9 9V6a3 3 0 0 1 6 0v3\"/>",
   "wix-development": "<path d=\"M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Z\"/>",
@@ -116,9 +122,11 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   const here = id => id === current ? ' aria-current="page"' : '';
   const chevron = svg('CHEVRON','nav-chevron');
   const navItem = (id,title,cls='nav-link') => `<a href="/${id}" class="${cls}"${here(id)}>${esc(title)}</a>`;
+  const mobIcons={'':'HOME',pricing:'pricing',about:'TEAM',contact:'MAIL',Services:'GRID',Work:'portfolio',Resources:'blog',
+    'Web development':'web-development','SEO & advertising':'seo-services','AI & automation':'ai-workflow-automation','Care & partnerships':'website-maintenance'};
   const basic = (id,mobile=false) => {
     const title=({about:'About', contact:'Contact', pricing:'Pricing'})[id]||pages[id][0];
-    return mobile ? navItem(id,title,'mob-link') : `<li class="nav-item">${navItem(id,title)}</li>`;
+    return mobile ? '<a href="/'+id+'" class="mob-link"'+here(id)+'>'+svg(mobIcons[id])+esc(title)+'</a>'  : `<li class="nav-item">${navItem(id,title)}</li>`;
   };
   const link = (id,short=false) => {
     if(extra[id])return `<a href="${id}">${extra[id]}</a>`;
@@ -137,7 +145,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   const agency = `<a href="/white-label-partnerships" class="wn-agency"${here('white-label-partnerships')}>
     <span>For agencies</span><strong>White-label partnerships ${svg('UP')}</strong>
     <small>Our team, your brand.</small>
-    <i aria-hidden="true"><i></i><i></i><i></i><img src="/assets/images/favicon-32x32.png" width="32" height="32" alt=""></i>
+    <i aria-hidden="true" class="wn-orbit"><i></i><i></i><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""></i>
   </a>`;
   const columns = services.map(([title,ids],i)=>{
     const isWeb=i===0;
@@ -146,8 +154,8 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   }).join('\n');
   const grid=`<div class="dd-inner wd-nav-service-grid">${columns}
     <div class="wd-nav-menu-bottom">
-      <a href="/services"${here('services')}>All services ${svg('ARROW')}</a>
-      <a href="/web-development#studio">Try the design studio ${svg('UP')}</a>
+      <a href="/services"${here('services')}>${svg('GRID')} All services ${svg('ARROW')}</a>
+      <a href="/web-development#studio">Design Studio ${svg('UP')}</a>
       <a href="/#planner">Build a project brief ${svg('UP')}</a>
     </div></div>`;
   const primary=[
@@ -156,7 +164,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
     group('Resources',resources.map(iconLink).join(''),(resources.includes(current)&&!spot[current])||current.startsWith('blog/')),
     basic('about'),basic('contact')
   ].join('\n');
-  const mobSet=(title,children,cls='')=>`<details class="mob-dd ${cls}"><summary class="mob-link">${esc(title)}${chevron}</summary><div class="mob-dd-items">${children}</div></details>`;
+  const mobSet=(title,children,cls='')=>`<details class="mob-dd ${cls}"><summary class="mob-link">${svg(mobIcons[title])}${esc(title)}${chevron}</summary><div class="mob-dd-items">${children}</div></details>`;
   const mobServices=services.map(([title,ids],i)=>{
     const list= i===0 ? ['web-development',...ids,'/web-development#studio'] : ids;
     return mobSet(title,list.map(id=>id==='web-development'?'<a href="/web-development"'+here(id)+'>Compare website options</a>':link(id)).join(''),'wn-sub');

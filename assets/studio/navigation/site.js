@@ -94,6 +94,32 @@
   compact.addEventListener('change',footer);
   footer();
 
+  // The same consent controls fit in the footer once their row is on screen.
+  // Their handlers, wording and the visitor's preference stay with the original node.
+  const dock=document.querySelector('#wdFooter .wf-dock'),notice=by('wd-metrics');
+  if('IntersectionObserver' in window){
+    if(dock && notice){
+      dock.append(notice);
+      new IntersectionObserver(([e])=>{
+        dock.classList.toggle('wf-in-view',e.isIntersecting||e.boundingClientRect.top<0);
+      },{rootMargin:'0px 0px -56px'}).observe(dock);
+    }
+    new IntersectionObserver(([e])=>{
+      e.target.classList.toggle('wf-visible',e.isIntersecting);
+    }).observe(document.querySelector('.wf-opening'));
+  }
+  const copy=by('wfCopy'),status=by('wfNotice');
+  if(navigator.clipboard?.writeText){
+    copy.hidden=false;
+    let clear;
+    copy.addEventListener('click',async()=>{
+      const email=copy.previousElementSibling.textContent.trim();
+      try {await navigator.clipboard.writeText(email);status.textContent='Email copied';}
+      catch {status.textContent='Select the email address to copy it.';}
+      clearTimeout(clear);clear=setTimeout(()=>status.textContent='',2500);
+    });
+  }
+
   // Index only the site's published navigation, tool names and blog titles.
   const dialog=by('wdFinder'),input=by('wnInput'),results=by('wnResults');
   if(typeof dialog.showModal!=='function')return;
