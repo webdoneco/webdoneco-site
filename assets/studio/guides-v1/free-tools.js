@@ -114,7 +114,13 @@
     output.replaceChildren(target);text=produced||target.innerText;copy.hidden=!text;note.textContent='Result updated.';
    }catch(e){if(n===tick){output.textContent='';note.textContent=e.message}}
   }
-  panel.querySelector('[data-run]').onclick=run;
+  panel.querySelector('[data-run]').onclick=async()=>{
+   await run();
+   const box=output.closest('.ftBox');
+   if(box.getBoundingClientRect().top>window.innerHeight*.55){
+    box.tabIndex=-1;box.focus({preventScroll:true});box.scrollIntoView({block:'start'});
+   }
+  };
   panel.querySelector('[data-reset]').onclick=()=>{
    for(const f of panel.querySelectorAll('input,textarea,select')){
     if(f.tagName==='SELECT')f.selectedIndex=0;

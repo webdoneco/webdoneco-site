@@ -85,6 +85,14 @@
 .rateCards article:hover{border-color:#60d7bd70}
 .rateCards .text:hover{color:white}
 .hxNote{max-width:78ch;margin-top:20px}
+#costKind{color:var(--mint);font-weight:400}
+#costBreakdown{font-size:14px;color:var(--mist);display:grid;gap:5px}
+#costBreakdown div{display:flex;gap:14px;justify-content:space-between}
+#costBreakdown b{white-space:nowrap;color:#fff}
+@media(min-width:1200px){.costPair select{padding-inline:10px;font-size:15px}}
+@media(max-width:540px){#costKind{display:block;margin-top:2px}#costBreakdown{font-size:13px}}
+@media(min-width:961px) and (max-width:1199px){.costPair{grid-template-columns:1fr}}
+
 /* Art layers, transcript and handover */
 .agStage,.inArt,.ftArt{position:relative;aspect-ratio:1;display:grid;place-items:center;isolation:isolate;container-type:inline-size}
 .hxArt picture{width:96%;mix-blend-mode:lighten;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent),linear-gradient(transparent,black 12%,black 88%,transparent);mask-composite:intersect}
@@ -134,7 +142,7 @@
 /* Projects, sectors and policies */
 .csFan{position:relative;aspect-ratio:1.15}
 .csFan>div{position:absolute;top:22%;width:87%;left:4%;rotate:-10deg;transform-origin:50% 90%;border-radius:5%;overflow:hidden;border:1px solid #d8e5ff42;box-shadow:0 25px 48px #0006}
-.csFan>div:nth-child(2){rotate:8deg;top:12%;left:8%}
+.csFan>div:nth-child(2){rotate:8deg;top:12%;left:6%}
 .csFan>div:last-child{top:29%;rotate:-2deg;left:7%;width:90%;border-color:#ff8e5880;box-shadow:0 40px 85px #0006,0 0 33px #ff69351c}
 .csIndex a{display:flex;align-items:center;gap:16px;border-block-start:1px solid var(--edge);padding:23px 8px;font:bold clamp(18px,1.5vw,24px)/1.2 var(--heading);letter-spacing:-.025em}
 .csIndex a .icon{margin-left:auto;font-size:16px;color:var(--mist)}
@@ -223,6 +231,10 @@ body:has(#csDialog[open]){overflow:hidden}
 .hxColour{display:grid;grid-template-columns:56px 1fr;gap:12px}
 .hxColour input[type=color]{height:52px;padding:5px;cursor:pointer}
 .ftColourSample{font:700 23px/1.5 var(--heading);text-align:center;border:1px solid var(--edge);border-radius:11px;padding:22px 12px}
+.ftBox:focus{outline:2px solid var(--mint);outline-offset:2px}
+.ftWork .hxStack{align-items:start}
+@media(max-width:720px){.ftNote{font-size:15px}.ftFields textarea{font-size:16px}}
+
 @media(max-width:1180px){
 .rateGrid{display:block}
 .rateChoices{display:flex;margin-bottom:26px}
