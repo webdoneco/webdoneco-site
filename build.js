@@ -98,6 +98,7 @@ function getPageSeoMeta(fileName) {
     'online-tools.html',
     'telegram-bots.html',
     'portfolio.html',
+    'pricing.html', 'ai-agents.html', 'case-studies.html', 'industries.html', 'free-tools.html',
   ].includes(fileName)) {
     return { loc: `/${fileName}`, priority: '0.8', changefreq: 'monthly' };
   }
@@ -121,6 +122,12 @@ function publicPath(file) {
 
 // Only record a modification date for a substantive content change.
 const contentUpdates = {
+  'pricing.html': '2026-12-29',
+  'ai-agents.html': '2026-12-29',
+  'case-studies.html': '2026-12-29',
+  'industries.html': '2026-12-29',
+  'terms.html': '2026-12-29',
+  'free-tools.html': '2026-12-29',
   'wix-development.html': '2026-12-28',
   'pos-software.html': '2026-12-28',
   'faq.html': '2026-12-28',
@@ -585,7 +592,7 @@ function build() {
       if (!home && (key === 'header' || key === 'footer')) {
         part = part.replace(' aria-current="page"', '')
           .replace(/(<a\s[^>]*?\bhref=")#(?!main")/g, '$1/#')
-          .replaceAll('href="/contact.html#quote"', ['blog.html', 'free-seo-audit.html'].includes(fileName) ? 'href="/contact#quote"' : 'href="#enquire"')
+          .replaceAll('href="/contact.html#quote"', ['blog.html', 'free-seo-audit.html', 'pricing.html', 'ai-agents.html', 'case-studies.html', 'industries.html', 'terms.html', 'free-tools.html'].includes(fileName) ? 'href="/contact#quote"' : 'href="#enquire"')
           .replaceAll('href="/' + fileName + '"', 'aria-current="page" href="/' + fileName + '"')
           .replaceAll('href="/' + fileName.slice(0, -5) + '"', 'aria-current="page" href="/' + fileName.slice(0, -5) + '"');
       }
@@ -698,6 +705,14 @@ function build() {
         ]
       },
       {
+        identifier: 'urn:air:webdoneco.com:free-tools',
+        displayName: 'WebDone Co. free SEO and developer tools',
+        type: 'text/html',
+        url: SITE_URL + '/free-tools',
+        description: 'Check page markup, read a Lighthouse report and build campaign links in the browser.',
+        representativeQueries: ['How will my page look in search?', 'How do I add campaign tags to a link?']
+      },
+      {
         identifier: 'urn:air:webdoneco.com:project-planner',
         displayName: 'WebDone Co. project planner',
         type: 'text/html',
@@ -761,6 +776,12 @@ function build() {
     '',
     '- [About WebDone Co.](' + SITE_URL + '/about) — how we work with businesses and agency partners, selected projects and our website launch checklist.',
     '- [Portfolio](' + SITE_URL + '/portfolio)',
+    '- [Pricing & Packages](' + SITE_URL + '/pricing) — Compare WebDone Co. pricing for websites, custom apps, SEO and maintenance. Estimate one-off and monthly costs in USD and request a written quote.',
+    '- [AI Voice & WhatsApp Agents](' + SITE_URL + '/ai-agents) — Build an AI voice or WhatsApp agent for enquiries, booking requests and CRM handovers. Try four sample conversations and plan a pilot with WebDone Co.',
+    '- [Case Studies](' + SITE_URL + '/case-studies) — Explore six WebDone Co. web design case studies across real estate, education, retail and more. See the design choices behind each customer journey.',
+    '- [Industries We Serve](' + SITE_URL + '/industries) — Explore website, SEO and automation ideas for retail, property, SaaS, education, healthcare and more. Find your industry and plan the next customer action.',
+    '- [Terms & Conditions](' + SITE_URL + '/terms) — Read the WebDone Co. website terms for enquiries, project quotes, SEO audits, free tools, third-party services and questions about agreed work.',
+    '- [Free SEO & Developer Tools](' + SITE_URL + '/free-tools) — Check page HTML, preview search snippets, read Lighthouse reports and build UTM links. Try free JSON, schema and contrast tools without an account.',
     '- [Project FAQs](' + SITE_URL + '/faq) — pricing, timelines, website platforms, search, business systems and support.',
     '- [WebDone Co. blog](' + SITE_URL + '/blog)',
     ...blogPosts.map(post => '- [' + post.title + '](' + SITE_URL + '/blog/' + post.slug + ')'),
