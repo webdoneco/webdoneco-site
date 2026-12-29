@@ -157,6 +157,13 @@ html:has(#wdFinder[open]){overflow:hidden}
 .wn-results .wn-icon{grid-row:1/3;grid-column:2}
 .wn-help{display:none}
 }
+/* Keep the last links reachable while the visitor considers their cookie choice. */
+body:has(>#wd-metrics:not([hidden])){--wn-reserve:calc(100px + env(safe-area-inset-bottom,0px))}
+@media(max-width:575px){
+body:has(>#wd-metrics:not([hidden])){--wn-reserve:calc(140px + env(safe-area-inset-bottom,0px))}
+}
+body:has(>#wd-metrics:not([hidden])) #siteHeader :is(.mobile-menu.open,.dd-menu,.wn-drop){max-height:max(135px,calc(100dvh - var(--bar,72px) - var(--wn-reserve) - 6px))}
+body:has(>#wd-metrics:not([hidden])) #wdFooter .wf-legal{padding-bottom:calc(var(--wn-reserve) + 14px)}
 /* Quick starts and page directory */
 #wdFooter{isolation:isolate;position:relative;overflow:clip;background:radial-gradient(ellipse at 67% 0%,#27344d49,transparent 66%),#090f1c;color:#e7edfa;border-top:1px solid #92abd332;scroll-margin-top:0}
 #wdFooter .wrap{width:min(89%,1340px);padding-top:clamp(30px,3.5vw,58px)}
@@ -191,6 +198,10 @@ html:has(#wdFinder[open]){overflow:hidden}
 .wf-social a{display:grid;place-items:center;width:39px;aspect-ratio:1;border:1px solid #a3bbdf38;background:#14203582;border-radius:12px;font-size:14px}
 .wf-social a:hover{border-color:#ff895971;transform:translateY(-3px);background:#ff754414}
 .wf-controls{gap:23px}
+#wdFooter #motion{display:inline-flex;align-items:center;min-height:40px;gap:10px}
+#wdFooter #motion:before{content:"";border-inline:solid 3px var(--wn-hot);width:10px;height:12px;box-sizing:border-box}
+html.still #wdFooter #motion:before{width:0;height:0;border:6px solid transparent;border-right:0;border-left:10px solid var(--wn-hot)}
+@media(min-width:901px){.jump:not([hidden])~#wdFooter .wf-top{display:none}}
 #wdFooter .wf-top{color:#fff;gap:11px;font-size:13px;border-left:1px solid var(--wn-line);padding-left:24px}
 .wf-top .wn-icon{color:var(--wn-hot);width:20px;height:20px}
 .wf-legal{justify-content:flex-start;border-top:1px solid var(--wn-line);padding-bottom:60px;gap:14px 26px}
