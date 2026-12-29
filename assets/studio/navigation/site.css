@@ -257,7 +257,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader.scrolled{backdrop-filter:none;box-shadow:0 6px 24px #02061342}
 #siteHeader:before{display:none}
 #siteHeader:after{height:1px}
-#siteHeader .nav-wrap{width:var(--wn-shell);gap:clamp(10px,1.5vw,24px);height:75px;margin:0 auto}
+#siteHeader .nav-wrap{width:var(--wn-shell);gap:clamp(10px,1.5vw,24px);padding:0;height:75px;margin:0 auto}
 #siteHeader .nav-links{gap:clamp(0px,.56vw,10px)}
 #siteHeader .nav-link{border-radius:0;height:100%;font-size:clamp(14px,1.08vw,16px);letter-spacing:-.01em;font-weight:700;padding:0 clamp(8px,.9vw,14px);color:#d4ddec;background:transparent}
 #siteHeader .nav-link:after{position:absolute;left:10px;bottom:-1px;right:10px;content:"";height:2px;transform:scaleX(0);transition:transform .28s var(--wn-ease);background:var(--wn-hot);transform-origin:left}
@@ -305,7 +305,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader .wd-nav-menu-bottom{grid-column:1/-1;background:none;padding:12px 0;border-top-color:var(--wn-line)}
 #siteHeader .wd-nav-menu-bottom a:last-child{color:#ff955e}
 @media(min-width:901px) and (max-width:1160px){
-#siteHeader .nav-wrap{gap:10px}
+#siteHeader .nav-wrap{gap:9px;width:95%}
 #siteHeader .nav-links{gap:0}
 #siteHeader .nav-link{font-size:13.5px;padding:0 7px;gap:3px}
 #siteHeader .nav-cta{font-size:13.5px;padding-left:12px}
@@ -362,7 +362,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader .nav-wrap{gap:4px}
 }
 /* Editorial footer */
-#wdFooter{background:radial-gradient(ellipse at 52% 120%,#ff6c351a,transparent 54%),#090f1c;border-top-color:#9db4db35}
+#wdFooter{scroll-margin-top:75px;background:radial-gradient(ellipse at 52% 120%,#ff6c351a,transparent 54%),#090f1c;border-top-color:#9db4db35}
 #wdFooter .wrap{width:min(90%,1370px)}
 .ns-main{display:grid;grid-template-columns:22% minmax(0,1fr);column-gap:3%;padding:clamp(36px,4vw,65px) 0 30px}
 .ns-intro{display:flex;flex-direction:column;align-items:start;gap:13px}
@@ -387,7 +387,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 .ns-strip .wf-controls{font-size:13px;color:#b5c4dd}
 .ns-signature{display:flex;position:relative;align-items:center;justify-content:space-between;padding:clamp(8px,1vw,18px) 0 clamp(13px,1.65vw,26px);gap:3%}
 #wdFooter .ns-wordmark{display:block;min-width:0;width:82%;color:#fff6ec}
-.ns-wordmark svg{overflow:visible;width:100%;height:auto;display:block;line-height:1;font:700 197px 'DM Sans',sans-serif;letter-spacing:-14px}
+.ns-wordmark svg{overflow:visible;width:100%;height:auto;display:block;line-height:1;font:700 197px 'DM Sans',sans-serif;letter-spacing:-14px;word-spacing:10px}
 .ns-wordmark tspan{fill:#ff6b35}
 .ns-stamp{display:grid;place-items:center;width:13.8%;margin:0 1% 0 0;aspect-ratio:1;border-radius:50%;position:relative;color:#0e1424;background:#ff7139;box-shadow:inset 0 0 0 1px #ffb79690;transform:rotate(-8deg);transition:background .25s,transform .32s}
 #wdFooter .ns-stamp:hover{background:#fff2df;color:#0e1424;transform:rotate(0) scale(1.03)}
@@ -426,7 +426,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 .ns-strip nav a{font-size:14px;gap:6px}
 .ns-signature{padding:20px 0}
 #wdFooter .ns-wordmark{width:77%}
-.ns-stamp{width:19%;margin-right:0}
+.ns-stamp{width:19%;margin-right:1.45%}
 }
 @media(prefers-reduced-motion:no-preference){
 @keyframes nsSpin{to{transform:rotate(360deg)}}
