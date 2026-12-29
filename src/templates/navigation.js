@@ -142,22 +142,37 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
       <button class="nav-link" type="button" aria-controls="${id}" aria-expanded="false">${title} ${chevron}</button>
       <div id="${id}" class="${mega?'dd-menu':'wn-drop'}">${inside}</div></li>`;
   };
-  const agency = `<a href="/white-label-partnerships" class="wn-agency"${here('white-label-partnerships')}>
-    <span>For agencies</span><strong>White-label partnerships ${svg('UP')}</strong>
-    <small>Our team, your brand.</small>
-    <i aria-hidden="true" class="wn-orbit"><i></i><i></i><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""></i>
-  </a>`;
-  const columns = services.map(([title,ids],i)=>{
-    const isWeb=i===0;
-    const head=isWeb?`<a class="dd-section-label" href="/web-development"${here('web-development')}>${esc(title)} ${svg('UP')}</a>`:`<span class="dd-section-label">${esc(title)}</span>`;
-    return `<div class="dd-col">${head}${ids.map(id=>id==='white-label-partnerships'?agency:iconLink(id)).join('\n')}</div>`;
+  const scenes=[
+    ['about-v1/studio-660','/web-development#studio','Try the design studio'],
+    ['seo-v1/globe-sm','/free-seo-audit','Get a free SEO audit'],
+    ['flow-v1/agent-660','/ai-agents','Meet our AI agents'],
+    ['care-v1/shield-660','/white-label-partnerships','Partner with us']
+  ];
+  const initial=Math.max(0,services.findIndex(([,ids])=>ids.includes(current)));
+  const tabs=services.map(([title],i)=>
+    `<button type="button" role="tab" aria-selected="${initial===i}" tabindex="${initial===i?0:-1}" id="nsPick${i}" aria-controls="nsArea${i}"><span>0${i+1}</span>${esc(title)} ${svg('ARROW')}</button>`
+  ).join('\n');
+  const panels=services.map(([title,ids],i)=>{
+    const [src,href,label]=scenes[i];
+    const head=i===0?`<a href="/web-development"${here('web-development')}>${esc(title)} ${svg('UP')}</a>`:esc(title);
+    return `<div class="ns-area" role="tabpanel" id="nsArea${i}" aria-labelledby="nsPick${i}"${i===initial?'':' hidden'}>
+      <div class="ns-options"><div class="ns-heading">${head}</div>
+        <div class="ns-links">${ids.map(iconLink).join('\n')}</div>
+      </div>
+      <a class="ns-art" href="${href}"><img src="/assets/studio/${src}.webp" width="280" height="240" loading="lazy" fetchpriority="low" alt="">
+        <span>${label} ${svg('UP')}</span></a>
+    </div>`
   }).join('\n');
-  const grid=`<div class="dd-inner wd-nav-service-grid">${columns}
+  const grid=`<div class="ns-frame"><div class="ns-index">
+    <span class="ns-kicker">Our services</span>
+    <div role="tablist" aria-label="Service categories" aria-orientation="vertical">${tabs}</div>
+    </div>${panels}
     <div class="wd-nav-menu-bottom">
       <a href="/services"${here('services')}>${svg('GRID')} All services ${svg('ARROW')}</a>
-      <a href="/web-development#studio">Design Studio ${svg('UP')}</a>
-      <a href="/#planner">Build a project brief ${svg('UP')}</a>
+      <a href="/white-label-partnerships">For agencies ${svg('UP')}</a>
+      <a href="/#planner">Plan a project ${svg('UP')}</a>
     </div></div>`;
+
   const primary=[
     basic(''),group('Services',grid, !!spot[current]||['web-development','services'].includes(current),true),
     group('Work',work.map(iconLink).join(''),work.includes(current)),basic('pricing'),
@@ -171,7 +186,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   }).join('');
   const mobile=[basic('',true),mobSet('Services',link('services')+mobServices,'wn-services'),mobSet('Work',work.map(id=>link(id)).join('')),
     basic('pricing',true),mobSet('Resources',resources.map(id=>link(id)).join('')),basic('about',true),basic('contact',true)].join('\n');
-  const directoryHTML=directory.map(([title,ids])=>
+  const directoryHTML=directory.slice(0,5).map(([title,ids])=>
     `<div class="wf-group"><strong>${esc(title)}</strong><div>${ids.map(id=>link(id,true)).join('')}</div></div>`).join('\n');
   const index=[
     ...Object.entries(pages).map(([id,[title,desc='',terms='']])=>['/'+id,title,spot[id]||directoryRows[id]||'WebDone Co.',(desc+' '+terms).trim()]),
@@ -182,6 +197,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
   const remoteQuote=['','pricing','about','terms','privacy-policy','free-tools','ai-agents','industries','case-studies','free-seo-audit','blog'];
   const parts={
     PRIMARY:primary, MOBILE:mobile, SECTION_LINKS:sectionLinks, DIRECTORY:directoryHTML,
+    SHORTCUTS:directory[5][1].map(id=>link(id,true)).join(''),
     QUOTE:current==='contact'?'#quote':remoteQuote.includes(current)||current.startsWith('blog/')?'/contact#quote':'#enquire',
     INDEX:JSON.stringify(index).replaceAll('<','\\u003c'), SEARCH:svg('seo-services'), AUDIT:svg('free-seo-audit')
   };

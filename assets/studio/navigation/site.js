@@ -39,14 +39,15 @@
   header.addEventListener('keydown',e=>{
     const parent=e.target.closest('.has-dd,.wn-group');
     if(!parent)return;
-    const btn=trigger(parent),links=[...parent.querySelectorAll('a')];
+    const btn=trigger(parent);
     if(e.key==='Escape'&&isOpen(btn)){
       e.stopPropagation();open(btn,false);btn.focus();return;
     }
-    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    if(e.target.closest('.ns-index')||!['ArrowUp','ArrowDown'].includes(e.key))return;
     e.preventDefault();
     showOnly(parent);
     open(btn,true);
+    const links=[...parent.querySelectorAll('a')].filter(a=>!a.closest('[hidden]'));
     const i=links.indexOf(e.target);
     links[e.key==='ArrowDown'?(i+1)%links.length:i<=0?links.length-1:i-1].focus();
   });
@@ -64,6 +65,50 @@
   }));
   hamburger.addEventListener('click',()=>{
     if(isOpen(hamburger))drawer.scrollTop=0;
+  });
+
+  // Arrow keys, mouse and touch share the same set of service panels.
+  const picker=header.querySelector('.ns-index');
+  const tabs=Array.from(picker.querySelectorAll('[role="tab"]'));
+  let pickTimer;
+  function activate(tab,focus=false){
+    clearTimeout(pickTimer);
+    for(const key of tabs){
+      const active=key===tab;
+      key.setAttribute('aria-selected',String(active));
+      key.tabIndex=active?0:-1;
+      by(key.getAttribute('aria-controls')).hidden=!active;
+    }
+    if(focus)tab.focus();
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>activate(tab));
+    tab.addEventListener('pointerenter',e=>{
+      clearTimeout(pickTimer);
+      if(e.pointerType==='mouse'&&!services.querySelector('a:focus-visible')){
+        pickTimer=setTimeout(()=>activate(tab),95);
+      }
+    });
+    tab.addEventListener('pointerleave',()=>clearTimeout(pickTimer));
+    tab.addEventListener('keydown',e=>{
+      const k=e.key;
+      if(!['ArrowDown','ArrowUp','ArrowRight','ArrowLeft','Home','End'].includes(k))return;
+      e.preventDefault();
+      if(k==='ArrowRight'){
+        by(tab.getAttribute('aria-controls')).querySelector('a').focus();
+        return;
+      }
+      const next=k==='Home'?0:k==='End'?tabs.length-1:(i+(k==='ArrowDown'?1:-1)+tabs.length)%tabs.length;
+      activate(tabs[next],true);
+    });
+  });
+  services.addEventListener('keydown',e=>{
+    if(e.target===trigger(services)&&e.key==='ArrowDown'){
+      e.preventDefault();e.stopPropagation();
+      open(e.target,true);picker.querySelector('[aria-selected=true]').focus();
+    }else if(e.key==='ArrowLeft'&&e.target.closest('.ns-area')){
+      e.preventDefault();picker.querySelector('[aria-selected=true]').focus();
+    }
   });
 
   // Footer columns are fully available when JavaScript is disabled.
@@ -149,7 +194,7 @@
       const a=document.createElement('a'),hint=document.createElement('span');
       a.href=p.href;
       hint.textContent=p.group;
-      a.append(p.title,hint,header.querySelector('.wn-agency svg').cloneNode(true));
+      a.append(p.title,hint,header.querySelector('.nav-cta svg').cloneNode(true));
       return a;
     }));
     results.scrollTop=0;
