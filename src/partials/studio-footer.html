@@ -1,49 +1,43 @@
 <footer class="wd-footer" id="wdFooter">
-  <div class="wf-opening">
-    <div class="wf-etch" aria-hidden="true">
-      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none">
-        <defs>
-          <linearGradient id="wfLight" x2="100%">
-            <stop stop-color="#5c719c" stop-opacity=".05"/>
-            <stop offset=".22" stop-color="#ba7869" stop-opacity=".22"/>
-            <stop offset=".42" stop-color="#ff6b35"/>
-            <stop offset=".52" stop-color="#ffad74"/>
-            <stop offset=".75" stop-color="#697fc0" stop-opacity=".32"/>
-            <stop offset="1" stop-color="#7189b9" stop-opacity=".03"/>
-          </linearGradient>
-          <path id="wfSweep" d="M-25 225 C245 415 433 350 568 174 S735 -95 954 43 S1250 210 1490 -80"/>
-          <g id="wfFan"><use href="#wfSweep"/><use href="#wfSweep" transform="rotate(1.1 576 175) translate(0 6)"/><use href="#wfSweep" transform="rotate(2.2 576 175) translate(0 12)"/><use href="#wfSweep" transform="rotate(3.3 576 175) translate(0 18)"/></g>
-        </defs>
-        <g stroke="url(#wfLight)" opacity=".45" stroke-width=".85">
-          <use href="#wfFan"/><use href="#wfFan" transform="rotate(4.4 576 175) translate(0 24)"/>
-          <use href="#wfFan" transform="rotate(8.8 576 175) translate(0 48)"/><use href="#wfFan" transform="rotate(13.2 576 175) translate(0 72)"/>
-          <use href="#wfFan" transform="rotate(17.6 576 175) translate(0 96)"/><use href="#wfFan" transform="rotate(22 576 175) translate(0 120)"/>
-        </g>
-        <g class="wf-glints" stroke="url(#wfLight)" stroke-linecap="round" stroke-dasharray="4 34 1 360" stroke-width="3">
-          <use href="#wfSweep" transform="rotate(1.1 576 175) translate(0 6)"/>
-          <use href="#wfSweep" transform="rotate(9.9 576 175) translate(0 54)" stroke-dashoffset="224"/>
-        </g>
-      </svg>
-    </div>
-    <div class="wrap">
-      <div class="wf-brand">
-        <a class="foot-logo" href="/" aria-label="WebDone Co. home"><img src="/assets/images/webdone-logo.webp" alt="WebDone Co." width="182" height="47" loading="lazy"></a>
-        <p>We build websites <br>that <strong>work.<svg aria-hidden="true" viewBox="0 0 164 14" fill="none"><path d="M3 11Q64 -1 161 6M37 11Q76 7 115 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></strong></p>
+  <div class="wf-opening wo-open">
+    <div class="wrap wo-stage">
+      <div class="wo-pitch">
+        <a class="wo-kicker" href="/contact#quote"><i aria-hidden="true"></i> Start a project {{UP}}</a>
+        <h2><a href="/contact#quote">Work with us<br>from <em>anywhere.</em></a></h2>
+        <div class="wf-contact">
+        <div class="wf-mail"><a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a><button id="wfCopy" type="button" aria-label="Copy email address" title="Copy email address" hidden>{{COPY}}</button><span role="status" id="wdMailStatus"></span></div>
+        <a href="https://wa.me/923114005856" target="_blank" rel="noopener">{{CHAT}} WhatsApp {{UP}}</a>
       </div>
-      <nav class="wf-paths" aria-label="Popular links">
-        <a href="/free-seo-audit"><img src="/assets/studio/seo-v1/lens-sm.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Free SEO audit</strong><span>Get two pages reviewed</span></span>{{UP}}</a>
-        <a href="/pricing"><img src="/assets/studio/tools-v1/calculator-660.webp" width="120" height="120" loading="lazy" alt=""><span><strong>Project pricing</strong><span>Estimate your costs</span></span>{{UP}}</a>
-        <a href="/white-label-partnerships"><img src="/assets/studio/partners-v1/links-sm.webp" width="120" height="103" loading="lazy" alt=""><span><strong>Agency partners</strong><span>Work under your brand</span></span>{{UP}}</a>
-      </nav>
+      </div>
+      <div class="wo-view">
+        <div class="wo-space" aria-hidden="true">
+          <div class="wo-sphere">
+            <canvas id="woEarth" width="620" height="620"></canvas>
+            <img hidden width="600" height="600" alt="" loading="lazy" data-wo-fallback="/assets/studio/seo-v1/globe-sm.webp">
+          </div>
+          <svg viewBox="0 0 690 370" fill="none" class="wo-orbits">
+            <defs>
+              <path id="woR1" d="M 195 129 C 37 176,-8 287,175 293 S 573 225,644 150 Q 712 55,505 66"/>
+              <path id="woR2" d="M 468 78 C 754 207,607 300,402 236 S -35 25,241 61"/>
+              <path id="woR3" d="M 415 18 C 678 72,594 350,338 351 S 48 103,284 8"/>
+            </defs>
+            <g stroke="#ffb391" stroke-width=".95" opacity=".38"><use href="#woR1"/><use href="#woR2"/><use href="#woR3" stroke-dasharray="3 7"/></g>
+            <g class="wo-trace" stroke-width="2" stroke-linecap="round" stroke="#ffc596"><use href="#woR1"/><use href="#woR2"/></g>
+            <g fill="#fff2cd"><circle cx="103" cy="283" r="3"/><circle cx="550" cy="214" r="3.6"/><circle cx="333" cy="212" r="2.7"/></g>
+          </svg>
+        </div>
+        <nav aria-label="Project shortcuts">
+          <a href="/free-seo-audit">{{AUDIT}} Free SEO audit {{UP}}</a>
+          <a href="/white-label-partnerships">{{TEAM}} Agency partners {{UP}}</a>
+          <a href="/pricing">{{GRID}} View pricing {{UP}}</a>
+        </nav>
+      </div>
     </div>
   </div>
   <div class="wrap wf-directory">
     <nav class="wf-map" aria-label="Page directory">{{DIRECTORY}}</nav>
-    <div class="wf-base">
-      <div class="wf-contact">
-        <div class="wf-mail"><a href="mailto:hello@webdoneco.com">{{MAIL}} hello@webdoneco.com</a><button id="wfCopy" type="button" aria-label="Copy email address" title="Copy email address" hidden>{{COPY}}</button><span role="status" id="wdMailStatus"></span></div>
-        <a href="https://wa.me/923114005856" target="_blank" rel="noopener">{{CHAT}} WhatsApp {{UP}}</a>
-      </div>
+    <div class="wo-base">
+      <a class="foot-logo" href="/" aria-label="WebDone Co. home"><img src="/assets/images/webdone-logo.webp" alt="WebDone Co." width="182" height="47" loading="lazy"></a>
       <div class="wf-social">
         <a href="https://linkedin.com/company/webdoneco" aria-label="LinkedIn" target="_blank" rel="noopener">{{LINKEDIN}}</a>
         <a href="https://facebook.com/webdoneco" aria-label="Facebook" target="_blank" rel="noopener">{{FACEBOOK}}</a>

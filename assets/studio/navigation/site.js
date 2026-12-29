@@ -39,7 +39,7 @@
   header.addEventListener('keydown',e=>{
     const parent=e.target.closest('.has-dd,.wn-group');
     if(!parent)return;
-    const btn=trigger(parent),links=[...parent.querySelectorAll('a')];
+    const btn=trigger(parent);
     if(e.key==='Escape'&&isOpen(btn)){
       e.stopPropagation();open(btn,false);btn.focus();return;
     }
@@ -47,6 +47,7 @@
     e.preventDefault();
     showOnly(parent);
     open(btn,true);
+    const links=[...parent.querySelectorAll('a')].filter(a=>!a.closest('[hidden]'));
     const i=links.indexOf(e.target);
     links[e.key==='ArrowDown'?(i+1)%links.length:i<=0?links.length-1:i-1].focus();
   });
@@ -65,6 +66,45 @@
   hamburger.addEventListener('click',()=>{
     if(isOpen(hamburger))drawer.scrollTop=0;
   });
+
+  // Reuse the lightweight orthographic map already shipped for the home page.
+  {
+    const view=by('woEarth');
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+    const staticMap=view.nextElementSibling;
+    let worker,near=false,failed=false,playing=null;
+    const fallback=()=>{
+      if(failed)return;
+      failed=true;
+      worker?.terminate();
+      staticMap.src=staticMap.dataset.woFallback;
+      staticMap.hidden=false;
+      view.hidden=true;
+    };
+    function updateMap(){
+      if(failed||(!near&&!worker))return;
+      const run=near&&!document.hidden&&!document.documentElement.classList.contains('still')&&!reduced.matches&&!document.querySelector('dialog[open]');
+      if(run===playing)return;
+      playing=run;
+      const params={size:620,delay:66,run};
+      try{
+        if(worker){worker.postMessage(params);return}
+        if(!view.transferControlToOffscreen||!window.Worker){fallback();return}
+        worker=new Worker('/assets/studio/v3/world.js');
+        worker.onerror=fallback;
+        const canvas=view.transferControlToOffscreen();
+        worker.postMessage({...params,canvas},[canvas]);
+      }catch{fallback()}
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([entry])=>{near=entry.isIntersecting;updateMap()}).observe(view.parentElement);
+    }else{near=true;updateMap()}
+    document.addEventListener('visibilitychange',updateMap);
+    document.addEventListener('wd:motion',updateMap);
+    reduced.addEventListener('change',updateMap);
+    new MutationObserver(updateMap).observe(by('wdFinder'),{attributes:true,attributeFilter:['open']});
+  }
+
 
   // Footer columns are fully available when JavaScript is disabled.
   const compact=matchMedia('(max-width:720px)'),map=document.querySelector('.wf-map');
@@ -149,7 +189,7 @@
       const a=document.createElement('a'),hint=document.createElement('span');
       a.href=p.href;
       hint.textContent=p.group;
-      a.append(p.title,hint,header.querySelector('.wn-agency svg').cloneNode(true));
+      a.append(p.title,hint,header.querySelector('.nav-cta svg').cloneNode(true));
       return a;
     }));
     results.scrollTop=0;
