@@ -110,6 +110,43 @@
       e.preventDefault();picker.querySelector('[aria-selected=true]').focus();
     }
   });
+  // The short privacy template only loads the shared script.
+  {
+    const pause=by('motion');
+    if(pause && pause.hidden){
+      const pref=matchMedia('(prefers-reduced-motion:reduce)');
+      function setMotion(off){
+        document.documentElement.classList.toggle('still',off);
+        pause.hidden=false;
+        pause.textContent=off?'Play animations':'Pause animations';
+        document.dispatchEvent(new Event('wd:motion'));
+      }
+      setMotion(pref.matches);
+      pause.addEventListener('click',()=>setMotion(!document.documentElement.classList.contains('still')));
+      pref.addEventListener('change',e=>setMotion(e.matches));
+    }
+  }
+  // Jump to the component under review after fonts and the consent row settle.
+  if(location.hostname.endsWith('.webdoneco-site.pages.dev')){
+    const target=location.hash;
+    if(target==='#wdFooter'||target==='#wdCopyright'){
+      let interacted=false;
+      const cancel=()=>{interacted=true};
+      const events=['wheel','touchstart','pointerdown','keydown'];
+      events.forEach(name=>addEventListener(name,cancel,{passive:true}));
+      const pin=()=>{
+        if(!interacted && location.hash===target){
+          const node=by(target.slice(1));
+          if(node)window.scrollTo({top:scrollY+node.getBoundingClientRect().top-header.getBoundingClientRect().height-1,behavior:'instant'});
+        }
+      };
+      addEventListener('load',()=>requestAnimationFrame(()=>{
+        pin();
+        events.forEach(name=>removeEventListener(name,cancel));
+      }),{once:true});
+    }
+  }
+
 
   // Footer columns are fully available when JavaScript is disabled.
   const compact=matchMedia('(max-width:720px)'),map=document.querySelector('.wf-map');

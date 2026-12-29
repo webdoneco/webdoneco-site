@@ -362,7 +362,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader .nav-wrap{gap:4px}
 }
 /* Editorial footer */
-#wdFooter{scroll-margin-top:75px;background:radial-gradient(ellipse at 52% 120%,#ff6c351a,transparent 54%),#090f1c;border-top-color:#9db4db35}
+#wdFooter{scroll-margin-top:0;background:radial-gradient(ellipse at 52% 120%,#ff6c351a,transparent 54%),#090f1c;border-top-color:#9db4db35}
 #wdFooter .wrap{width:min(90%,1370px)}
 .ns-main{display:grid;grid-template-columns:22% minmax(0,1fr);column-gap:3%;padding:clamp(36px,4vw,65px) 0 30px}
 .ns-intro{display:flex;flex-direction:column;align-items:start;gap:13px}
@@ -433,6 +433,10 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 @keyframes nsEmerge{from{opacity:.3;translate:0 5px}to{opacity:1;translate:0 0}}
 html:not(.still) .ns-signature.wf-visible .ns-stamp svg:first-child{animation:nsSpin 27s linear infinite}
 html:not(.still) .ns-area:not([hidden]) .ns-art img,html:not(.still) .ns-area:not([hidden]) .ns-links{animation:nsEmerge .29s ease-out}
+}
+@media(min-width:901px){
+#siteHeader .nav-item.has-dd{position:relative}
+#siteHeader .nav-item.has-dd:has(>[aria-expanded=true]):after{height:3px;left:-6%;width:112%}
 }
 @media(prefers-reduced-motion:reduce){
 #wdFooter *,#siteHeader *,#wdFinder *{transition:none!important;animation:none!important}
