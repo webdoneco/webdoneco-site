@@ -100,6 +100,15 @@
   if('IntersectionObserver' in window){
     if(dock && notice){
       dock.append(notice);
+      const revealDetails=()=>requestAnimationFrame(()=>{
+        if(notice.hidden||!dock.classList.contains('wf-in-view'))return;
+        const bounds=notice.getBoundingClientRect();
+        if(bounds.bottom>innerHeight-8||bounds.top<header.getBoundingClientRect().bottom){
+          notice.scrollIntoView({block:'center',behavior:'instant'});
+        }
+      });
+      by('wd-settings').addEventListener('click',revealDetails);
+      notice.querySelector('.wd-info')?.addEventListener('click',revealDetails);
       new IntersectionObserver(([e])=>{
         dock.classList.toggle('wf-in-view',e.isIntersecting||e.boundingClientRect.top<0);
       },{rootMargin:'0px 0px -56px'}).observe(dock);
