@@ -367,7 +367,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader .wn-agency .wn-icon{position:absolute;right:13px;top:12px;color:#ffaa7c;width:29px;height:29px;border:1px solid #ecc3ac59;border-radius:9px;padding:5px;transition:background .22s}
 #siteHeader .wn-agency:hover .wn-icon{background:#ff8140;color:#091326}
 #siteHeader .wn-agency .wn-orbit{bottom:6px;height:43%}
-#siteHeader .wn-orbit>img{height:98%;width:auto;max-width:72%;object-fit:contain}
+#siteHeader .wn-orbit>img{position:absolute;inset:0;margin:auto;height:95%;width:70%;max-width:none;object-fit:contain}
 #siteHeader .wd-nav-menu-bottom{background:linear-gradient(90deg,#0b1527,#0b1222 75%,#1c1924);padding:8px 2%;gap:28px}
 #siteHeader .wd-nav-menu-bottom a:last-child{padding:7px 12px;color:#ff9f70;background:#ff75330d;border:1px solid #ffa06945;border-radius:11px}
 #siteHeader .wd-nav-menu-bottom a:last-child:hover{border-color:#ff7948}
@@ -435,9 +435,27 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 }
 @supports(animation-timeline:scroll()){
 @keyframes wdRead{from{scale:0 1}to{scale:1 1}}
-html:not(.still) .scrolled .wd-reading{position:absolute;top:calc(var(--wn-top) + 100% - var(--wn-top) - 1px);left:calc((100% - var(--wn-shell))/2 + 20px);width:calc(var(--wn-shell) - 40px);height:2px;transform-origin:left;animation:wdRead linear both;animation-timeline:scroll(root block);background:linear-gradient(90deg,#ef4814,#ffad78);box-shadow:0 0 11px #ff6d3887;border-radius:2px}
+html:not(.still) .scrolled .wd-reading{position:absolute;top:calc(100% - 1px);left:calc((100% - var(--wn-shell))/2 + 20px);width:calc(var(--wn-shell) - 40px);height:2px;transform-origin:left;animation:wdRead linear both;animation-timeline:scroll(root block);background:linear-gradient(90deg,#ef4814,#ffad78);box-shadow:0 0 11px #ff6d3887;border-radius:2px}
 #siteHeader.scrolled:after{opacity:0}
 #siteHeader:has(.mobile-menu.open) .wd-reading{display:none}
+}
+@media(min-width:901px) and (max-width:1050px){
+ #siteHeader #wnResources{right:calc(50% + 9px)}
+ #siteHeader .nav-link{padding-inline:5px}
+ #siteHeader .nav-links{padding-inline:5px;flex-shrink:0}
+}
+@media(max-width:995px){
+ #wdFooter .wf-base{flex-wrap:wrap;gap:12px 20px}
+ #wdFooter .wf-base .wf-contact{width:100%}
+}
+@media(max-width:895px){
+ .wd-show:before{inset:-10% 0}
+}
+@media(max-width:720px){
+ .wd-show{justify-self:center;width:108%;left:0}
+}
+@media(max-width:575px){
+ #wdFooter .wf-base .wf-contact{gap:4px}
 }
 /* Signature footer. Use the actual brand mark on a suspended, layered tile. */
 #wdFooter{background:#090f1c}
