@@ -58,10 +58,12 @@ async function copyText(text,message){
  }
 }
 const storeName='wd.bookmarks.v1';
+// Keep bookmarks made before the platform guide got a permanent address.
+const bookmarkKey=v=>v==='wordpress-vs-shopify-2026'?'wordpress-vs-shopify':v;
 let temporary=false, favourites=new Set();
 try{
  const data=JSON.parse(localStorage.getItem(storeName)||'[]');
- if(Array.isArray(data))favourites=new Set(data.filter(v=>typeof v==='string'));
+ if(Array.isArray(data))favourites=new Set(data.filter(v=>typeof v==='string').map(bookmarkKey));
 }catch{temporary=true}
 const marks=all('[data-bookmark]'), saved=$('#gdSaved'), search=$('#gdQuery'), cards=all('#gdIndex [data-entry]');
 const active=b=>b.getAttribute('aria-pressed')==='true';
@@ -115,7 +117,7 @@ if(search){
  $('#gdReset').onclick=()=>{search.value='';press(saved,false);filterCards();search.focus({preventScroll:true})};
 }
 function restoreMarks(){
- if(!temporary)try{const v=JSON.parse(localStorage.getItem(storeName)||'[]');if(Array.isArray(v))favourites=new Set(v)}catch{}
+ if(!temporary)try{const v=JSON.parse(localStorage.getItem(storeName)||'[]');if(Array.isArray(v))favourites=new Set(v.map(bookmarkKey))}catch{}
  renderMarks();
 }
 renderMarks();

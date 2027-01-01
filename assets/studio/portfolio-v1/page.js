@@ -51,32 +51,7 @@ const notes=catalog.map(a=>JSON.parse(a.dataset.notes));
 const pad=n=>String(n).padStart(2,'0');
 const normal=(n,length)=>(n%length+length)%length;
 const highRes=i=>'/assets/images/portfolio-'+keys[i]+'.jpg';
-function framePhoto(el){
- const w=el.clientWidth,h=el.clientHeight;
- if(!w||!h)return;
- const quad=el.dataset.quad.split(',').map(Number);
- const corners=[[0,0],[w,0],[w,h],[0,h]];
- const rows=[];
- for(let i=0;i<4;i++){
-  const x=quad[2*i],y=quad[2*i+1],[u,v]=corners[i];
-  rows.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);
- }
- for(let c=0;c<8;c++){
-  let pick=c;
-  for(let r=c+1;r<8;r++)if(Math.abs(rows[r][c])>Math.abs(rows[pick][c]))pick=r;
-  [rows[c],rows[pick]]=[rows[pick],rows[c]];
-  const pivot=rows[c][c];
-  if(Math.abs(pivot)<1e-9)return;
-  for(let i=c;i<9;i++)rows[c][i]/=pivot;
-  for(let r=0;r<8;r++){
-   if(r===c)continue;
-   const k=rows[r][c];for(let j=c;j<9;j++)rows[r][j]-=k*rows[c][j];
-  }
- }
- const [a,b,c,d,e,f,g,h2]=rows.map(r=>r[8]);
- el.style.setProperty('--projection','matrix3d('+[a,d,0,g,b,e,0,h2,0,0,1,0,c,f,0,1].join(',')+')');
- el.classList.add('framed');
-}
+const framePhoto=$('#showroom').framePhoto || (()=>{});
 const screens=all('.pfScreen');
 screens.forEach(framePhoto);
 if('ResizeObserver' in window){

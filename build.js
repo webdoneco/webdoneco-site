@@ -126,7 +126,9 @@ function publicPath(file) {
 const contentUpdates = {
   'pricing.html': '2026-12-29',
   'ai-agents.html': '2026-12-29',
-  'case-studies.html': '2026-12-29',
+  'case-studies.html': '2027-01-01',
+  'blog.html': '2027-01-01',
+  'portfolio.html': '2027-01-01',
   'industries.html': '2026-12-29',
   'terms.html': '2026-12-29',
   'free-tools.html': '2026-12-29',
@@ -546,7 +548,14 @@ function build() {
   }
 
   const guideLayout = fs.readFileSync(path.join(TEMPLATES_DIR, 'guide-layout.html'), 'utf8');
-  const renderGuide = guides({layout: guideLayout, posts: blogPosts, origin: SITE_URL,
+  // Sharing artwork is only requested by link-preview clients. New pages can
+  // use the site cover until their own 1200 x 630 JPEG is available.
+  function shareImage(slug) {
+    const cover = 'studio/share-v1/' + slug + '.jpg';
+    return SITE_URL + '/assets/' + (fs.existsSync(path.join(ASSETS_SRC_DIR, cover))
+      ? cover : 'studio/share-v1/index.jpg');
+  }
+  const renderGuide = guides({shareImage, layout: guideLayout, posts: blogPosts, origin: SITE_URL,
     escapeHtml, formatDate: formatDisplayDate});
   
   // 4. Process every .html page in src/pages/
@@ -572,8 +581,29 @@ function build() {
     }
     return attribute + '="' + asset + '?v=' + revisions.get(asset) + '"';
   }
-  function finishPage(html) {
-    html = html.replace(/\b(src|href)="(\/assets\/studio\/[\w-]+\/(?:site|page)\.js|\/assets\/studio\/navigation\/site\.css)(?:\?[^"]*)?"/g, versionStudioAsset);
+  function sharing(html, slug) {
+    if (slug === '404') return html;
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/i)?.[1];
+    const url = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    if (!title || !description || !url) throw new Error('Missing page metadata on ' + slug);
+    const img = shareImage(slug);
+    html = html.replace(/<meta (?:property|name)="(?:og:image(?::[^"]+)?|twitter:(?:card|image(?::[^"]+)?))"[^>]*>\s*/gi, '');
+    const values = {
+      'og:title':title, 'og:description':description, 'og:url':url, 'og:site_name':'WebDone Co.',
+      'og:type':'website', 'og:image':img, 'og:image:width':'1200', 'og:image:height':'630',
+      'og:image:type':'image/jpeg', 'og:image:alt':title,
+      'twitter:card':'summary_large_image', 'twitter:image':img, 'twitter:image:alt':title,
+      'twitter:title':title, 'twitter:description':description
+    };
+    const tags = Object.entries(values).filter(([key]) => !html.includes('="' + key + '"'))
+      .map(([key, val]) => '<meta ' + (key.startsWith('og:') ? 'property' : 'name')
+        + '="' + key + '" content="' + val + '">');
+    return html.replace('</head>', () => tags.join('\n') + '\n</head>');
+  }
+  function finishPage(html, slug) {
+    html = sharing(html, slug);
+    html = html.replace(/\b(src|href)="(\/assets\/studio\/[\w-]+\/(?:site|page)\.js|\/assets\/studio\/navigation\/site\.css|\/assets\/studio\/v3\/viewer\.(?:css|js))(?:\?[^"]*)?"/g, versionStudioAsset);
     html = html.replace(/(https:\/\/webdoneco\.com|\bhref=["'])(\/(?:blog\/)?[\w-]+\.html)(?=["'?#&])/gi,
       (_, prefix, file) => prefix + (siteRoutes.get(file) || file));
     // Support the shared footer, the custom homepage and the compact portfolio footer.
@@ -650,7 +680,7 @@ function build() {
     if (!beforeFavicon) log(`  ⚠ ${fileName}: no <!--#include favicon--> marker found`);
 
     const outPath = path.join(DIST_DIR, fileName);
-    fs.writeFileSync(outPath, finishPage(html), 'utf8');
+    fs.writeFileSync(outPath, finishPage(html, path.basename(fileName, '.html')), 'utf8');
     log(`✔ Built ${fileName}`);
     builtCount++;
   }
@@ -664,7 +694,7 @@ function build() {
     for (const post of blogPosts) {
       const html = studioLayout(renderGuide(template, post), 'blog/' + post.slug + '.html');
       const postPage = html.replace('<!--#include favicon-->', faviconTemplate.trim());
-      fs.writeFileSync(path.join(DIST_BLOG_DIR, post.slug + '.html'), finishPage(postPage), 'utf8');
+      fs.writeFileSync(path.join(DIST_BLOG_DIR, post.slug + '.html'), finishPage(postPage, post.slug), 'utf8');
       log('✔ Built blog/' + post.slug + '.html');
       blogBuiltCount++;
     }
@@ -800,6 +830,15 @@ function build() {
   ].join('\n');
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), llmsTxt, 'utf8');
   log('\u2714 Generated llms.txt');
+
+  // Preserve older inbound links. Unrelated missing pages use the real 404.
+  const moves = [
+    ['/blog/wordpress-vs-shopify-2026', '/blog/wordpress-vs-shopify'],
+    ['/privacy', '/privacy-policy']
+  ];
+  const redirects = moves.flatMap(([old, dest]) =>
+    ['', '/', '.html'].map(suffix => old + suffix + ' ' + dest + ' 301'));
+  fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirects.join('\n') + '\n', 'utf8');
 
   // _headers — Cloudflare Pages cache control for HTML + assets
   const headersContent = [

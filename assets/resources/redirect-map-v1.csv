@@ -1,0 +1,5 @@
+Old path,Visitor goal,Decision,Expected first status,Final path,Expected final status,Test owner,Observed first status,Observed final status,Checked date,Notes
+/installation,Book installation,Keep,200,/installation,200,Editor,,,,Verify quote button on mobile
+/our-kitchens,Browse kitchens,Move,301,/kitchens,200,Developer,,,,Avoid a redirect chain
+/oak-kitchens,See oak options,Merge,301,/wooden-kitchens,200,Editor,,,,Confirm oak range is visible
+/showroom-evening,See past event,Retire,404,,404,Developer,,,,Check helpful links and HTTP status

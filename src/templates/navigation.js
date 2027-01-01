@@ -206,7 +206,7 @@ module.exports = function navigation({fileName, blogPosts, partial, sectionLinks
     ...tools.map(([slug,title])=>['/free-tools#'+slug,title,'Free tool',['seo-check','snippet','schema','speed'].includes(slug)?'seo tools developer':'developer tools']),
     ...blogPosts.map(p=>['/blog/'+p.slug,p.title,'Blog',p.category])
   ];
-  const remoteQuote=['','pricing','about','terms','privacy-policy','free-tools','ai-agents','industries','case-studies','free-seo-audit','blog'];
+  const remoteQuote=['','404','pricing','about','terms','privacy-policy','free-tools','ai-agents','industries','case-studies','free-seo-audit','blog'];
   const parts={
     PRIMARY:primary, MOBILE:mobile, SECTION_LINKS:sectionLinks, DIRECTORY:directoryHTML,
     QUOTE:current==='contact'?'#quote':remoteQuote.includes(current)||current.startsWith('blog/')?'/contact#quote':'#enquire',

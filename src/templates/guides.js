@@ -1,7 +1,7 @@
 'use strict';
 
 // All reading, navigation, search and structured data use the same Markdown posts.
-module.exports = function guides({ layout, posts, origin, escapeHtml: esc, formatDate }) {
+module.exports = function guides({ shareImage, layout, posts, origin, escapeHtml: esc, formatDate }) {
   const url = p => '/blog/' + p.slug;
   const contact = p => esc(p.meta.contact || '/contact?brief='+encodeURIComponent(p.meta.brief||'site')+'#quote');
   const pad = n => String(n).padStart(2,'0');
@@ -19,7 +19,7 @@ module.exports = function guides({ layout, posts, origin, escapeHtml: esc, forma
   const artwork = p => '/' + (p?.image || 'assets/studio/blog-v1/search.webp');
   const postInfo = p => ({
     '@type':'BlogPosting', '@id':origin+url(p)+'#article', url:origin+url(p),
-    headline:p.title, description:p.excerpt, image:origin+artwork(p),
+    headline:p.title, description:p.excerpt, image:shareImage(p.slug),
     articleSection:p.category, inLanguage:'en', datePublished:p.date, dateModified:p.meta.updated||p.date,
     author:{'@type':'Organization',name:p.author,url:origin+'/about'}, publisher:{'@id':org['@id']},
     mainEntityOfPage:{'@id':origin+url(p)+'#webpage'}, isPartOf:{'@id':root+'#blog'}

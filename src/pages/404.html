@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | WebDone Co.</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0A0F1E">
+<meta name="description" content="Find a WebDone Co. service, browse our projects or ask our team for help with a missing page.">
+<!--#include favicon-->
+<link rel="preload" href="/assets/studio/v3/DMSans_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/studio/v3/site.css">
+<style>
+.lost{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 81% 44%,#18294180,transparent 58%)}
+.lost .wrap{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw;padding-block:clamp(65px,8vw,134px)}
+.lost h1{font:700 clamp(3.1rem,6.1vw,6rem)/1.04 var(--heading);letter-spacing:-.065em;margin:.28em 0}
+.lost h1 em{color:#ff783d;font-style:normal}
+.lost p{max-width:45ch;color:#c1cde1;font-size:clamp(1rem,1.32vw,1.16rem)}
+.lost-links{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 25px}
+.lost-links :is(a,button){font-weight:700;line-height:1.3;padding:15px 23px;border-radius:12px;background:#19243a;border:1px solid #ffffff38;display:inline-flex;gap:17px;align-items:center}
+.lost-links [hidden]{display:none}
+.lost-links a:first-child{background:#ff814d;color:#101424;border-color:transparent}
+.lost-links :is(a,button):hover{transform:translateY(-2px);border-color:#ff955e}
+.lost-links svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lost p a{color:#fff;text-decoration:underline;text-underline-offset:.26em;text-decoration-color:#ff783d}
+.lost .lost-help{font-size:.94rem}
+.lost-orbit{position:relative;display:grid;place-items:center;aspect-ratio:1.1;isolation:isolate;background:radial-gradient(closest-side,#ff743229,transparent)}
+.lost-orbit img{width:76%;height:auto;animation:wdLift 6s ease-in-out infinite}
+.lost-orbit:before,.lost-orbit:after{content:"";position:absolute;inset:10% 0;border-radius:50%;border:1px dashed #ff966b65;transform:rotate(-32deg);z-index:-1}
+.lost-orbit:after{inset:2% 9%;border:1px solid #b9ccff26;transform:rotate(46deg)}
+@keyframes wdLift{50%{transform:translateY(-9px)}}
+.still .lost-orbit img{animation:none}
+@media(prefers-reduced-motion:reduce){.lost-orbit img{animation:none}}
+@media(max-width:760px){.lost .wrap{grid-template-columns:100%;text-align:center;justify-items:center;padding-block:40px 65px;gap:24px}.lost-orbit{width:min(210px,56vw);grid-row:1}.lost-links{justify-content:center;margin:24px auto}.lost-links :is(a,button){padding:14px 16px;font-size:.94rem;gap:9px}.lost p{margin:auto}.lost h1{font-size:clamp(2.7rem,10vw,4rem)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!--#include studio-header-->
+<main id="main" class="lost">
+<section class="wrap" id="help" aria-labelledby="missing">
+<div>
+<span class="kicker">Error 404</span>
+<h1 id="missing">We can’t find<br><em>that page.</em></h1>
+<p>The link may be out of date. Search our services, projects and guides or head back to the homepage.</p>
+<div class="lost-links"><a href="/">Back home <span aria-hidden="true">↗</span></a>
+<button type="button" id="findMissing" aria-haspopup="dialog" aria-controls="wdFinder" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search site</button></div>
+<p class="lost-help">Looking for <a href="/services">our services</a> or <a href="/portfolio">recent work</a>? <a href="/contact#quote">Ask our team</a>.</p>
+</div>
+<div class="lost-orbit" aria-hidden="true"><img src="/assets/studio/share-v1/mark.webp" width="536" height="536" alt=""></div>
+</section>
+</main>
+<div id="jumpList" hidden>
+<a href="#help">Find a page</a>
+</div>
+<!--#include studio-footer-->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const trigger=document.getElementById('findMissing'),finder=document.getElementById('wdFinder'),shortcut=document.querySelector('#siteHeader .wn-search');
+ if(!shortcut||shortcut.hidden||!finder)return;
+ trigger.hidden=false;
+ trigger.onclick=()=>{
+  shortcut.click();
+  finder.addEventListener('close',()=>trigger.focus({preventScroll:true}),{once:true});
+ };
+});
+</script>
+</body>
+</html>
