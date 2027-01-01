@@ -359,7 +359,7 @@ body:has(#wd-metrics:not([hidden])){--wn-reserve:calc(143px + env(safe-area-inse
 #siteHeader .dd-col .dd-item small{font:400 clamp(11.5px,.9vw,14px)/1.28 Inter,sans-serif;color:#b3c1d6;text-transform:none;letter-spacing:-.013em}
 #siteHeader .dd-item:is(:hover,:focus-visible,[aria-current=page]){background:linear-gradient(100deg,color-mix(in srgb,var(--wn-tint) 10%,transparent),color-mix(in srgb,var(--wn-tint) 4%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wn-tint) 22%,transparent);transform:none}
 #siteHeader .dd-item:is(:hover,:focus-visible) .dd-item-ico{transform:rotate(-6deg) scale(1.1)}
-.wd-mini{display:inline-block;flex:none;width:100%;height:auto;aspect-ratio:1;background-position:var(--mx) var(--my);background-size:600% 400%;background-repeat:no-repeat;pointer-events:none}
+.wd-mini{display:inline-block;flex:none;width:100%;height:auto;aspect-ratio:1;background-position:var(--mx) var(--my);background-size:600% 400%;background-repeat:no-repeat;background-color:#151e31;background-blend-mode:lighten;mask-image:radial-gradient(ellipse,#000 55%,#000b 65%,transparent 73%);pointer-events:none}
 #siteHeader :is([aria-expanded=true]+.dd-menu,[aria-expanded=true]+.wn-drop,.mobile-menu.open) .wd-mini,#wdFinder[open] .wd-mini,html:not(.ready) #siteHeader .nav-item:is(:hover,:focus-within) .wd-mini{background-image:url(/assets/studio/navigation/services.webp)}
 #siteHeader .wn-agency{margin:9px 2px 2px;padding:clamp(14px,1.35vw,23px) clamp(14px,1.35vw,23px) 112px;min-height:200px;border-radius:17px;box-shadow:inset 0 1px #ffffff12;background:radial-gradient(ellipse at 54% 80%,#f9662338,transparent 64%),linear-gradient(136deg,#332531 3%,#141e35)}
 #siteHeader .wn-agency span{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:11px;letter-spacing:.13em}
@@ -633,6 +633,6 @@ html:not(.still) #siteHeader .has-dd>[aria-expanded=true]+.dd-menu .wn-orbit img
 #wdFooter *,#siteHeader *,#wdFinder *{transition:none!important;animation:none!important}
 }
 /* Suspend loops on distant sections, including decorative pseudo-elements. */
-main>.wd-away,main>.wd-away *,main>.wd-away::before,main>.wd-away::after,
-main>.wd-away *::before,main>.wd-away *::after{animation-play-state:paused!important}
+main .wd-away,main .wd-away *,main .wd-away::before,main .wd-away::after,
+main .wd-away *::before,main .wd-away *::after{animation-play-state:paused!important}
 @media print{#siteHeader,#wdFooter,#wdFinder{display:none!important}}

@@ -128,7 +128,9 @@
         entry.target.classList.toggle('wd-away',!entry.isIntersecting);
       }
     },{rootMargin:'96px 0px'});
-    document.querySelectorAll('main > section,main > article,main > .tech').forEach(block=>nearby.observe(block));
+    const zones='main > section,main > article,main > .tech';
+    const artwork='#whyH .engine,#servicesH .art5,#partnersH .agencyScene,#development .studio,main .features .visual,#campaigns .adStage,#automationH .core6,#supportH .careMonitor';
+    document.querySelectorAll(zones+','+artwork).forEach(block=>nearby.observe(block));
   }
 
   // The short privacy template only loads the shared script.
