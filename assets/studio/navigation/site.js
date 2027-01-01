@@ -3,68 +3,133 @@
   const by=id=>document.getElementById(id);
   const header=by('siteHeader'), services=header.querySelector('.has-dd'), hamburger=by('hamburger');
   const mobile=matchMedia('(max-width:900px)');
-  const groups=[...header.querySelectorAll('.wn-group')];
+  const drawer=by('mobileMenu');
+  const groups=[services,...header.querySelectorAll('.wn-group')];
   const trigger=group=>group.querySelector('button[aria-expanded]');
   const isOpen=button=>button.getAttribute('aria-expanded')==='true';
-  const open=(button,show)=>button.setAttribute('aria-expanded',String(show));
-  document.documentElement.classList.add('wn-ready');
-
-  // The existing page scripts own Services and the hamburger.
-  function showOnly(group){
-    for(const item of groups)open(trigger(item),item===group);
-    if(group)open(trigger(services),false);
+  function open(button,show){
+    if(isOpen(button)!==show) button.setAttribute('aria-expanded',String(show));
   }
-  services.addEventListener('pointerenter',()=>showOnly(null));
+  document.documentElement.classList.add('ready','wn-ready');
+  by('year').textContent=new Date().getFullYear();
+
+  // Scrolling is native. Only change the bar when it crosses the boundary.
+  let scrolled;
+  function updateBar(){
+    const next=window.scrollY>20;
+    if(next!==scrolled){
+      scrolled=next;
+      header.classList.toggle('scrolled',next);
+    }
+  }
+  updateBar();
+  addEventListener('scroll',updateBar,{passive:true});
+
+  // Warm the shared icon sheet after the initial render, away from the first hover.
+  let sheet;
+  function warmIcons(){
+    if(sheet||navigator.connection?.saveData)return;
+    sheet=new Image();
+    sheet.decoding='async';
+    sheet.fetchPriority='low';
+    sheet.src='/assets/studio/navigation/services.webp';
+    sheet.decode?.().catch(()=>{});
+  }
+  function idleIcons(){
+    if('requestIdleCallback' in window)requestIdleCallback(warmIcons,{timeout:1800});
+    else setTimeout(warmIcons,400);
+  }
+  if(document.readyState==='complete')idleIcons();
+  else addEventListener('load',idleIcons,{once:true});
+  header.addEventListener('pointerenter',warmIcons,{once:true});
+  header.addEventListener('focusin',warmIcons,{once:true});
+
+  // Share one close timer so switching columns cannot leave two menus active.
+  const hover=matchMedia('(hover:hover)');
+  let leaveTimer,active=null;
+  function showOnly(group){
+    clearTimeout(leaveTimer);
+    if(group===active)return;
+    if(active)open(trigger(active),false);
+    active=group;
+    if(active)open(trigger(active),true);
+  }
+  function menu(show){
+    showOnly(null);
+    if(isOpen(hamburger)===show)return;
+    open(hamburger,show);
+    hamburger.classList.toggle('open',show);
+    drawer.classList.toggle('open',show);
+    drawer.setAttribute('aria-hidden',String(!show));
+    if(show)drawer.scrollTop=0;
+  }
+  hamburger.addEventListener('click',()=>menu(!isOpen(hamburger)));
   for(const group of groups){
     const button=trigger(group);
-    let timer;
     button.addEventListener('click',event=>{
-      clearTimeout(timer);
-      const hover=event.detail>0&&matchMedia('(hover:hover)').matches;
-      showOnly(hover||!isOpen(button)?group:null);
+      const pointer=event.detail>0&&hover.matches&&event.pointerType!=='touch';
+      showOnly(pointer||active!==group?group:null);
     });
     group.addEventListener('pointerenter',event=>{
-      clearTimeout(timer);
       if(event.pointerType==='mouse'&&!mobile.matches)showOnly(group);
     });
-    group.addEventListener('pointerleave',()=>{
-      timer=setTimeout(()=>{
-        if(!group.matches(':hover')&&!group.querySelector('a:focus-visible'))open(button,false);
-      },190);
+    group.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='mouse'||active!==group)return;
+      clearTimeout(leaveTimer);
+      leaveTimer=setTimeout(()=>{
+        if(active===group&&!group.matches(':hover')&&!group.querySelector('a:focus-visible'))showOnly(null);
+      },95);
     });
     group.addEventListener('focusout',event=>{
-      if(!group.contains(event.relatedTarget))open(button,false);
+      if(group===active&&event.relatedTarget&&!group.contains(event.relatedTarget))showOnly(null);
     });
   }
   header.addEventListener('keydown',e=>{
+    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
     const parent=e.target.closest('.has-dd,.wn-group');
     if(!parent)return;
-    const btn=trigger(parent),links=[...parent.querySelectorAll('a')];
-    if(e.key==='Escape'&&isOpen(btn)){
-      e.stopPropagation();open(btn,false);btn.focus();return;
-    }
-    if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+    const links=[...parent.querySelectorAll('a')];
     e.preventDefault();
     showOnly(parent);
-    open(btn,true);
     const i=links.indexOf(e.target);
     links[e.key==='ArrowDown'?(i+1)%links.length:i<=0?links.length-1:i-1].focus();
   });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||e.defaultPrevented)return;
+    if(active){
+      const button=trigger(active);
+      showOnly(null);
+      button.focus({preventScroll:true});
+    }else if(isOpen(hamburger)){
+      menu(false);
+      hamburger.focus({preventScroll:true});
+    }
+  });
   document.addEventListener('click',e=>{
-    if(!e.target.closest('.wn-group')||e.target.closest('a'))showOnly(null);
+    if(!active&&!isOpen(hamburger))return;
+    if(!header.contains(e.target)||e.target.closest('a'))menu(false);
+    else if(active&&!active.contains(e.target))showOnly(null);
   });
   document.addEventListener('focusin',e=>{
-    if(!e.target.closest('.wn-group'))showOnly(null);
+    if(!header.contains(e.target))menu(false);
+    else if(active&&!active.contains(e.target))showOnly(null);
   });
-  mobile.addEventListener('change',()=>showOnly(null));
-  const drawer=by('mobileMenu');
+  mobile.addEventListener('change',()=>menu(false));
   drawer.querySelectorAll('details').forEach(item=>item.addEventListener('toggle',()=>{
     if(!item.open)return;
     for(const x of item.parentElement.children)if(x!==item&&x.tagName==='DETAILS')x.open=false;
   }));
-  hamburger.addEventListener('click',()=>{
-    if(isOpen(hamburger))drawer.scrollTop=0;
-  });
+
+  // Keep the clock of each CSS loop intact while its section is off screen.
+  // A small margin lets it resume before the visitor reaches the section.
+  if('IntersectionObserver' in window){
+    const nearby=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        entry.target.classList.toggle('wd-away',!entry.isIntersecting);
+      }
+    },{rootMargin:'96px 0px'});
+    document.querySelectorAll('main > section,main > article,main > .tech').forEach(block=>nearby.observe(block));
+  }
 
   // The short privacy template only loads the shared script.
   {
@@ -204,7 +269,7 @@
     results.scrollTop=0;
   }
   function search(btn){
-    showOnly(null);open(trigger(services),false);
+    showOnly(null);
     const wasMobile=isOpen(hamburger);
     if(wasMobile)hamburger.click();
     returnTo=wasMobile?hamburger:btn;
@@ -221,7 +286,7 @@
         if(mobile.matches){
           if(!isOpen(hamburger))hamburger.click();
           drawer.querySelector('.wn-services').open=true;
-        }else open(trigger(services),true);
+        }else showOnly(services);
       }else if(location.hash==='#wdFinder'&&!dialog.open){
         search(mobile.matches?hamburger:header.querySelector('.wn-search'));
       }

@@ -48,6 +48,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('node:crypto');
 
 const SRC_PAGES_DIR = path.join(__dirname, 'src', 'pages');
 const PARTIALS_DIR = path.join(__dirname, 'src', 'partials');
@@ -561,7 +562,18 @@ function build() {
   const analytics = readPartial('analytics.html');
   const consent = readPartial('consent.html');
   const settings = '<button type="button" id="wd-settings" aria-controls="wd-metrics" hidden>Analytics settings</button>';
+  // Immutable scripts and navigation styles must change URL when their source changes.
+  const revisions = new Map();
+  function versionStudioAsset(_, attribute, asset) {
+    if (!revisions.has(asset)) {
+      const file = path.join(ASSETS_SRC_DIR, asset.slice('/assets/'.length));
+      const revision = createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
+      revisions.set(asset, revision);
+    }
+    return attribute + '="' + asset + '?v=' + revisions.get(asset) + '"';
+  }
   function finishPage(html) {
+    html = html.replace(/\b(src|href)="(\/assets\/studio\/[\w-]+\/(?:site|page)\.js|\/assets\/studio\/navigation\/site\.css)(?:\?[^"]*)?"/g, versionStudioAsset);
     html = html.replace(/(https:\/\/webdoneco\.com|\bhref=["'])(\/(?:blog\/)?[\w-]+\.html)(?=["'?#&])/gi,
       (_, prefix, file) => prefix + (siteRoutes.get(file) || file));
     // Support the shared footer, the custom homepage and the compact portfolio footer.
@@ -587,8 +599,8 @@ function build() {
     const links = html.match(/<div id="jumpList" hidden>([\s\S]*?)<\/div>/);
     if (!links) throw new Error('Missing section links in ' + fileName);
     const mobile = links[1].trim().split('\n').filter(link => link.startsWith('<a href="#')).join('\n');
-    const assets = '<link rel="stylesheet" href="/assets/studio/navigation/site.css?v=signature2">\n' +
-      '<script defer src="/assets/studio/navigation/site.js?v=signature2"></script>\n';
+    const assets = '<link rel="stylesheet" href="/assets/studio/navigation/site.css">\n' +
+      '<script defer src="/assets/studio/navigation/site.js"></script>\n';
     return html.replace('</head>', assets + '</head>').replace(/<!--#include studio-(header|footer|viewer|platforms|work)-->/g, (_, key) => {
       const partial = readPartial('studio-' + key + '.html').trim();
       if (key !== 'header' && key !== 'footer') return partial;

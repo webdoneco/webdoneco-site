@@ -70,7 +70,9 @@ function tick(){
   elapsed+=Math.min(150,now-previous);
   previous=now;
   project();
-  timer=setTimeout(tick,Math.max(interval,8*(performance.now()-now)));
+  // Interval includes drawing time. Back off on slow hardware without changing rotation speed.
+  const cost=performance.now()-now;
+  timer=setTimeout(tick,Math.max(interval-cost,7*cost));
 }
 function message({data}){
   clearTimeout(timer);

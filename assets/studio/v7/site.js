@@ -4,54 +4,7 @@ const $ = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const root=document.documentElement;
 const mobile=matchMedia('(max-width:900px)');
-const dropdown=$('.has-dd'), toggle=$('#hamburger'), bar=$('#siteHeader'), service=$('.has-dd button');
 const expanded=b=>b.getAttribute('aria-expanded')==='true';
-let leaveTimer;
-function closeServices(){
-  clearTimeout(leaveTimer);
-  service.setAttribute('aria-expanded','false');
-}
-function menu(open){
-  toggle.classList.toggle('open',open);
-  $('#mobileMenu').classList.toggle('open',open);
-  $('#mobileMenu').setAttribute('aria-hidden',String(!open));
-  toggle.setAttribute('aria-expanded',open);
-  if(!open)closeServices();
-}
-function scrollHeader(){bar.classList.toggle('scrolled',scrollY>20)}
-addEventListener('scroll',scrollHeader,{passive:true});
-scrollHeader();
-toggle.onclick=()=>menu(!expanded(toggle));
-service.onclick=e=>{
-  clearTimeout(leaveTimer);
-  const pointerHover=!mobile.matches && e.detail>0 && matchMedia('(hover:hover)').matches;
-  service.setAttribute('aria-expanded',String(!expanded(service)||pointerHover));
-};
-dropdown.addEventListener('pointerenter',e=>{
-  clearTimeout(leaveTimer);
-  if(e.pointerType==='mouse'&&!mobile.matches) service.setAttribute('aria-expanded','true');
-});
-dropdown.addEventListener('pointerleave',()=>{
-  if(!mobile.matches)leaveTimer=setTimeout(()=>{
-    if(!dropdown.matches(':hover')&&!dropdown.querySelector('a:focus-visible'))closeServices();
-  },280);
-});
-document.addEventListener('focusin',e=>{
-  if(!bar.contains(e.target))menu(false);
-  if(!dropdown.contains(e.target))service.setAttribute('aria-expanded','false');
-});
-document.addEventListener('click',e=>{
-  if(!bar.contains(e.target)||e.target.closest('a'))menu(false);
-  else if(!dropdown.contains(e.target)) service.setAttribute('aria-expanded','false');
-});
-document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
-  if(expanded(service)){service.setAttribute('aria-expanded','false');service.focus()}
-  else if(expanded(toggle)){menu(false);toggle.focus()}
-});
-mobile.addEventListener('change',()=>menu(false));
-$('#year').textContent=new Date().getFullYear();
-root.classList.add('ready');
 // Motion controls and reveal on entry
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),pause=$('#motion');
 let still=reduce.matches;
@@ -68,42 +21,10 @@ const sync=()=>{
 pause.onclick=()=>{still=!still;sync()};
 reduce.addEventListener('change',()=>{still=reduce.matches;sync()});
 sync();
-// Soften large, discrete mouse wheel ticks over the page, never zoom, gestures or nested scrolling.
-function installWheel(){
- const fine=matchMedia('(any-hover:hover) and (any-pointer:fine)');
- const surface=$('main');
- let previous=0,continuous=0;
- function wheel(e){
-   if(!e.cancelable||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.deltaX||e.deltaMode===2||still)return;
-   const raw=Math.abs(e.deltaY),lines=e.deltaMode===1;
-   const now=e.timeStamp, rapid=previous>0&&now-previous<24;
-   previous=now;
-   // A small delta or a stream of differing deltas indicates a precision gesture.
-   const notch=raw>=64 && [100,120,100/devicePixelRatio,120/devicePixelRatio].some(size=>
-     Math.abs(raw-Math.round(raw/size)*size)<1);
-   if(!lines&&(raw<64||(rapid&&!notch)||(!notch&&!Number.isInteger(raw))))continuous=now+180;
-   if(!raw||now<continuous||(lines&&raw<3))return;
-   if(e.target.closest('input,textarea,select,dialog,[contenteditable], [role="listbox"]'))return;
-   for(let el=e.target;el&&el!==surface;el=el.parentElement){
-     if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return;
-   }
-   const distance=Math.min(lines?raw*23:raw*.68,innerHeight*.22,145);
-   e.preventDefault();
-   window.scrollBy({top:Math.sign(e.deltaY)*Math.round(distance),behavior:'instant'});
- }
- function refresh(){
-   surface.removeEventListener('wheel',wheel);
-   if(fine.matches&&!still)surface.addEventListener('wheel',wheel,{passive:false});
- }
- fine.addEventListener('change',refresh);
- document.addEventListener('wd:motion',refresh);
- refresh();
-}
-installWheel();
 // Globe motion is isolated from the main thread, including the animation timer.
 function globe(){
- const canvas=$('#earth'),orb=$('.orb'),url='/assets/studio/v3/world.js';
- let renderer,intersect=false,resumeTimer=0,scrolling=false,lastMessage='',pending=false,done=false;
+ const canvas=$('#earth'),orb=$('.orb'),url='/assets/studio/v3/world.js?v=motion1';
+ let renderer,intersect=false,lastMessage='',pending=false,done=false;
  function fallback(){
    if(done)return;
    done=true;
@@ -118,8 +39,9 @@ function globe(){
  function refresh(){
    if(done)return;
    const narrow=matchMedia('(max-width:800px)').matches;
-   const run=intersect&&!document.hidden&&!still&&!scrolling&&!document.querySelector('dialog[open]');
-   const data={run,size:narrow?540:810,delay:narrow?72:48};
+   const covered=document.querySelector('#mobileMenu.open,.has-dd>button[aria-expanded="true"],dialog[open]');
+   const run=intersect&&!document.hidden&&!still&&!covered;
+   const data={run,size:narrow?540:Math.min(810,Math.round(600*devicePixelRatio)),delay:narrow?40:33};
    const key=JSON.stringify(data);
    if(lastMessage===key)return;
    lastMessage=key;
@@ -135,19 +57,17 @@ function globe(){
  if('IntersectionObserver' in window){
    new IntersectionObserver(([entry])=>{intersect=entry.isIntersecting;refresh()}).observe(orb);
  }else intersect=true;
- addEventListener('scroll',()=>{
-   if(!intersect)return;
-   if(!scrolling){scrolling=true;refresh()}
-   clearTimeout(resumeTimer);
-   resumeTimer=setTimeout(()=>{scrolling=false;refresh()},170);
- },{passive:true});
+ const covers=new MutationObserver(refresh);
+ for(const node of all('dialog,.has-dd>button,#hamburger')){
+   covers.observe(node,{attributes:true,attributeFilter:['open','aria-expanded']});
+ }
  orb.onpointermove=e=>{
-   if(still||e.pointerType!=='mouse'||pending)return;
+   if(still||!intersect||e.pointerType!=='mouse'||pending)return;
    pending=true;
    requestAnimationFrame(()=>{
      pending=false;
+     if(still||!orb.matches(':hover'))return;
      const b=orb.getBoundingClientRect();
-     if(!orb.matches(':hover'))return;
      orb.style.setProperty('--mx',((e.clientX-b.left)/b.width-.5)*14+'deg');
      orb.style.setProperty('--my',(.5-(e.clientY-b.top)/b.height)*14+'deg');
    });
